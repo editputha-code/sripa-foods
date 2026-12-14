@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sripa Foods | ගෙදරදීම සාදන කැවිලි සහ කේක්</title>
+<meta name="description" content="Sripa Foods - ගෙදරදීම සාදන කොණ්ඩ කැවුම්, මුං කැවුම්, අතිරස, අග්ගලා, හෙලප, කප්කේක්, බටර් කේක් සහ තවත්. WhatsApp මගින් ඇණවුම් කරන්න. Home-made Sri Lankan sweets and cakes.">
+<meta property="og:title" content="Sripa Foods - Home taste, at your door">
+<meta property="og:description" content="Home-made Sri Lankan sweets and cakes. Order on WhatsApp.">
+<meta property="og:image" content="images/logo.webp">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Noto+Sans+Sinhala:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --leaf:#123F20; --leaf-deep:#0C2C16; --leaf-soft:#E7F0E3;
+  --orange:#D44A06; --orange-hi:#F25C05; --red:#7B1713; --gold:#F7B500;
+  --page:#FFFBF3; --ink:#1E1B16; --muted:#645D52; --line:#E6DDCB;
+  --font:'Bricolage Grotesque','Noto Sans Sinhala',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:var(--font);color:var(--ink);background:var(--page);line-height:1.65;font-size:17px;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+h1,h2,h3{line-height:1.25;letter-spacing:-.01em}
+
+/* header */
+header.top{position:sticky;top:0;z-index:50;background:var(--leaf-deep);color:#fff;box-shadow:0 2px 0 var(--orange)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:74px;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:1.3rem}
+.brand img{height:60px;width:auto}
+nav.links{display:flex;gap:26px;font-weight:500;font-size:.95rem}
+nav.links a{text-decoration:none;opacity:.9}
+nav.links a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
+.head-actions{display:flex;gap:12px;align-items:center}
+
+/* language switch: big and clearly highlighted */
+.lang{display:flex;background:#fff;border-radius:999px;padding:4px;gap:2px;box-shadow:0 0 0 2px var(--gold)}
+.lang button{border:0;background:transparent;color:var(--leaf-deep);padding:8px 16px;border-radius:999px;font:inherit;font-weight:800;font-size:.95rem;cursor:pointer;white-space:nowrap}
+.lang button[aria-pressed=true]{background:var(--orange);color:#fff}
+.lang button[aria-pressed=false]:hover{background:var(--leaf-soft)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:13px 26px;font:inherit;font-weight:700;font-size:1rem;cursor:pointer;text-decoration:none;transition:transform .15s,background .15s}
+.btn:active{transform:scale(.97)}
+.btn-orange{background:var(--orange);color:#fff}
+.btn-orange:hover{background:#b83e04}
+.btn-gold{background:var(--gold);color:var(--leaf-deep)}
+.btn-gold:hover{background:#ffc830}
+.btn-ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.55)}
+.btn-ghost:hover{background:rgba(255,255,255,.1)}
+.btn-green{background:var(--leaf);color:#fff}
+.btn-green:hover{background:var(--leaf-deep)}
+.btn-wa{background:#1B8F4A;color:#fff;font-size:1.08rem;padding:16px 30px}
+.btn-wa:hover{background:#15753c}
+.btn-sm{padding:8px 18px;font-size:.92rem}
+
+/* hero */
+.hero{background:var(--leaf);color:#fff;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center;padding-block:56px 64px}
+.hero h1{font-size:clamp(2.3rem,5.4vw,4rem);font-weight:800;line-height:1.18}
+.hero h1 span{color:var(--gold)}
+.hero p.lead{margin-top:20px;font-size:1.12rem;max-width:32em;color:#DCE9D8}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hero-logo{justify-self:center;width:min(470px,100%)}
+.hero-logo img{width:100%;height:auto;filter:drop-shadow(0 14px 24px rgba(0,0,0,.35))}
+
+/* strip */
+.strip{background:var(--gold);color:var(--leaf-deep)}
+.strip .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding-block:20px}
+.strip div{display:flex;gap:12px;align-items:center;font-weight:700}
+.strip svg{width:30px;height:30px;flex:none}
+
+section{padding-block:72px}
+.sec-head{max-width:640px;margin-bottom:30px}
+.sec-head h2{font-size:clamp(1.8rem,3.6vw,2.6rem);font-weight:800;color:var(--leaf)}
+.sec-head p{margin-top:10px;color:var(--muted)}
+
+/* menu */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.tabs button{border:1.5px solid var(--leaf);background:transparent;color:var(--leaf);border-radius:999px;padding:8px 20px;font:inherit;font-weight:700;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--leaf);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:26px}
+.card{background:#fff;border-radius:22px 22px 14px 14px;overflow:hidden;box-shadow:0 0 0 1px var(--line);display:flex;flex-direction:column}
+.card .ph{aspect-ratio:4/3;overflow:hidden;background:var(--leaf-soft)}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .ph img{transform:scale(1.04)}
+.ph-fallback{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--leaf);background:repeating-linear-gradient(45deg,#F0E6D2 0 12px,#F6EEDD 12px 24px);font-weight:700;font-size:.9rem;text-align:center;padding:16px}
+.ph-fallback svg{width:54px;height:54px;color:var(--orange)}
+.card .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font-size:1.12rem;font-weight:800;color:var(--leaf)}
+.card p{font-size:.93rem;color:var(--muted);flex:1}
+.price{margin-top:6px;font-weight:800;color:var(--orange);font-size:1.02rem}
+.price.ask{color:var(--muted);font-weight:500;font-size:.9rem}
+.card .row{display:flex;align-items:center;justify-content:space-between;margin-top:10px;min-height:42px;gap:8px}
+.stepper{display:inline-flex;align-items:center;border-radius:999px;background:var(--leaf);color:#fff;overflow:hidden}
+.stepper button{width:40px;height:40px;border:0;background:none;color:#fff;font-size:1.3rem;cursor:pointer;font-weight:700}
+.stepper button:hover{background:var(--leaf-deep)}
+.stepper output{min-width:30px;text-align:center;font-weight:800}
+.tag{display:inline-block;font-size:.8rem;font-weight:700;background:#FDE9D8;color:#8A2F02;border-radius:8px;padding:2px 10px;width:fit-content}
+
+/* how it works */
+.how{background:#fff;border-block:1px solid var(--line);padding-block:56px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:s}
+.step{position:relative;padding:22px 22px 22px 22px;border-radius:20px;background:var(--page);box-shadow:0 0 0 1px var(--line)}
+.step::before{counter-increment:s;content:counter(s);display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:var(--orange);color:#fff;font-weight:800;margin-bottom:12px}
+.step h3{font-size:1.1rem;color:var(--leaf);margin-bottom:6px}
+.step p{color:var(--muted);font-size:.95rem}
+/* picker */
+.picker{display:grid;grid-template-columns:1fr 92px auto;gap:8px;margin-bottom:12px}
+.picker select,.picker input{font:inherit;padding:12px 14px;border:1.5px solid #C9C2B0;border-radius:12px;background:#fff;color:var(--ink);width:100%}
+.picker select:focus,.picker input:focus{outline:3px solid rgba(247,181,0,.55);border-color:var(--leaf)}
+.wa-fab{position:fixed;left:18px;bottom:18px;z-index:60;width:58px;height:58px;border-radius:50%;background:#1B8F4A;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 26px rgba(0,0,0,.3)}
+.wa-fab svg{width:28px;height:28px}
+footer a{color:var(--gold)}
+/* order */
+.order{background:var(--leaf-soft)}
+.order-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:36px;align-items:start}
+form.panel{background:#fff;border-radius:26px;padding:30px;box-shadow:0 0 0 1px var(--line)}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:18px}
+.field label,.field legend,.field .lgd{font-weight:700;font-size:.95rem;color:var(--leaf)}
+.field input,.field textarea{font:inherit;padding:12px 14px;border:1.5px solid #C9C2B0;border-radius:12px;background:#fff;color:var(--ink);width:100%}
+.field input:focus,.field textarea:focus{outline:3px solid rgba(247,181,0,.55);border-color:var(--leaf)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.radios{display:flex;flex-direction:column;gap:8px}
+.radios label{display:flex;gap:10px;align-items:flex-start;padding:10px 14px;border:1.5px solid #C9C2B0;border-radius:12px;cursor:pointer;font-weight:500;color:var(--ink)}
+.radios input{width:auto;margin-top:5px;accent-color:var(--orange)}
+.radios label:has(input:checked){border-color:var(--orange);background:#FFF1E4}
+.cart-list{list-style:none;border:1.5px dashed #A9B9A5;border-radius:14px;padding:6px 14px}
+.cart-list li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.cart-list li:last-child{border-bottom:0}
+.cart-list .empty{color:var(--muted);justify-content:center;padding:16px 0}
+.cart-list small{display:block;color:var(--muted)}
+.total{margin-top:10px;font-weight:800;color:var(--leaf)}
+.notice{border-radius:14px;padding:12px 16px;font-size:.94rem;margin-bottom:18px;background:#FFF3D1;color:#5A4200;box-shadow:inset 4px 0 0 var(--gold)}
+.notice.good{background:#E3F4E5;color:#14501F;box-shadow:inset 4px 0 0 #1B8F4A}
+.error{color:#B3210C;font-weight:700;font-size:.92rem;margin-top:10px;min-height:1.2em}
+.side-card{background:var(--leaf);color:#fff;border-radius:26px;padding:28px}
+.side-card h3{font-size:1.3rem;margin-bottom:12px}
+.side-card ul{list-style:none;display:flex;flex-direction:column;gap:12px}
+.side-card li{display:flex;gap:10px}
+.side-card li::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--gold);margin-top:9px}
+
+/* location */
+.loc-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:36px;align-items:stretch}
+.loc-info{display:flex;flex-direction:column;gap:18px}
+.loc-info .big{font-size:1.5rem;font-weight:800;color:var(--leaf);line-height:1.35}
+.map{border-radius:26px;overflow:hidden;min-height:340px;box-shadow:0 0 0 1px var(--line)}
+.map iframe{width:100%;height:100%;min-height:340px;border:0}
+
+footer{background:var(--leaf-deep);color:#C9D8C6;padding-block:36px;font-size:.93rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+
+.float-cart{position:fixed;right:18px;bottom:18px;z-index:60;display:none}
+.float-cart.show{display:flex}
+.float-cart a{background:var(--orange);color:#fff;text-decoration:none;font-weight:800;border-radius:999px;padding:14px 22px;box-shadow:0 10px 26px rgba(0,0,0,.3)}
+
+@media (max-width:860px){
+  nav.links{display:none}
+  .hero .wrap,.order-grid,.loc-grid{grid-template-columns:1fr}
+  .hero .wrap{padding-block:36px 48px}
+  .hero-logo{width:min(340px,88%);order:-1}
+  .strip .wrap{grid-template-columns:1fr;gap:12px}
+  .two{grid-template-columns:1fr}
+  section{padding-block:54px}
+  form.panel{padding:22px}
+  .head-actions .btn{display:none}
+  .steps{grid-template-columns:1fr}
+  .picker{grid-template-columns:1fr 84px}
+  .picker .btn{grid-column:1 / -1}
+  .brand img{height:50px}
+  .brand{font-size:1.1rem}
+  .lang button{padding:8px 13px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FoodEstablishment","name":"Sripa Foods","description":"Home-made Sri Lankan sweets and cakes. Order on WhatsApp.","telephone":"+94770692016","address":{"@type":"PostalAddress","streetAddress":"Galloluwa Buddhist Statue","addressCountry":"LK"},"sameAs":["https://www.facebook.com/sripafoods"]}
+</script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Sripa Foods"><img src="images/logo-sm.webp" alt=""><span>Sripa Foods</span></a>
+    <nav class="links" aria-label="Main">
+      <a href="#menu" data-t="nav_menu"></a>
+      <a href="#order" data-t="nav_order"></a>
+      <a href="#location" data-t="nav_loc"></a>
+    </nav>
+    <div class="head-actions">
+      <div class="lang" role="group" aria-label="Language / භාෂාව">
+        <button type="button" data-lang="si" aria-pressed="true">සිංහල</button>
+        <button type="button" data-lang="en" aria-pressed="false">English</button>
+      </div>
+      <a class="btn btn-orange btn-sm" href="#order" data-t="btn_order_short"></a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1 data-t-html="hero_h1"></h1>
+        <p class="lead" data-t="hero_lead"></p>
+        <div class="cta">
+          <a class="btn btn-orange" href="#order" data-t="btn_order"></a>
+          <a class="btn btn-ghost" href="#menu" data-t="btn_menu"></a>
+        </div>
+      </div>
+      <div class="hero-logo"><img src="images/logo.webp" alt="Sripa Foods - Home taste, at your door" fetchpriority="high"></div>
+    </div>
+  </div>
+
+  <div class="strip">
+    <div class="wrap">
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span data-t="strip1"></span></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="17" r="2.5"/><circle cx="18" cy="17" r="2.5"/><path d="M2 6h10v11M12 9h5l3 4v4"/></svg><span data-t="strip2"></span></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg><span data-t="strip3"></span></div>
+    </div>
+  </div>
+
+  <section class="how" id="how">
+    <div class="wrap">
+      <div class="sec-head"><h2 data-t="how_h"></h2></div>
+      <div class="steps">
+        <div class="step"><h3 data-t="how1_h"></h3><p data-t="how1_p"></p></div>
+        <div class="step"><h3 data-t="how2_h"></h3><p data-t="how2_p"></p></div>
+        <div class="step"><h3 data-t="how3_h"></h3><p data-t="how3_p"></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="menu">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 data-t="menu_h"></h2>
+        <p data-t="menu_p"></p>
+      </div>
+      <div class="tabs" role="group" aria-label="Filter">
+        <button type="button" data-cat="all" aria-pressed="true" data-t="cat_all"></button>
+        <button type="button" data-cat="sweet" aria-pressed="false" data-t="cat_sweet"></button>
+        <button type="button" data-cat="cake" aria-pressed="false" data-t="cat_cake"></button>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section id="order" class="order">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 data-t="order_h"></h2>
+        <p data-t="order_p"></p>
+      </div>
+      <div class="order-grid">
+        <form class="panel" id="orderForm" novalidate>
+          <div class="field">
+            <div class="lgd" data-t="f_items"></div>
+            <div class="picker">
+              <select id="pick" aria-label="Item"></select>
+              <input id="pickQty" type="number" min="1" max="999" value="1" inputmode="numeric" aria-label="Quantity">
+              <button type="button" class="btn btn-orange" id="pickAdd" data-t="pick_add"></button>
+            </div>
+            <div class="error" id="pickErr" style="margin:0 0 8px"></div>
+            <ul class="cart-list" id="cartList" aria-live="polite"></ul>
+            <div class="total" id="totalLine"></div>
+            <a href="#menu" class="btn btn-green btn-sm" style="margin-top:10px;width:fit-content" data-t="f_add_more"></a>
+          </div>
+          <div class="notice" id="noticeDays"></div>
+          <div class="two">
+            <div class="field"><label for="name" data-t="f_name"></label><input id="name" autocomplete="name" required></div>
+            <div class="field"><label for="phone" data-t="f_phone"></label><input id="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="07X XXX XXXX"></div>
+          </div>
+          <fieldset class="field" style="border:0">
+            <legend data-t="f_method"></legend>
+            <div class="radios">
+              <label><input type="radio" name="method" value="free" checked><span data-t="m_free"></span></label>
+              <label><input type="radio" name="method" value="far"><span data-t="m_far"></span></label>
+              <label><input type="radio" name="method" value="pickup"><span data-t="m_pickup"></span></label>
+            </div>
+          </fieldset>
+          <div class="notice" id="deliveryNote"></div>
+          <div class="field" id="addrField"><label for="address" data-t="f_address"></label><textarea id="address" rows="2" autocomplete="street-address"></textarea></div>
+          <div class="two">
+            <div class="field"><label for="date" data-t="f_date"></label><input id="date" type="date" required></div>
+            <div class="field"><label for="time" data-t="f_time"></label><input id="time" type="time"></div>
+          </div>
+          <div class="field"><label for="note" data-t="f_note"></label><textarea id="note" rows="2"></textarea></div>
+          <button type="submit" class="btn btn-wa" style="width:100%">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.7-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg>
+            <span data-t="f_submit"></span>
+          </button>
+          <p class="error" id="err" role="alert"></p>
+        </form>
+        <aside class="side-card">
+          <h3 data-t="side_h"></h3>
+          <ul>
+            <li data-t="side1"></li>
+            <li data-t="side2"></li>
+            <li data-t="side3"></li>
+            <li data-t="side4"></li>
+          </ul>
+          <a class="btn btn-gold" style="margin-top:22px" id="callBtn" href="#" data-t="call_btn"></a>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="location">
+    <div class="wrap">
+      <div class="loc-grid">
+        <div class="loc-info">
+          <div class="sec-head" style="margin:0"><h2 data-t="loc_h"></h2></div>
+          <p class="big" data-t="loc_addr"></p>
+          <p data-t="loc_p"></p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <a class="btn btn-green" id="mapBtn" target="_blank" rel="noopener" data-t="loc_btn"></a>
+            <a class="btn btn-orange" id="callBtn2" href="#" data-t="call_btn"></a>
+          </div>
+        </div>
+        <div class="map"><iframe id="mapFrame" title="Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr"></span> Sripa Foods</span>
+    <span><a href="https://www.facebook.com/sripafoods" target="_blank" rel="noopener">Facebook</a> &nbsp;·&nbsp; <span data-t="foot"></span></span>
+  </div>
+</footer>
+
+<a class="wa-fab" id="waFab" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.7-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg></a>
+
+<div class="float-cart" id="floatCart"><a href="#order"><span id="floatTxt"></span></a></div>
+
+<script>
+/* ============ වෙනස් කරන්න පුළුවන් දේවල් (SETTINGS) ============ */
+const CONFIG = {
+  phoneLocal: "0770692016",
+  phoneWhatsApp: "94770692016",
+  mapQuery: "Galloluwa Buddhist Statue",
+  freeKm: 3,
+  freeDeliveryMinQty: 100,   // අයිතම මේ ගණනට හෝ වැඩි නම් කි.මී. 3ක් ඇතුළත ගෙනැවිත් දීම නොමිලේ
+  minDaysAhead: 3            // ඇණවුම් අවම වශයෙන් දින කීයකට කලින් දැනුම් දිය යුතුද
+};
+
+/* කැවිලි ලැයිස්තුව.
+   price: මිල (උදා 60) දැම්මොත් පමණක් "1 කැවුමක් = රු. 60" ලෙස පෙන්වනවා. null නම් "මිල අමතා දැනගන්න" කියලා පෙන්වනවා.
+   u: ඒකකය (1 ___ = රු.)   img: images/ ෆෝල්ඩරයේ ෆොටෝ නම (.jpg) - ෆොටෝ නැත්නම් null
+   show:false දැම්මොත් එම අයිතමය සයිට් එකේ පෙන්වන්නේ නැහැ. */
+const ITEMS = [
+ {id:"konda-kavum",cat:"sweet",img:"konda-kavum",price:95,
+  n:{si:"කොණ්ඩ කැවුම්",en:"Konda Kavum"},u:{si:"කැවුමක්",en:"kavum"},
+  d:{si:"කිතුල් පැණි සහ හාල්පිටි වලින් බැදගත්, උඩින් කොණ්ඩයක් වැනි හැඩයක් සහිත සම්ප්‍රදායික කැවුම.",en:"Traditional oil cake fried in treacle and rice-flour batter, with its signature topknot."}},
+ {id:"mun-kavum",cat:"sweet",img:null,price:80,
+  n:{si:"මුං කැවුම්",en:"Mun Kavum"},u:{si:"කැවුමක්",en:"kavum"},
+  d:{si:"මුං ඇට පිටි සහ පැණි වලින් සාදන, දියමන්ති හැඩැති මෘදු කැවුම.",en:"Diamond-shaped, soft and sweet kavum made with mung bean flour and treacle."}},
+ {id:"athirasa",cat:"sweet",img:null,price:75,
+  n:{si:"අතිරස",en:"Athirasa"},u:{si:"අතිරසයක්",en:"athirasa"},
+  d:{si:"හාල්පිටි සහ පැණි වලින් සාදා බැදගත්, සුවඳ මුසු මෘදු පැණි රස අතිරසය.",en:"Soft, fragrant rice flour and jaggery disc, fried until golden."}},
+ {id:"aggala",cat:"sweet",img:null,price:40,
+  n:{si:"අග්ගලා",en:"Aggala"},u:{si:"අග්ගලා ගෙඩියක්",en:"aggala ball"},
+  d:{si:"බැදපු සහල් පිටි සහ පැණි වලින් සාදන, පරම්පරාගත රසැති අග්ගලා ගෙඩි.",en:"Traditional sweet balls made with roasted rice flour and jaggery."}},
+ {id:"welithalapa",cat:"sweet",img:null,price:80,
+  n:{si:"වැලි තලප",en:"Weli Thalapa"},u:{si:"කෑල්ලක්",en:"piece"},
+  d:{si:"ගෙදරදීම අලුතින් සාදන, ලංකාවේ සම්ප්‍රදායික රසකැවිල්ලක්.",en:"A traditional Sri Lankan sweet, freshly made at home."}},
+ {id:"helapa",cat:"sweet",img:null,price:60,
+  n:{si:"හෙලප",en:"Helapa"},u:{si:"හෙලපයක්",en:"helapa"},
+  d:{si:"කොළයක ඔතා තම්බා ගන්නා, පොල් සහ පැණි පුරවපු සුවඳ කැවිල්ල.",en:"A leaf-wrapped steamed sweet filled with coconut and jaggery."}},
+ {id:"mung-guli",cat:"sweet",img:null,price:50,
+  n:{si:"මුං ගුලි",en:"Mung Guli"},u:{si:"ගුලියක්",en:"guli"},
+  d:{si:"බැදපු මුං ඇට සහ කිතුල් පැණි වලින් සාදා, ලා පිටි මිශ්‍රණයක ගල්වා බැදගත්, උඩින් කුරකුරු ඇතුළතින් මෘදු කැවිල්ල. අවුරුද්දට ප්‍රියතම එකක්.",en:"A roasted green gram and kithul treacle filling coated in a light batter and deep-fried: crisp outside, soft and nutty inside. An Avurudu favourite."}},
+ {id:"kokis",cat:"sweet",img:"kokis",price:25,
+  n:{si:"කොකිස්",en:"Kokis"},u:{si:"කොකිස් එකක්",en:"kokis"},
+  d:{si:"හාල්පිටි සහ පොල්කිරි වලින් සාදා, මල් හැඩැති අච්චුවකින් බැදගත් කුරකුරු කොකිස්.",en:"Crisp, flower-shaped rice flour and coconut milk fritters, fried in a traditional mould."}},
+ {id:"cupcake",cat:"cake",img:"cupcake",price:150,
+  n:{si:"කප්කේක්",en:"Cupcakes"},u:{si:"කප්කේක් එකක්",en:"cupcake"},
+  d:{si:"ක්‍රීම් අයිසින් නැති, මෘදු සහ සුවඳ සාමාන්‍ය කප්කේක්.",en:"Soft, fluffy plain cupcakes, baked fresh (no icing)."}},
+ {id:"butter-cake",cat:"cake",img:"butter-cake",price:1800,bulk:false,
+  n:{si:"බටර් කේක්",en:"Butter Cake"},u:{si:"කේක් එකක් (කිලෝ 1)",en:"cake (1 kg)"},
+  d:{si:"බටර් සුවඳින් පිරුණු, මෘදු සහ තෙත් බටර් කේක්. ප්‍රමාණය සහ සැරසිලි ගැන වැඩි විස්තර WhatsApp එකෙන් අසන්න.",en:"Rich, moist butter cake with a soft crumb, sold as a whole cake. Ask us on WhatsApp for sizes and decoration."}}
+];
+
+const T = {
+ si:{
+  nav_menu:"මෙනුව",nav_order:"ඇණවුම",nav_loc:"ස්ථානය",btn_order_short:"ඇණවුම් කරන්න",btn_order:"දැන්ම ඇණවුම් කරන්න",btn_menu:"මෙනුව බලන්න",
+  hero_h1:"ගෙදර රසට,<br><span>දොරකඩටම.</span>",
+  hero_lead:"ගෙදරදීම අලුතින් සාදන සම්ප්‍රදායික කැවිලි සහ කේක්. කැමති දේ තෝරලා WhatsApp එකෙන් ඇණවුම් කරන්න.",
+  strip1:"ගෙදරදීම අලුතින් සාදන ලදී",
+  strip2:"අයිතම 100+ නම් කි.මී. 3ක් ඇතුළත නොමිලේ ගෙනැවිත් දීම",
+  strip3:"ඇණවුම් දින 3කට කලින් දැනුම් දෙන්න",
+  menu_h:"අපේ කැවිලි",menu_p:"කැමති දේ තෝරලා ඇණවුමට එකතු කරන්න. මිල ගණන් එක් එක් අයිතමයේ පහළින් පෙන්වා ඇත.",
+  cat_all:"සියල්ල",cat_sweet:"සම්ප්‍රදායික කැවිලි",cat_cake:"කේක් වර්ග",
+  how_h:"ඇණවුම් කරන්නේ කොහොමද?",
+  how1_h:"කැමති දේ තෝරන්න",how1_p:"මෙනුවෙන් හෝ ඇණවුම් පෝරමයේ ලැයිස්තුවෙන් අයිතම සහ ප්‍රමාණය තෝරන්න.",
+  how2_h:"WhatsApp එකෙන් යවන්න",how2_p:"නම, ලිපිනය සහ අවශ්‍ය දිනය පුරවලා යවන්න. ඇණවුම කෙලින්ම අපේ WhatsApp එකට එනවා.",
+  how3_h:"අපි තහවුරු කරලා ගෙනැවිත් දෙනවා",how3_p:"අපි WhatsApp එකෙන් ඇණවුම තහවුරු කරලා, ඔබ තෝරපු දිනට ගෙදරදීම අලුතින් සාදලා ගෙනැවිත් දෙනවා.",
+  pick_ph:"අයිතමයක් තෝරන්න...",pick_add:"+ ඇණවුමට එකතු කරන්න",pick_err:"කරුණාකර ලැයිස්තුවෙන් අයිතමයක් තෝරන්න.",
+  add:"ඇණවුමට එකතු කරන්න",price_ask:"මිල දැනගන්න අමතන්න",photo_soon:"ඡායාරූපය ඉක්මනින්",
+  one:"1",eq:"=",
+  order_h:"ඇණවුම් කරන්න",order_p:"පෝරමය පුරවලා යවන්න. ඔබේ ඇණවුම සියලු විස්තර සහිතව අපේ WhatsApp එකට යනවා.",
+  f_items:"ඔබේ ඇණවුම",f_add_more:"තවත් අයිතම එකතු කරන්න",f_name:"ඔබේ නම",f_phone:"දුරකථන අංකය",
+  f_method:"ලබාගන්නා ආකාරය",
+  m_free:"ගෙදරටම ගෙනැවිත් දෙන්න (කි.මී. 3ක් ඇතුළත)",m_far:"ගෙදරටම ගෙනැවිත් දෙන්න (කි.මී. 3ට වැඩි)",m_pickup:"මම පැමිණ රැගෙන යනවා",
+  f_address:"ලිපිනය",f_date:"අවශ්‍ය දිනය",f_time:"අවශ්‍ය වේලාව",f_note:"විශේෂ සටහන් (අමතර)",
+  f_submit:"WhatsApp එකෙන් ඇණවුම යවන්න",
+  empty:"තවම අයිතම කිසිවක් තෝරා නැහැ. ඉහත මෙනුවෙන් තෝරන්න.",
+  total:"ඇස්තමේන්තු මුළු මිල",total_note:"(ගෙනැවිත් දීමේ ගාස්තුව හැර)",
+  e_items:"කරුණාකර අවම වශයෙන් එක් අයිතමයක් තෝරන්න.",e_name:"කරුණාකර ඔබේ නම ඇතුළත් කරන්න.",e_phone:"නිවැරදි දුරකථන අංකයක් ඇතුළත් කරන්න.",
+  e_addr:"ගෙනැවිත් දීමට ලිපිනය අවශ්‍යයි.",e_date:"කරුණාකර අවශ්‍ය දිනය තෝරන්න.",
+  e_min:n=>`ඇණවුම් අවම වශයෙන් දින ${n}කට කලින් දැනුම් දිය යුතුයි. කරුණාකර ඊට පසු දිනයක් තෝරන්න.`,
+  days_note:n=>`ඇණවුම් අවම වශයෙන් දින ${n}කට කලින් දැනුම් දෙන්න. අපි ගෙදරදීම අලුතින් සාදන නිසා.`,
+  del_free:q=>`අයිතම ${q}ක් තෝරා ඇත. කි.මී. 3ක් ඇතුළත ගෙනැවිත් දීම නොමිලේ!`,
+  del_notfree:(q,m)=>`කි.මී. 3ක් ඇතුළත ගෙනැවිත් දීම නොමිලේ වන්නේ අයිතම ${m}ක් හෝ ඊට වැඩි ඇණවුම් සඳහා පමණයි (දැන් තෝරා ඇත්තේ ${q}යි). අඩු ඇණවුම් සඳහා ගාස්තුව අපි WhatsApp එකෙන් දන්වන්නම්.`,
+  del_far:"කි.මී. 3ට වැඩි දුරක් සඳහා ගෙනැවිත් දීමේ ගාස්තුව අපි WhatsApp එකෙන් දන්වන්නම්.",
+  del_pickup:"ඔබට පහසු වේලාවට පැමිණ රැගෙන යන්න පුළුවන්.",
+  side_h:"දැනගන්න",
+  side1:"ඇණවුම් අවම වශයෙන් දින 3කට කලින් දැනුම් දෙන්න.",side2:"අයිතම 100ක් හෝ ඊට වැඩි ඇණවුම් සඳහා කි.මී. 3ක් ඇතුළත ගෙනැවිත් දීම නොමිලේ.",side3:"සියල්ල ගෙදරදීම අලුතින් සාදන නිසා දිනය තෝරා ඇණවුම් කිරීම හොඳයි.",side4:"ඇණවුම WhatsApp එකෙන් තහවුරු කරලා අපි ඔබව සම්බන්ධ කරගන්නවා.",
+  call_btn:"අමතන්න: 077 069 2016",
+  loc_h:"අපව හමුවන්න",loc_addr:"ගල්ලෑව බුද්ධ ප්‍රතිමාව අසල",loc_p:"අපේ ලිපිනය: Galloluwa Buddhist Statue.",loc_btn:"Google Maps හි විවෘත කරන්න",
+  foot:"ගෙදරදීම සාදන කැවිලි සහ කේක්",
+  wa_title:"Sripa Foods ඇණවුම",wa_name:"නම",wa_phone:"දුරකථන",wa_items:"ඇණවුම",wa_qty:"මුළු ප්‍රමාණය",wa_total:"ඇස්තමේන්තු මිල",wa_method:"ලබාගන්නා ආකාරය",wa_addr:"ලිපිනය",wa_date:"දිනය",wa_time:"වේලාව",wa_note:"සටහන",
+  wa_free:"ගෙනැවිත් දීම (කි.මී. 3ක් ඇතුළත)",wa_freeno:"ගෙනැවිත් දීම (කි.මී. 3ක් ඇතුළත - නොමිලේ)",wa_far:"ගෙනැවිත් දීම (කි.මී. 3ට වැඩි)",wa_pickup:"මම රැගෙන යනවා"
+ },
+ en:{
+  nav_menu:"Menu",nav_order:"Order",nav_loc:"Location",btn_order_short:"Order now",btn_order:"Order now",btn_menu:"See the menu",
+  hero_h1:"Home taste,<br><span>at your door.</span>",
+  hero_lead:"Traditional Sri Lankan sweets and cakes, freshly made in our home kitchen. Pick your favourites and order through WhatsApp.",
+  strip1:"Freshly made at home",
+  strip2:"Free delivery within 3 km for 100+ items",
+  strip3:"Please order at least 3 days ahead",
+  menu_h:"Our sweets",menu_p:"Choose what you like and add it to your order. The price of each item is shown below it.",
+  cat_all:"All",cat_sweet:"Traditional sweets",cat_cake:"Cakes",
+  how_h:"How to order",
+  how1_h:"Choose what you like",how1_p:"Pick items and quantities from the menu or from the list in the order form.",
+  how2_h:"Send it on WhatsApp",how2_p:"Fill in your name, address and the date you need it, then send. The order goes straight to our WhatsApp.",
+  how3_h:"We confirm and deliver",how3_p:"We confirm your order on WhatsApp, then make it fresh at home and deliver on your chosen date.",
+  pick_ph:"Choose an item...",pick_add:"+ Add to order",pick_err:"Please choose an item from the list.",
+  add:"Add to order",price_ask:"Ask us for the price",photo_soon:"Photo coming soon",
+  one:"1",eq:"=",
+  order_h:"Place your order",order_p:"Fill in the form and send. Your order goes straight to our WhatsApp with all the details.",
+  f_items:"Your order",f_add_more:"Add more items",f_name:"Your name",f_phone:"Phone number",
+  f_method:"How would you like it?",
+  m_free:"Deliver to me (within 3 km)",m_far:"Deliver to me (over 3 km)",m_pickup:"I'll pick it up",
+  f_address:"Address",f_date:"Date needed",f_time:"Time needed",f_note:"Special notes (optional)",
+  f_submit:"Send order on WhatsApp",
+  empty:"No items yet. Pick something from the menu above.",
+  total:"Estimated total",total_note:"(excluding delivery charge)",
+  e_items:"Please choose at least one item.",e_name:"Please enter your name.",e_phone:"Please enter a valid phone number.",
+  e_addr:"We need an address for delivery.",e_date:"Please choose the date you need it.",
+  e_min:n=>`Orders need at least ${n} days' notice. Please pick a later date.`,
+  days_note:n=>`Please order at least ${n} days ahead, because everything is freshly made at home.`,
+  del_free:q=>`You have ${q} items. Delivery within 3 km is free!`,
+  del_notfree:(q,m)=>`Delivery within 3 km is free for orders of ${m} or more items (you have ${q}). For smaller orders we'll confirm the delivery charge on WhatsApp.`,
+  del_far:"For distances over 3 km we'll confirm the delivery charge on WhatsApp.",
+  del_pickup:"You're welcome to collect it at a time that suits you.",
+  side_h:"Good to know",
+  side1:"Please order at least 3 days in advance.",side2:"Delivery within 3 km is free for orders of 100 or more items.",side3:"Everything is made fresh at home, so choose your date ahead of time.",side4:"We'll confirm your order on WhatsApp and get in touch.",
+  call_btn:"Call: 077 069 2016",
+  loc_h:"Find us",loc_addr:"Near the Galloluwa Buddhist Statue",loc_p:"Our address: Galloluwa Buddhist Statue.",loc_btn:"Open in Google Maps",
+  foot:"Home-made sweets and cakes",
+  wa_title:"Sripa Foods order",wa_name:"Name",wa_phone:"Phone",wa_items:"Order",wa_qty:"Total quantity",wa_total:"Estimated total",wa_method:"Method",wa_addr:"Address",wa_date:"Date",wa_time:"Time",wa_note:"Note",
+  wa_free:"Delivery (within 3 km)",wa_freeno:"Delivery (within 3 km - free)",wa_far:"Delivery (over 3 km)",wa_pickup:"Pickup"
+ }
+};
+
+let lang = localStorage.getItem("sripa_lang") || "si";
+let cat = "all";
+const cart = {};
+const $ = s => document.querySelector(s);
+const t = k => T[lang][k];
+const visible = () => ITEMS.filter(i => i.show !== false);
+const money = p => "Rs. " + Number(p).toLocaleString("en-LK");
+
+const PH_SVG = '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><circle cx="32" cy="32" r="19"/><path d="M32 13v38M13 32h38M18.6 18.6l26.8 26.8M45.4 18.6L18.6 45.4" stroke-width="3"/></svg>';
+function phHTML(){ return `<div class="ph-fallback">${PH_SVG}<span>${t("photo_soon")}</span></div>`; }
+
+function applyLang(){
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-t]").forEach(e => e.textContent = t(e.dataset.t));
+  document.querySelectorAll("[data-t-html]").forEach(e => e.innerHTML = t(e.dataset.tHtml));
+  document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+  renderGrid(); renderPicker(); renderCart(); updateNotes();
+}
+
+function renderPicker(){
+  const sel = $("#pick"); const keep = sel.value;
+  sel.innerHTML = `<option value="">${t("pick_ph")}</option>` + visible().map(i =>
+    `<option value="${i.id}">${i.n[lang]}${i.price != null ? " - " + money(i.price) + " (" + i.u[lang] + ")" : ""}</option>`).join("");
+  sel.value = keep;
+}
+function priceLine(i){
+  return i.price != null
+    ? `<div class="price">1 ${i.u[lang]} = ${money(i.price)}</div>`
+    : `<div class="price ask">${t("price_ask")}</div>`;
+}
+
+function renderGrid(){
+  const grid = $("#grid");
+  grid.innerHTML = "";
+  visible().filter(i => cat === "all" || i.cat === cat).forEach(i => {
+    const q = cart[i.id] || 0;
+    const el = document.createElement("article");
+    el.className = "card";
+    el.innerHTML = `
+      <div class="ph">${i.img ? `<img src="images/${i.img}.jpg" alt="${i.n[lang]}" loading="lazy">` : phHTML()}</div>
+      <div class="body">
+        <span class="tag">${i.cat === "cake" ? t("cat_cake") : t("cat_sweet")}</span>
+        <h3>${i.n[lang]}</h3>
+        <p>${i.d[lang]}</p>
+        ${priceLine(i)}
+        <div class="row">
+          ${q ? stepperHTML(i.id, q) : `<button class="btn btn-orange btn-sm" data-add="${i.id}">${t("add")}</button>`}
+        </div>
+      </div>`;
+    const img = el.querySelector("img");
+    if(img) img.addEventListener("error", () => { img.parentElement.innerHTML = phHTML(); });
+    grid.appendChild(el);
+  });
+}
+function stepperHTML(id,q){
+  return `<div class="stepper"><button type="button" data-dec="${id}" aria-label="-">−</button><output>${q}</output><button type="button" data-inc="${id}" aria-label="+">+</button></div>`;
+}
+
+function total(){ return Object.values(cart).reduce((a,b)=>a+b,0); }
+function bulkQty(){ return Object.keys(cart).reduce((a,id)=>{ const it=ITEMS.find(x=>x.id===id); return a+(it.bulk===false?0:cart[id]); },0); }
+function estimate(){
+  const ids = Object.keys(cart);
+  if(!ids.length) return null;
+  let sum = 0;
+  for(const id of ids){
+    const it = ITEMS.find(x => x.id === id);
+    if(it.price == null) return null;
+    sum += it.price * cart[id];
+  }
+  return sum;
+}
+
+function renderCart(){
+  const ul = $("#cartList");
+  const ids = Object.keys(cart);
+  if(!ids.length){
+    ul.innerHTML = `<li class="empty">${t("empty")}</li>`;
+  } else {
+    ul.innerHTML = ids.map(id => {
+      const it = ITEMS.find(x => x.id === id);
+      const sub = it.price != null ? `<small>1 ${it.u[lang]} = ${money(it.price)}</small>` : "";
+      return `<li><span>${it.n[lang]}${sub}</span>${stepperHTML(id, cart[id])}</li>`;
+    }).join("");
+  }
+  const est = estimate();
+  $("#totalLine").textContent = est != null ? `${t("total")}: ${money(est)} ${t("total_note")}` : "";
+  const n = total();
+  $("#floatCart").classList.toggle("show", n > 0);
+  $("#floatTxt").textContent = (lang === "si" ? "ඇණවුම බලන්න" : "View order") + " (" + n + ")";
+  updateNotes();
+}
+
+function updateNotes(){
+  $("#noticeDays").textContent = t("days_note")(CONFIG.minDaysAhead);
+  const method = document.querySelector("input[name=method]:checked").value;
+  const q = bulkQty();
+  const box = $("#deliveryNote");
+  let msg = "", good = false;
+  if(method === "free"){
+    if(q >= CONFIG.freeDeliveryMinQty){ msg = t("del_free")(q); good = true; }
+    else msg = t("del_notfree")(q, CONFIG.freeDeliveryMinQty);
+  } else if(method === "far") msg = t("del_far");
+  else msg = t("del_pickup");
+  box.textContent = msg;
+  box.classList.toggle("good", good);
+}
+
+function change(id, d){
+  cart[id] = (cart[id] || 0) + d;
+  if(cart[id] <= 0) delete cart[id];
+  renderGrid(); renderCart();
+}
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if(!b) return;
+  if(b.dataset.add) change(b.dataset.add, 1);
+  else if(b.dataset.inc) change(b.dataset.inc, 1);
+  else if(b.dataset.dec) change(b.dataset.dec, -1);
+  else if(b.dataset.lang){ lang = b.dataset.lang; localStorage.setItem("sripa_lang", lang); applyLang(); }
+  else if(b.dataset.cat){
+    cat = b.dataset.cat;
+    document.querySelectorAll(".tabs button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    renderGrid();
+  }
+});
+
+document.querySelectorAll("input[name=method]").forEach(r => r.addEventListener("change", () => {
+  $("#addrField").style.display = document.querySelector("input[name=method]:checked").value === "pickup" ? "none" : "";
+  updateNotes();
+}));
+
+/* date min = today + minDaysAhead */
+const dateEl = $("#date");
+function minDate(){
+  const d = new Date(); d.setHours(0,0,0,0); d.setDate(d.getDate() + CONFIG.minDaysAhead); return d;
+}
+(function(){
+  const d = minDate(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
+  dateEl.min = d.toISOString().slice(0,10);
+})();
+
+$("#orderForm").addEventListener("submit", e => {
+  e.preventDefault();
+  $("#err").textContent = "";
+  const name = $("#name").value.trim();
+  const phone = $("#phone").value.trim();
+  const method = document.querySelector("input[name=method]:checked").value;
+  const address = $("#address").value.trim();
+  const date = dateEl.value;
+  const time = $("#time").value;
+  const note = $("#note").value.trim();
+
+  if(!total()) return fail(t("e_items"), "#cartList");
+  if(!name) return fail(t("e_name"), "#name");
+  if(phone.replace(/\D/g,"").length < 9) return fail(t("e_phone"), "#phone");
+  if(method !== "pickup" && !address) return fail(t("e_addr"), "#address");
+  if(!date) return fail(t("e_date"), "#date");
+  if(new Date(date + "T00:00:00") < minDate()) return fail(t("e_min")(CONFIG.minDaysAhead), "#date");
+
+  const L = T[lang];
+  const q = total();
+  const bq = bulkQty();
+  const lines = Object.keys(cart).map(id => {
+    const it = ITEMS.find(x => x.id === id);
+    const unit = it.price != null ? ` @ ${money(it.price)}` : "";
+    return `• ${it.n.en} (${it.n.si}) × ${cart[id]}${unit}`;
+  });
+  const est = estimate();
+  const methodKey = method === "free" ? (bq >= CONFIG.freeDeliveryMinQty ? "wa_freeno" : "wa_free") : "wa_" + method;
+  const msg = [
+    `*${L.wa_title}*`, "",
+    `${L.wa_name}: ${name}`,
+    `${L.wa_phone}: ${phone}`, "",
+    `${L.wa_items}:`, ...lines,
+    `${L.wa_qty}: ${q}`,
+    est != null ? `${L.wa_total}: ${money(est)}` : null, "",
+    `${L.wa_method}: ${L[methodKey]}`,
+    method !== "pickup" ? `${L.wa_addr}: ${address}` : null,
+    `${L.wa_date}: ${date}` + (time ? `  ${L.wa_time}: ${time}` : ""),
+    note ? `${L.wa_note}: ${note}` : null
+  ].filter(x => x !== null).join("\n");
+
+  window.open(`https://wa.me/${CONFIG.phoneWhatsApp}?text=${encodeURIComponent(msg)}`, "_blank");
+});
+function fail(m, sel){
+  $("#err").textContent = m;
+  const el = $(sel); if(el && el.focus && sel !== "#cartList") el.focus();
+  return false;
+}
+
+$("#pickAdd").addEventListener("click", () => {
+  const id = $("#pick").value;
+  const n = Math.max(1, Math.min(999, parseInt($("#pickQty").value, 10) || 1));
+  if(!id){ $("#pickErr").textContent = t("pick_err"); return; }
+  $("#pickErr").textContent = "";
+  cart[id] = (cart[id] || 0) + n;
+  $("#pick").value = ""; $("#pickQty").value = 1;
+  renderGrid(); renderCart();
+});
+$("#pick").addEventListener("change", () => { $("#pickErr").textContent = ""; });
+$("#waFab").href = "https://wa.me/" + CONFIG.phoneWhatsApp;
+["#callBtn","#callBtn2"].forEach(s => $(s).href = "tel:+" + CONFIG.phoneWhatsApp);
+const q = encodeURIComponent(CONFIG.mapQuery);
+$("#mapFrame").src = `https://www.google.com/maps?q=${q}&output=embed`;
+$("#mapBtn").href = `https://www.google.com/maps/search/?api=1&query=${q}`;
+$("#yr").textContent = new Date().getFullYear();
+
+applyLang();
+</script>
+</body>
+</html>
