@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="si"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Sripa Foods Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 'Noto Sans Sinhala',system-ui,sans-serif;background:#F4F1E8;color:#1E1B16}
+header{background:#0C2C16;color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px;position:sticky;top:0;z-index:5}
+header a,header button{color:#fff}.wrap{max-width:900px;margin:0 auto;padding:14px}
+#tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 14px;background:#fff;border-bottom:1px solid #ddd}
+#tabs button{border:0;background:#eee;padding:9px 14px;border-radius:99px;font:inherit;font-weight:700;white-space:nowrap;cursor:pointer}
+#tabs button.on{background:#D44A06;color:#fff}
+.card{background:#fff;border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 0 0 1px #e3ddcd}
+.f{display:block;margin-bottom:10px}.f span{display:block;font-weight:700;font-size:13px;color:#123F20}
+input,select,textarea{width:100%;font:inherit;padding:9px 10px;border:1.5px solid #c9c2b0;border-radius:10px;background:#fff}
+input[type=checkbox]{width:auto;transform:scale(1.4);margin:6px}textarea{min-height:64px}
+.btn,button.b{border:0;border-radius:99px;padding:9px 18px;font:inherit;font-weight:700;background:#123F20;color:#fff;cursor:pointer}
+.btn.del,.del{background:#B3210C}.btn.alt{background:#D44A06}.acts{display:flex;gap:8px;margin-top:8px}.bar{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.th{max-width:140px;border-radius:10px;margin-top:6px;display:block}.err{color:#B3210C;font-weight:700}.ok{color:#14702b;font-weight:700}
+#login{max-width:360px;margin:12vh auto;background:#fff;padding:22px;border-radius:16px}#login input{margin-bottom:10px}
+small{color:#666}
+</style></head><body>
+<div id="login"><h2>Sripa Foods Admin</h2><div id="lmsg"></div>
+<input id="em" type="email" placeholder="Email" autocomplete="username"><input id="pw" type="password" placeholder="Password" autocomplete="current-password">
+<button class="btn" id="go" style="width:100%">Login</button><p class="err" id="lerr"></p></div>
+<div id="app" hidden>
+<header><b>Sripa Foods Admin</b><span><a href="index.html" target="_blank">Site බලන්න</a> · <button class="b" id="out">Logout</button></span></header>
+<div id="tabs"></div><div class="wrap"><p id="msg" class="ok"></p><div id="main"></div></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script><script src="defaults.js"></script>
+<script>
+const $=s=>document.querySelector(s),C=window.SRIPA_CONFIG||{},D=SRIPA_DEFAULTS;
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sb=(C.SUPABASE_URL&&window.supabase)?supabase.createClient(C.SUPABASE_URL,C.SUPABASE_ANON_KEY):null;
+const T_=(a,b,c,d)=>[a,b,c,d];
+const SCHEMA={
+ items:{blank:{name_si:'අලුත් අයිතමය',cat:'sweet',show:false},fields:[T_('name_si','නම (සිංහල)','text'),T_('name_en','Name (English)','text'),T_('cat','වර්ගය','select',['sweet','cake']),T_('price','මිල (රු.)','number'),T_('unit_si','ඒකකය (සිංහල)','text'),T_('unit_en','Unit (English)','text'),T_('desc_si','විස්තරය (සිංහල)','area'),T_('desc_en','Description (English)','area'),T_('image_url','ඡායාරූපය','image'),T_('min_qty','අවම ඇණවුම් ප්‍රමාණය','number'),T_('bulk','නොමිලේ ගෙනැවිත් දීමේ ගණනට ගන්න','bool'),T_('show','සයිට් එකේ පෙන්වන්න','bool'),T_('sort','පිළිවෙල (කුඩා අංකය මුලින්)','number')]},
+ offers:{blank:{title_si:'අලුත් Offer එක',active:false},fields:[T_('title_si','මාතෘකාව (සිංහල)','text'),T_('title_en','Title (English)','text'),T_('body_si','විස්තරය (සිංහල)','area'),T_('body_en','Description (English)','area'),T_('image_url','ඡායාරූපය','image'),T_('active','පෙන්වන්න','bool'),T_('sort','පිළිවෙල','number')]},
+ reels:{blank:{title_si:'අලුත් Reel එක',url:'https://',show:false},fields:[T_('title_si','මාතෘකාව (සිංහල)','text'),T_('title_en','Title (English)','text'),T_('kind','වර්ගය','select',['Reel','Short','Video']),T_('platform','Platform','select',['TikTok','YouTube','Facebook','Instagram']),T_('url','Video link','text'),T_('thumb_url','Thumbnail (YouTube නම් හිස්ව තියන්න)','image'),T_('show','පෙන්වන්න','bool'),T_('sort','පිළිවෙල','number')]},
+ reviews:{blank:{name:'නම',text:'සමාලෝචනය',approved:false},fields:[T_('name','නම','text'),T_('rating','තරු (1-5)','number'),T_('text','සමාලෝචනය','area'),T_('approved','අනුමත කරන්න (සයිට් එකේ පෙන්වන්න)','bool')]}
+};
+const SET=[['freeKm','නොමිලේ බෙදාහැරීමේ දුර (කි.මී.)','number'],['freeDeliveryMinQty','නොමිලේ බෙදාහැරීමට අවම අයිතම ගණන','number'],['minDaysAhead','ඇණවුම් කලින් දැනුම් දිය යුතු අවම දින','number'],['hero_a_si','මුල් පිටුව: පළමු පේළිය (සිං)','text'],['hero_b_si','මුල් පිටුව: දෙවන පේළිය (සිං)','text'],['hero_a_en','Hero line 1 (EN)','text'],['hero_b_en','Hero line 2 (EN)','text'],['hero_lead_si','මුල් පිටුව විස්තරය (සිං)','area'],['hero_lead_en','Hero description (EN)','area'],['welcome_si','WhatsApp බොත්තම එබුවම යන පණිවුඩය (සිං)','area'],['welcome_en','WhatsApp welcome message (EN)','area'],['announce_si','උඩ පටියේ අකුරු (සිං)','text'],['announce_en','Top banner text (EN)','text'],['address_si','ස්ථානය (සිං)','text'],['address_en','Location (EN)','text'],['address_note_si','ලිපිනය විස්තරය (සිං)','text'],['address_note_en','Address note (EN)','text'],['mapQuery','Public map search (landmark පමණක්; නිවසේ ලිපිනය නොදමන්න)','text'],['hours_si','ඇණවුම් භාර ගන්නා වේලාවන් (සිං)','text'],['hours_en','Order hours (EN)','text']];
+const LISTS=[['phones','දුරකථන අංක (පළමු WhatsApp අංකයට ඇණවුම් යනවා)',[['label','සටහන','text'],['number','අංකය (0xxxxxxxxx)','text'],['whatsapp','WhatsApp ඇත','bool']]],
+['emails','Email ලිපින',[['label','සටහන','text'],['email','Email','text']]],
+['socials','Social media (Facebook, Instagram, TikTok, YouTube...)',[['name','නම','text'],['url','Link','text']]],
+['hero_images','මුල් පිටුවේ photos (4ක් යෝග්‍යයි)',[['url','ඡායාරූපය','image']]],
+['strip','මුල් පිටුවේ තීරුවේ දැනුම්දීම් (3ක් යෝග්‍යයි)',[['si','සිංහල','text'],['en','English','text']]],
+['why','ඇයි Sripa Foods? කරුණු',[['si','සිංහල','text'],['en','English','text']]],
+['steps','ඇණවුම් කරන හැටි (පියවර)',[['h_si','මාතෘකාව (සිං)','text'],['h_en','Title (EN)','text'],['p_si','විස්තරය (සිං)','area'],['p_en','Description (EN)','area']]],
+['faq','නිතර අසන ප්‍රශ්න',[['q_si','ප්‍රශ්නය (සිං)','text'],['q_en','Question (EN)','text'],['a_si','පිළිතුර (සිං)','area'],['a_en','Answer (EN)','area']]]];
+const TABS=[['orders','ඇණවුම්'],['items','මෙනුව'],['offers','Offers'],['reels','Reels'],['reviews','Reviews'],['settings','Settings']];
+let tab='orders';
+if(!sb){$('#lmsg').innerHTML='<p class="err">config.js එකේ SUPABASE_URL සහ SUPABASE_ANON_KEY දාන්න.</p>';$('#go').disabled=true}
+else{
+ sb.auth.getSession().then(({data})=>data.session&&start());
+ $('#go').onclick=async()=>{const {error}=await sb.auth.signInWithPassword({email:$('#em').value.trim(),password:$('#pw').value});if(error)$('#lerr').textContent=error.message;else start()};
+ $('#out').onclick=async()=>{await sb.auth.signOut();location.reload()};
+}
+function start(){$('#login').hidden=true;$('#app').hidden=false;render()}
+function note(t,bad){const m=$('#msg');m.className=bad?'err':'ok';m.textContent=t;scrollTo(0,0)}
+async function render(){
+ $('#tabs').innerHTML=TABS.map(([k,l])=>`<button class="${k===tab?'on':''}" data-tab="${k}">${l}</button>`).join('');
+ const m=$('#main');m.textContent='...';
+ try{tab==='orders'?await orders(m):tab==='settings'?await settings(m):await crud(m,tab)}catch(e){m.innerHTML='<p class="err">'+esc(e.message)+'</p>'}
+}
+function field(f,v){const [k,l,type,opts]=f;let i;
+ if(type==='area')i=`<textarea data-k="${k}">${esc(v)}</textarea>`;
+ else if(type==='bool')i=`<input type="checkbox" data-k="${k}" ${v?'checked':''}>`;
+ else if(type==='select')i=`<select data-k="${k}">${opts.map(o=>`<option ${o===v?'selected':''}>${o}</option>`).join('')}</select>`;
+ else if(type==='image')i=`<input data-k="${k}" value="${esc(v)}" placeholder="URL හෝ ෆයිලයක් upload කරන්න"><input type="file" accept="image/*" data-up>${v?`<img class="th" src="${esc(v)}" alt="">`:''}`;
+ else i=`<input data-k="${k}" type="${type==='number'?'number':'text'}" step="any" value="${esc(v)}">`;
+ return `<label class="f"><span>${l}</span>${i}</label>`}
+function read(box,row){const o={};box.querySelectorAll('[data-k]').forEach(e=>{if(!row&&e.closest('[data-list]'))return;const k=e.dataset.k;o[k]=e.type==='checkbox'?e.checked:e.type==='number'?(e.value===''?null:Number(e.value)):e.value})
+ box.querySelectorAll('[data-list]').forEach(f=>{if(!row)o[f.dataset.list]=[...f.querySelectorAll('.lrow')].map(r=>read(r,1))});return o}
+function lrow(sub,v){return `<div class="lrow card">${sub.map(f=>field(f,v&&v[f[0]])).join('')}<button class="btn del" data-delrow type="button">මකන්න</button></div>`}
+function lbox(L,vals){return `<fieldset data-list="${L[0]}" class="card"><legend><b>${L[1]}</b></legend>${(vals||[]).map(v=>lrow(L[2],v)).join('')}<button class="btn alt" data-addrow type="button">+ එකතු කරන්න</button></fieldset>`}
+async function crud(m,t){
+ const S=SCHEMA[t];let q=sb.from(t).select('*');q=t==='reviews'?q.order('approved').order('created_at',{ascending:false}):q.order('sort').order('id');
+ const {data,error}=await q;if(error)throw error;
+ m.innerHTML=`<div class="bar"><button class="btn alt" data-add>+ අලුතින් එකතු කරන්න</button>${t==='items'&&!data.length?'<button class="btn" data-seed>Default මෙනුව import කරන්න</button>':''}</div>`+
+ data.map(r=>`<div class="card" data-id="${r.id}">${S.fields.map(f=>field(f,r[f[0]])).join('')}${t==='reviews'?`<small>${new Date(r.created_at).toLocaleString()}</small>`:''}<div class="acts"><button class="btn" data-save>Save</button><button class="btn del" data-del>Delete</button></div></div>`).join('')||'<p>තවම කිසිවක් නැහැ.</p>'}
+async function orders(m){
+ const {data,error}=await sb.from('orders').select('*').order('created_at',{ascending:false}).limit(200);if(error)throw error;
+ const st=['new','confirmed','delivered','cancelled'];
+ m.innerHTML=data.map(o=>`<div class="card" data-id="${o.id}"><b>${esc(o.name)}</b> · <a href="tel:${esc(o.phone)}">${esc(o.phone)}</a> · <small>${new Date(o.created_at).toLocaleString()}</small><br>${(o.items||[]).map(i=>esc(i.name)+' × '+i.qty).join(', ')}<br>Qty ${o.total_qty}${o.est_total!=null?' · Rs. '+o.est_total:''} · ${esc(o.method)} · ${esc(o.date)} ${esc(o.time||'')}<br>${esc(o.address||'')}${o.lat?` · <a target="_blank" href="https://www.google.com/maps?q=${o.lat},${o.lng}">Map</a>`:''}${o.occasion?' · '+esc(o.occasion):''}${o.people?' · '+o.people+' ජනතාව':''}${o.email?'<br>'+esc(o.email):''}${o.allergy?'<br>⚠ '+esc(o.allergy):''}${o.notes?'<br>'+esc(o.notes):''}<div class="acts"><select data-status>${st.map(s=>`<option ${s===o.status?'selected':''}>${s}</option>`).join('')}</select><button class="btn del" data-delo>Delete</button></div></div>`).join('')||'<p>තවම ඇණවුම් නැහැ.</p>'}
+async function settings(m){
+ const {data}=await sb.from('settings').select('data').eq('id',1).maybeSingle();const v=Object.assign({},D.settings,data&&data.data);
+ m.innerHTML=`<div class="card" id="setbox">${SET.map(f=>field(f,v[f[0]])).join('')}${LISTS.map(L=>lbox(L,v[L[0]])).join('')}<div class="acts"><button class="btn" data-saveset>Save</button></div></div>`}
+async function up(file){
+ const b=await createImageBitmap(file),s=Math.min(1,1200/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=b.width*s;c.height=b.height*s;c.getContext('2d').drawImage(b,0,0,c.width,c.height);
+ const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.85)),path='u/'+Date.now()+'.jpg';
+ const {error}=await sb.storage.from('media').upload(path,blob,{contentType:'image/jpeg'});if(error)throw error;
+ return sb.storage.from('media').getPublicUrl(path).data.publicUrl}
+document.addEventListener('change',async e=>{
+ const el=e.target;
+ if(el.dataset.up&&el.files[0]){try{note('Upload වෙමින්...');const u=await up(el.files[0]);el.previousElementSibling.value=u;note('Upload වුණා. Save එබීම අමතක කරන්න.')}catch(x){note(x.message,1)}}
+ if(el.dataset.status){const {error}=await sb.from('orders').update({status:el.value}).eq('id',el.closest('.card').dataset.id);note(error?error.message:'Status update වුණා',!!error)}
+});
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('button');if(!b)return;
+ try{
+  if(b.dataset.tab){tab=b.dataset.tab;note('');return render()}
+  if(b.hasAttribute('data-delrow')){b.closest('.lrow').remove();return note('ඉවත් කළා. Save එබීම අමතක කරන්න.')}
+  if(b.hasAttribute('data-addrow')){const L=LISTS.find(x=>x[0]===b.closest('[data-list]').dataset.list);b.insertAdjacentHTML('beforebegin',lrow(L[2],{whatsapp:false}));return}
+  const card=b.closest('.card'),id=card&&card.dataset.id;
+  if(b.hasAttribute('data-add')){const {error}=await sb.from(tab).insert(SCHEMA[tab].blank);if(error)throw error;note('අලුත් එකක් එකතු වුණා. පහළට ගිහින් සකස් කරන්න.');return render()}
+  if(b.hasAttribute('data-seed')){const rows=D.items.map((i,n)=>({name_si:i.n.si,name_en:i.n.en,cat:i.cat,price:i.price,unit_si:i.u.si,unit_en:i.u.en,desc_si:i.d.si,desc_en:i.d.en,image_url:i.img||null,min_qty:i.min||1,bulk:i.bulk!==false,show:true,sort:n}));const {error}=await sb.from('items').insert(rows);if(error)throw error;note('Import වුණා');return render()}
+  if(b.hasAttribute('data-save')){const {error}=await sb.from(tab).update(read(card)).eq('id',id);if(error)throw error;return note('Save වුණා')}
+  if(b.hasAttribute('data-del')||b.hasAttribute('data-delo')){if(!confirm('මේක මකන්නද?'))return;const {error}=await sb.from(b.hasAttribute('data-delo')?'orders':tab).delete().eq('id',id);if(error)throw error;note('මැකුවා');return render()}
+  if(b.hasAttribute('data-saveset')){const {error}=await sb.from('settings').upsert({id:1,data:read($('#setbox'))});if(error)throw error;return note('Settings save වුණා. Site එක refresh කළාම පෙනෙනවා.')}
+ }catch(x){note(x.message,1)}
+});
+</script></body></html>
