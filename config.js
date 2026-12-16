@@ -6,6 +6,6 @@
   database-backed admin, reviews, and order storage require Supabase.
 */
 window.SRIPA_CONFIG = {
-  SUPABASE_URL: "",
-  SUPABASE_ANON_KEY: ""
+  SUPABASE_URL: "https://rnnocdajaebomlkyshsr.supabase.co",
+  SUPABASE_ANON_KEY: "sb_publishable_7NRYjdMjLtFFFmJ8nVtWbQ_7BKozk1i"
 };
