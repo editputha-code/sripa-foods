@@ -1,112 +1,932 @@
 <!DOCTYPE html>
-<html lang="si"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>Sripa Foods Admin</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;700&display=swap" rel="stylesheet">
-<style>
-*{box-sizing:border-box}body{margin:0;font:15px/1.5 'Noto Sans Sinhala',system-ui,sans-serif;background:#F4F1E8;color:#1E1B16}
-header{background:#0C2C16;color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px;position:sticky;top:0;z-index:5}
-header a,header button{color:#fff}.wrap{max-width:900px;margin:0 auto;padding:14px}
-#tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 14px;background:#fff;border-bottom:1px solid #ddd}
-#tabs button{border:0;background:#eee;padding:9px 14px;border-radius:99px;font:inherit;font-weight:700;white-space:nowrap;cursor:pointer}
-#tabs button.on{background:#D44A06;color:#fff}
-.card{background:#fff;border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 0 0 1px #e3ddcd}
-.f{display:block;margin-bottom:10px}.f span{display:block;font-weight:700;font-size:13px;color:#123F20}
-input,select,textarea{width:100%;font:inherit;padding:9px 10px;border:1.5px solid #c9c2b0;border-radius:10px;background:#fff}
-input[type=checkbox]{width:auto;transform:scale(1.4);margin:6px}textarea{min-height:64px}
-.btn,button.b{border:0;border-radius:99px;padding:9px 18px;font:inherit;font-weight:700;background:#123F20;color:#fff;cursor:pointer}
-.btn.del,.del{background:#B3210C}.btn.alt{background:#D44A06}.acts{display:flex;gap:8px;margin-top:8px}.bar{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
-.th{max-width:140px;border-radius:10px;margin-top:6px;display:block}.err{color:#B3210C;font-weight:700}.ok{color:#14702b;font-weight:700}
-#login{max-width:360px;margin:12vh auto;background:#fff;padding:22px;border-radius:16px}#login input{margin-bottom:10px}
-small{color:#666}
-</style></head><body>
-<div id="login"><h2>Sripa Foods Admin</h2><div id="lmsg"></div>
-<input id="em" type="email" placeholder="Email" autocomplete="username"><input id="pw" type="password" placeholder="Password" autocomplete="current-password">
-<button class="btn" id="go" style="width:100%">Login</button><p class="err" id="lerr"></p></div>
-<div id="app" hidden>
-<header><b>Sripa Foods Admin</b><span><a href="index.html" target="_blank">Site බලන්න</a> · <button class="b" id="out">Logout</button></span></header>
-<div id="tabs"></div><div class="wrap"><p id="msg" class="ok"></p><div id="main"></div></div></div>
+<html lang="si">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Sripa Foods — Advanced Admin Panel</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="config.js"></script><script src="defaults.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script src="config.js"></script>
+<script src="defaults.js"></script>
+<style>
+:root{
+  --leaf:#1F4E2F; --leaf-deep:#12301C; --leaf-soft:#EBF2E7;
+  --orange:#C64E15; --gold:#D9A441;
+  --bg:#F4F2EC; --card:#FFFFFF; --ink:#1E1B16; --muted:#686055; --line:#E2DCD0;
+  --ok:#15733B; --ok-bg:#E3F4E9; --warn:#9A6700; --warn-bg:#FFF5DB;
+  --err:#B3210C; --err-bg:#FDECE9; --info:#1D4ED8; --info-bg:#E8F0FE;
+  --font:'Bricolage Grotesque','Noto Sans Sinhala',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;font:14.5px/1.55 var(--font);background:var(--bg);color:var(--ink)}
+a{color:var(--leaf)}
+button,input,select,textarea{font:inherit}
+
+/* Login */
+.login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at top right,#e5eee0,var(--bg))}
+.login-card{width:100%;max-width:400px;background:var(--card);border-radius:20px;padding:30px;box-shadow:0 16px 40px rgba(18,48,28,.12);border:1px solid var(--line)}
+.login-brand{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.login-brand img{height:48px;width:auto}
+.login-brand h1{font-size:1.35rem;margin:0;color:var(--leaf-deep)}
+.login-brand small{color:var(--muted)}
+.login-card input{width:100%;padding:11px 13px;border:1.5px solid #C9C2B0;border-radius:10px;margin-bottom:12px;background:#fff}
+
+/* App Shell */
+.app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+aside.side{background:var(--leaf-deep);color:#EAF2E7;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;padding:18px 14px;overflow-y:auto}
+.side-brand{display:flex;align-items:center;gap:10px;padding:4px 6px 16px;border-bottom:1px solid rgba(255,255,255,.12);margin-bottom:14px}
+.side-brand img{height:38px}
+.side-brand b{font-size:1.05rem;color:#fff;display:block;line-height:1.15}
+.side-brand small{font-size:.76rem;color:#A9C2AE}
+.nav{display:flex;flex-direction:column;gap:4px;flex:1}
+.nav button{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;border:0;background:transparent;color:#DCE8D8;padding:10px 12px;border-radius:10px;font-weight:600;cursor:pointer;transition:background .15s,color .15s}
+.nav button:hover{background:rgba(255,255,255,.08);color:#fff}
+.nav button.on{background:var(--orange);color:#fff}
+.nav .badge{background:rgba(255,255,255,.2);color:#fff;font-size:.74rem;padding:1px 7px;border-radius:99px;font-weight:800}
+.side-foot{border-top:1px solid rgba(255,255,255,.12);padding-top:12px;display:flex;flex-direction:column;gap:8px}
+.side-foot a,.side-foot button{display:flex;align-items:center;justify-content:center;gap:6px;padding:9px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:transparent;color:#fff;text-decoration:none;font-weight:700;cursor:pointer;font-size:.88rem}
+.side-foot a:hover,.side-foot button:hover{background:rgba(255,255,255,.1)}
+
+main.content{padding:22px 26px 50px;min-width:0}
+.topbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px}
+.topbar h2{margin:0;font-size:1.55rem;color:var(--leaf-deep)}
+.topbar .actions{display:flex;gap:8px;flex-wrap:wrap}
+
+/* Toast */
+#toast{position:fixed;right:20px;bottom:20px;z-index:100;background:var(--leaf-deep);color:#fff;padding:12px 18px;border-radius:12px;font-weight:700;box-shadow:0 12px 30px rgba(0,0,0,.22);display:none;max-width:340px}
+#toast.show{display:block}
+#toast.err{background:var(--err)}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:10px;padding:9px 16px;font-weight:700;font-size:.9rem;background:var(--leaf);color:#fff;cursor:pointer;text-decoration:none;transition:opacity .15s,background .15s}
+.btn:hover{opacity:.92}
+.btn.alt{background:var(--orange)}
+.btn.del{background:var(--err)}
+.btn.wa{background:#1B8F4A}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn.sm{padding:6px 11px;font-size:.82rem;border-radius:8px}
+
+/* Cards & Grid */
+.card{background:var(--card);border-radius:16px;padding:18px;margin-bottom:14px;border:1px solid var(--line);box-shadow:0 2px 10px rgba(0,0,0,.02)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:14px;margin-bottom:18px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.kpi small{color:var(--muted);font-weight:600;font-size:.8rem;display:block}
+.kpi strong{font-size:1.55rem;color:var(--leaf-deep);display:block;margin-top:4px;line-height:1.15}
+.kpi.warn strong{color:var(--warn)}
+.kpi.ok strong{color:var(--ok)}
+.kpi.alt strong{color:var(--orange)}
+.charts-grid{display:grid;grid-template-columns:1.4fr .8fr;gap:16px;margin-bottom:18px}
+.chart-box{height:240px;position:relative}
+
+/* Filters / Toolbars */
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.toolbar input,.toolbar select{padding:8px 12px;border:1.5px solid #C9C2B0;border-radius:10px;background:#fff;font-size:.9rem}
+.toolbar input[type=search]{min-width:220px;flex:1 1 220px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1.5px solid var(--line);background:#fff;color:var(--ink);padding:5px 12px;border-radius:99px;font-weight:700;font-size:.82rem;cursor:pointer}
+.chip.on{background:var(--leaf);color:#fff;border-color:var(--leaf)}
+
+/* Status Pills */
+.st{display:inline-flex;align-items:center;padding:2px 9px;border-radius:99px;font-size:.76rem;font-weight:800;text-transform:uppercase;letter-spacing:.03em}
+.st.new{background:var(--info-bg);color:var(--info)}
+.st.confirmed{background:var(--warn-bg);color:var(--warn)}
+.st.delivered{background:var(--ok-bg);color:var(--ok)}
+.st.cancelled{background:var(--err-bg);color:var(--err)}
+
+/* Orders */
+.ord-head{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;margin-bottom:8px}
+.ord-meta{font-size:.84rem;color:var(--muted)}
+.ord-items{background:var(--bg);border-radius:10px;padding:9px 12px;margin:8px 0;font-size:.9rem}
+.allergy-tag{display:inline-block;background:var(--err-bg);color:var(--err);font-weight:700;padding:3px 9px;border-radius:8px;font-size:.82rem;margin-top:6px}
+.promo-tag{display:inline-block;background:var(--ok-bg);color:var(--ok);font-weight:700;padding:2px 8px;border-radius:6px;font-size:.78rem}
+.acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.acts select{padding:6px 10px;border:1.5px solid #C9C2B0;border-radius:8px;background:#fff;font-weight:700;font-size:.85rem}
+
+/* Forms inside cards */
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.f{display:block;margin-bottom:10px}
+.f span{display:block;font-weight:700;font-size:12.5px;color:var(--leaf-deep);margin-bottom:3px}
+.f input,.f select,.f textarea{width:100%;padding:8px 10px;border:1.5px solid #C9C2B0;border-radius:9px;background:#fff;font-size:.9rem}
+.f textarea{min-height:60px;resize:vertical}
+.checks{display:flex;flex-wrap:wrap;gap:16px;margin:6px 0 10px}
+.checks label{display:inline-flex;align-items:center;gap:6px;font-weight:600;cursor:pointer}
+.checks input[type=checkbox]{width:18px;height:18px;accent-color:var(--leaf)}
+.th{max-width:140px;max-height:110px;object-fit:cover;border-radius:10px;margin-top:6px;display:block;border:1px solid var(--line)}
+
+/* Media Gallery */
+.media-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:14px}
+.media-card{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.media-card img{width:100%;aspect-ratio:4/3;object-fit:cover;background:#eee}
+.media-card .mb{padding:8px 10px;display:flex;flex-direction:column;gap:6px;font-size:.78rem}
+.media-card .mb strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* Leaderboard */
+.top-list{display:flex;flex-direction:column;gap:8px}
+.top-row{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:.9rem}
+.top-bar{flex:1;height:8px;background:var(--bg);border-radius:99px;overflow:hidden}
+.top-bar i{display:block;height:100%;background:var(--leaf);border-radius:99px}
+
+.lrow{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
+fieldset.card legend{font-weight:800;color:var(--leaf-deep);padding:0 6px}
+.err{color:var(--err);font-weight:700}
+.muted{color:var(--muted)}
+.subtabs{display:flex;gap:8px;margin-bottom:14px;border-bottom:1px solid var(--line);padding-bottom:10px}
+
+@media (max-width:900px){
+  .app{grid-template-columns:1fr}
+  aside.side{position:static;height:auto;padding:12px}
+  .nav{flex-direction:row;overflow-x:auto;padding-bottom:4px}
+  .nav button{white-space:nowrap;flex:none}
+  .side-foot{flex-direction:row;margin-top:8px}
+  .charts-grid{grid-template-columns:1fr}
+  main.content{padding:14px 14px 60px}
+}
+</style>
+</head>
+<body>
+
+<div id="loginView" class="login-wrap">
+  <div class="login-card">
+    <div class="login-brand">
+      <img src="favicon.png" alt="Sripa Foods">
+      <div><h1>Sripa Foods Admin</h1><small>Advanced Store Dashboard</small></div>
+    </div>
+    <div id="lmsg"></div>
+    <input id="em" type="email" placeholder="Admin Email" autocomplete="username">
+    <input id="pw" type="password" placeholder="Password" autocomplete="current-password">
+    <button class="btn" id="go" style="width:100%;padding:12px">Login</button>
+    <p class="err" id="lerr" style="margin-top:10px"></p>
+  </div>
+</div>
+
+<div id="appView" class="app" hidden>
+  <aside class="side">
+    <div class="side-brand">
+      <img src="favicon.png" alt="">
+      <div><b>Sripa Foods</b><small>Admin Panel</small></div>
+    </div>
+    <nav class="nav" id="nav"></nav>
+    <div class="side-foot">
+      <a href="index.html" target="_blank">🌐 Live Site</a>
+      <button id="out" type="button">Logout</button>
+    </div>
+  </aside>
+  <main class="content">
+    <div class="topbar">
+      <h2 id="pageTitle">Dashboard</h2>
+      <div class="actions" id="topActions"></div>
+    </div>
+    <div id="main"></div>
+  </main>
+</div>
+
+<div id="toast"></div>
+
 <script>
-const $=s=>document.querySelector(s),C=window.SRIPA_CONFIG||{},D=SRIPA_DEFAULTS;
-const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const sb=(C.SUPABASE_URL&&window.supabase)?supabase.createClient(C.SUPABASE_URL,C.SUPABASE_ANON_KEY):null;
-const T_=(a,b,c,d)=>[a,b,c,d];
-const SCHEMA={
- items:{blank:{name_si:'අලුත් අයිතමය',cat:'sweet',show:false},fields:[T_('name_si','නම (සිංහල)','text'),T_('name_en','Name (English)','text'),T_('cat','වර්ගය','select',['sweet','cake']),T_('price','මිල (රු.)','number'),T_('unit_si','ඒකකය (සිංහල)','text'),T_('unit_en','Unit (English)','text'),T_('desc_si','විස්තරය (සිංහල)','area'),T_('desc_en','Description (English)','area'),T_('image_url','ඡායාරූපය','image'),T_('min_qty','අවම ඇණවුම් ප්‍රමාණය','number'),T_('bulk','නොමිලේ ගෙනැවිත් දීමේ ගණනට ගන්න','bool'),T_('show','සයිට් එකේ පෙන්වන්න','bool'),T_('sort','පිළිවෙල (කුඩා අංකය මුලින්)','number')]},
- offers:{blank:{title_si:'අලුත් Offer එක',active:false},fields:[T_('title_si','මාතෘකාව (සිංහල)','text'),T_('title_en','Title (English)','text'),T_('body_si','විස්තරය (සිංහල)','area'),T_('body_en','Description (English)','area'),T_('image_url','ඡායාරූපය','image'),T_('active','පෙන්වන්න','bool'),T_('sort','පිළිවෙල','number')]},
- reels:{blank:{title_si:'අලුත් Reel එක',url:'https://',show:false},fields:[T_('title_si','මාතෘකාව (සිංහල)','text'),T_('title_en','Title (English)','text'),T_('kind','වර්ගය','select',['Reel','Short','Video']),T_('platform','Platform','select',['TikTok','YouTube','Facebook','Instagram']),T_('url','Video link','text'),T_('thumb_url','Thumbnail (YouTube නම් හිස්ව තියන්න)','image'),T_('show','පෙන්වන්න','bool'),T_('sort','පිළිවෙල','number')]},
- reviews:{blank:{name:'නම',text:'සමාලෝචනය',approved:false},fields:[T_('name','නම','text'),T_('rating','තරු (1-5)','number'),T_('text','සමාලෝචනය','area'),T_('approved','අනුමත කරන්න (සයිට් එකේ පෙන්වන්න)','bool')]}
-};
-const SET=[['freeKm','නොමිලේ බෙදාහැරීමේ දුර (කි.මී.)','number'],['freeDeliveryMinQty','නොමිලේ බෙදාහැරීමට අවම අයිතම ගණන','number'],['minDaysAhead','ඇණවුම් කලින් දැනුම් දිය යුතු අවම දින','number'],['hero_a_si','මුල් පිටුව: පළමු පේළිය (සිං)','text'],['hero_b_si','මුල් පිටුව: දෙවන පේළිය (සිං)','text'],['hero_a_en','Hero line 1 (EN)','text'],['hero_b_en','Hero line 2 (EN)','text'],['hero_lead_si','මුල් පිටුව විස්තරය (සිං)','area'],['hero_lead_en','Hero description (EN)','area'],['welcome_si','WhatsApp බොත්තම එබුවම යන පණිවුඩය (සිං)','area'],['welcome_en','WhatsApp welcome message (EN)','area'],['announce_si','උඩ පටියේ අකුරු (සිං)','text'],['announce_en','Top banner text (EN)','text'],['address_si','ස්ථානය (සිං)','text'],['address_en','Location (EN)','text'],['address_note_si','ලිපිනය විස්තරය (සිං)','text'],['address_note_en','Address note (EN)','text'],['mapQuery','Public map search (landmark පමණක්; නිවසේ ලිපිනය නොදමන්න)','text'],['hours_si','ඇණවුම් භාර ගන්නා වේලාවන් (සිං)','text'],['hours_en','Order hours (EN)','text']];
-const LISTS=[['phones','දුරකථන අංක (පළමු WhatsApp අංකයට ඇණවුම් යනවා)',[['label','සටහන','text'],['number','අංකය (0xxxxxxxxx)','text'],['whatsapp','WhatsApp ඇත','bool']]],
-['emails','Email ලිපින',[['label','සටහන','text'],['email','Email','text']]],
-['socials','Social media (Facebook, Instagram, TikTok, YouTube...)',[['name','නම','text'],['url','Link','text']]],
-['hero_images','මුල් පිටුවේ photos (4ක් යෝග්‍යයි)',[['url','ඡායාරූපය','image']]],
-['strip','මුල් පිටුවේ තීරුවේ දැනුම්දීම් (3ක් යෝග්‍යයි)',[['si','සිංහල','text'],['en','English','text']]],
-['why','ඇයි Sripa Foods? කරුණු',[['si','සිංහල','text'],['en','English','text']]],
-['steps','ඇණවුම් කරන හැටි (පියවර)',[['h_si','මාතෘකාව (සිං)','text'],['h_en','Title (EN)','text'],['p_si','විස්තරය (සිං)','area'],['p_en','Description (EN)','area']]],
-['faq','නිතර අසන ප්‍රශ්න',[['q_si','ප්‍රශ්නය (සිං)','text'],['q_en','Question (EN)','text'],['a_si','පිළිතුර (සිං)','area'],['a_en','Answer (EN)','area']]]];
-const TABS=[['orders','ඇණවුම්'],['items','මෙනුව'],['offers','Offers'],['reels','Reels'],['reviews','Reviews'],['settings','Settings']];
-let tab='orders';
-if(!sb){$('#lmsg').innerHTML='<p class="err">config.js එකේ SUPABASE_URL සහ SUPABASE_ANON_KEY දාන්න.</p>';$('#go').disabled=true}
-else{
- sb.auth.getSession().then(({data})=>data.session&&start());
- $('#go').onclick=async()=>{const {error}=await sb.auth.signInWithPassword({email:$('#em').value.trim(),password:$('#pw').value});if(error)$('#lerr').textContent=error.message;else start()};
- $('#out').onclick=async()=>{await sb.auth.signOut();location.reload()};
+const $ = s => document.querySelector(s);
+const C = window.SRIPA_CONFIG || {};
+const D = window.SRIPA_DEFAULTS;
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money = n => "Rs. " + Math.round(Number(n) || 0).toLocaleString("en-LK");
+const digitsOnly = n => String(n || "").replace(/\D/g, "");
+const waNum = n => "94" + digitsOnly(n).replace(/^94/, "").replace(/^0/, "");
+
+const sb = (C.SUPABASE_URL && C.SUPABASE_ANON_KEY && window.supabase)
+  ? supabase.createClient(C.SUPABASE_URL, C.SUPABASE_ANON_KEY)
+  : null;
+
+const TABS = [
+  ["dashboard", "📊 Dashboard"],
+  ["orders", "🛒 ඇණවුම් (Orders)"],
+  ["items", "🧁 මෙනුව (Menu)"],
+  ["media", "🖼️ Media Gallery"],
+  ["offers", "🎁 Offers & Promos"],
+  ["reels", "🎬 Reels & Videos"],
+  ["reviews", "⭐ Reviews"],
+  ["settings", "⚙️ Settings"]
+];
+
+let tab = "dashboard";
+let offerSub = "offers";
+let ordFilter = { q: "", status: "all", date: "" };
+let menuFilter = { q: "", cat: "all" };
+let revFilter = "all";
+let cache = { orders: [], items: [], offers: [], promos: [], reels: [], reviews: [] };
+let charts = [];
+
+function toast(msg, bad){
+  const el = $("#toast");
+  el.textContent = msg;
+  el.className = "show" + (bad ? " err" : "");
+  clearTimeout(window._tt);
+  window._tt = setTimeout(() => { el.className = ""; }, 3500);
 }
-function start(){$('#login').hidden=true;$('#app').hidden=false;render()}
-function note(t,bad){const m=$('#msg');m.className=bad?'err':'ok';m.textContent=t;scrollTo(0,0)}
+
+/* Auth */
+if(!sb){
+  $("#lmsg").innerHTML = '<p class="err">config.js එකේ SUPABASE_URL සහ SUPABASE_ANON_KEY දාන්න.</p>';
+  $("#go").disabled = true;
+} else {
+  sb.auth.getSession().then(({ data }) => { if(data.session) start(); });
+  $("#go").onclick = async () => {
+    $("#lerr").textContent = "";
+    const { error } = await sb.auth.signInWithPassword({ email: $("#em").value.trim(), password: $("#pw").value });
+    if(error) $("#lerr").textContent = error.message;
+    else start();
+  };
+  $("#pw").addEventListener("keydown", e => { if(e.key === "Enter") $("#go").click(); });
+  $("#out").onclick = async () => { await sb.auth.signOut(); location.reload(); };
+}
+
+function start(){
+  $("#loginView").hidden = true;
+  $("#appView").hidden = false;
+  renderNav();
+  render();
+}
+
+function renderNav(){
+  const newCount = cache.orders.filter(o => o.status === "new").length;
+  const pendRev = cache.reviews.filter(r => !r.approved).length;
+  $("#nav").innerHTML = TABS.map(([k, l]) => {
+    const b = k === "orders" && newCount ? `<span class="badge">${newCount}</span>` :
+              k === "reviews" && pendRev ? `<span class="badge">${pendRev}</span>` : "";
+    return `<button class="${k === tab ? "on" : ""}" data-tab="${k}"><span>${l}</span>${b}</button>`;
+  }).join("");
+}
+
+function destroyCharts(){
+  charts.forEach(c => { try { c.destroy(); } catch {} });
+  charts = [];
+}
+
+async function fetchCounts(){
+  const [o, r] = await Promise.all([
+    sb.from("orders").select("id,status"),
+    sb.from("reviews").select("id,approved")
+  ]);
+  if(o.data) cache.orders = o.data.map(x => Object.assign({}, x));
+  if(r.data) cache.reviews = r.data.map(x => Object.assign({}, x));
+  renderNav();
+}
+
 async function render(){
- $('#tabs').innerHTML=TABS.map(([k,l])=>`<button class="${k===tab?'on':''}" data-tab="${k}">${l}</button>`).join('');
- const m=$('#main');m.textContent='...';
- try{tab==='orders'?await orders(m):tab==='settings'?await settings(m):await crud(m,tab)}catch(e){m.innerHTML='<p class="err">'+esc(e.message)+'</p>'}
+  destroyCharts();
+  $("#pageTitle").textContent = (TABS.find(x => x[0] === tab) || ["", "Admin"])[1];
+  $("#topActions").innerHTML = "";
+  const m = $("#main");
+  m.innerHTML = '<div class="card muted">Loading...</div>';
+  try{
+    if(tab === "dashboard") await viewDashboard(m);
+    else if(tab === "orders") await viewOrders(m);
+    else if(tab === "items") await viewItems(m);
+    else if(tab === "media") await viewMedia(m);
+    else if(tab === "offers") await viewOffersAndPromos(m);
+    else if(tab === "reels") await viewReels(m);
+    else if(tab === "reviews") await viewReviews(m);
+    else if(tab === "settings") await viewSettings(m);
+  } catch(e){
+    m.innerHTML = `<div class="card err">Error: ${esc(e.message)}</div>`;
+  }
+  renderNav();
 }
-function field(f,v){const [k,l,type,opts]=f;let i;
- if(type==='area')i=`<textarea data-k="${k}">${esc(v)}</textarea>`;
- else if(type==='bool')i=`<input type="checkbox" data-k="${k}" ${v?'checked':''}>`;
- else if(type==='select')i=`<select data-k="${k}">${opts.map(o=>`<option ${o===v?'selected':''}>${o}</option>`).join('')}</select>`;
- else if(type==='image')i=`<input data-k="${k}" value="${esc(v)}" placeholder="URL හෝ ෆයිලයක් upload කරන්න"><input type="file" accept="image/*" data-up>${v?`<img class="th" src="${esc(v)}" alt="">`:''}`;
- else i=`<input data-k="${k}" type="${type==='number'?'number':'text'}" step="any" value="${esc(v)}">`;
- return `<label class="f"><span>${l}</span>${i}</label>`}
-function read(box,row){const o={};box.querySelectorAll('[data-k]').forEach(e=>{if(!row&&e.closest('[data-list]'))return;const k=e.dataset.k;o[k]=e.type==='checkbox'?e.checked:e.type==='number'?(e.value===''?null:Number(e.value)):e.value})
- box.querySelectorAll('[data-list]').forEach(f=>{if(!row)o[f.dataset.list]=[...f.querySelectorAll('.lrow')].map(r=>read(r,1))});return o}
-function lrow(sub,v){return `<div class="lrow card">${sub.map(f=>field(f,v&&v[f[0]])).join('')}<button class="btn del" data-delrow type="button">මකන්න</button></div>`}
-function lbox(L,vals){return `<fieldset data-list="${L[0]}" class="card"><legend><b>${L[1]}</b></legend>${(vals||[]).map(v=>lrow(L[2],v)).join('')}<button class="btn alt" data-addrow type="button">+ එකතු කරන්න</button></fieldset>`}
-async function crud(m,t){
- const S=SCHEMA[t];let q=sb.from(t).select('*');q=t==='reviews'?q.order('approved').order('created_at',{ascending:false}):q.order('sort').order('id');
- const {data,error}=await q;if(error)throw error;
- m.innerHTML=`<div class="bar"><button class="btn alt" data-add>+ අලුතින් එකතු කරන්න</button>${t==='items'&&!data.length?'<button class="btn" data-seed>Default මෙනුව import කරන්න</button>':''}</div>`+
- data.map(r=>`<div class="card" data-id="${r.id}">${S.fields.map(f=>field(f,r[f[0]])).join('')}${t==='reviews'?`<small>${new Date(r.created_at).toLocaleString()}</small>`:''}<div class="acts"><button class="btn" data-save>Save</button><button class="btn del" data-del>Delete</button></div></div>`).join('')||'<p>තවම කිසිවක් නැහැ.</p>'}
-async function orders(m){
- const {data,error}=await sb.from('orders').select('*').order('created_at',{ascending:false}).limit(200);if(error)throw error;
- const st=['new','confirmed','delivered','cancelled'];
- m.innerHTML=data.map(o=>`<div class="card" data-id="${o.id}"><b>${esc(o.name)}</b> · <a href="tel:${esc(o.phone)}">${esc(o.phone)}</a> · <small>${new Date(o.created_at).toLocaleString()}</small><br>${(o.items||[]).map(i=>esc(i.name)+' × '+i.qty).join(', ')}<br>Qty ${o.total_qty}${o.est_total!=null?' · Rs. '+o.est_total:''} · ${esc(o.method)} · ${esc(o.date)} ${esc(o.time||'')}<br>${esc(o.address||'')}${o.lat?` · <a target="_blank" href="https://www.google.com/maps?q=${o.lat},${o.lng}">Map</a>`:''}${o.occasion?' · '+esc(o.occasion):''}${o.people?' · '+o.people+' ජනතාව':''}${o.email?'<br>'+esc(o.email):''}${o.allergy?'<br>⚠ '+esc(o.allergy):''}${o.notes?'<br>'+esc(o.notes):''}<div class="acts"><select data-status>${st.map(s=>`<option ${s===o.status?'selected':''}>${s}</option>`).join('')}</select><button class="btn del" data-delo>Delete</button></div></div>`).join('')||'<p>තවම ඇණවුම් නැහැ.</p>'}
-async function settings(m){
- const {data}=await sb.from('settings').select('data').eq('id',1).maybeSingle();const v=Object.assign({},D.settings,data&&data.data);
- m.innerHTML=`<div class="card" id="setbox">${SET.map(f=>field(f,v[f[0]])).join('')}${LISTS.map(L=>lbox(L,v[L[0]])).join('')}<div class="acts"><button class="btn" data-saveset>Save</button></div></div>`}
-async function up(file){
- const b=await createImageBitmap(file),s=Math.min(1,1200/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=b.width*s;c.height=b.height*s;c.getContext('2d').drawImage(b,0,0,c.width,c.height);
- const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.85)),path='u/'+Date.now()+'.jpg';
- const {error}=await sb.storage.from('media').upload(path,blob,{contentType:'image/jpeg'});if(error)throw error;
- return sb.storage.from('media').getPublicUrl(path).data.publicUrl}
-document.addEventListener('change',async e=>{
- const el=e.target;
- if(el.dataset.up&&el.files[0]){try{note('Upload වෙමින්...');const u=await up(el.files[0]);el.previousElementSibling.value=u;note('Upload වුණා. Save එබීම අමතක කරන්න.')}catch(x){note(x.message,1)}}
- if(el.dataset.status){const {error}=await sb.from('orders').update({status:el.value}).eq('id',el.closest('.card').dataset.id);note(error?error.message:'Status update වුණා',!!error)}
+
+/* ================= 1. DASHBOARD ================= */
+async function viewDashboard(m){
+  $("#topActions").innerHTML = `<button class="btn ghost sm" id="refreshDash">↻ Refresh</button>`;
+  const [oRes, rRes, pRes, iRes] = await Promise.all([
+    sb.from("orders").select("*").order("created_at", { ascending: false }).limit(500),
+    sb.from("reviews").select("*"),
+    sb.from("promo_codes").select("id,active"),
+    sb.from("items").select("id,show")
+  ]);
+  const orders = oRes.data || [];
+  const reviews = rRes.data || [];
+  const promos = (pRes.data || []).filter(p => p.active);
+  cache.orders = orders;
+  cache.reviews = reviews;
+
+  const today = new Date().toISOString().slice(0, 10);
+  const todayOrders = orders.filter(o => (o.created_at || "").slice(0, 10) === today);
+  const newOrders = orders.filter(o => o.status === "new");
+  const validOrders = orders.filter(o => o.status !== "cancelled");
+  const revenue = validOrders.reduce((a, o) => a + (Number(o.est_total) || 0), 0);
+  const avgVal = validOrders.length ? revenue / validOrders.length : 0;
+
+  // Last 7 days series
+  const days = [];
+  for(let i = 6; i >= 0; i--){
+    const d = new Date(); d.setDate(d.getDate() - i);
+    days.push(d.toISOString().slice(0, 10));
+  }
+  const dayRev = days.map(d => validOrders.filter(o => (o.created_at || "").slice(0, 10) === d).reduce((a, o) => a + (Number(o.est_total) || 0), 0));
+  const dayCnt = days.map(d => orders.filter(o => (o.created_at || "").slice(0, 10) === d).length);
+
+  // Status counts
+  const stCounts = ["new","confirmed","delivered","cancelled"].map(s => orders.filter(o => o.status === s).length);
+
+  // Top selling items
+  const itemTotals = {};
+  validOrders.forEach(o => (o.items || []).forEach(it => {
+    const k = it.name || it.name_si || "Item";
+    itemTotals[k] = (itemTotals[k] || 0) + (Number(it.qty) || 0);
+  }));
+  const topItems = Object.entries(itemTotals).sort((a,b) => b[1]-a[1]).slice(0, 6);
+  const maxQty = topItems.length ? topItems[0][1] : 1;
+
+  m.innerHTML = `
+    <div class="kpis">
+      <div class="kpi"><small>මුළු ඇණවුම් (Total)</small><strong>${orders.length}</strong></div>
+      <div class="kpi alt"><small>අද ඇණවුම් (Today)</small><strong>${todayOrders.length}</strong></div>
+      <div class="kpi warn"><small>Pending (New)</small><strong>${newOrders.length}</strong></div>
+      <div class="kpi ok"><small>මුළු ආදායම (Est. Revenue)</small><strong>${money(revenue)}</strong></div>
+      <div class="kpi"><small>සාමාන්‍ය ඇණවුම (Avg)</small><strong>${money(avgVal)}</strong></div>
+      <div class="kpi"><small>Active Promos / Menu</small><strong>${promos.length} / ${(iRes.data||[]).length}</strong></div>
+    </div>
+
+    <div class="charts-grid">
+      <div class="card">
+        <h3 style="margin:0 0 10px;color:var(--leaf-deep)">පසුගිය දින 7 ආදායම (Last 7 Days)</h3>
+        <div class="chart-box"><canvas id="revChart"></canvas></div>
+      </div>
+      <div class="card">
+        <h3 style="margin:0 0 10px;color:var(--leaf-deep)">Orders by Status</h3>
+        <div class="chart-box"><canvas id="stChart"></canvas></div>
+      </div>
+    </div>
+
+    <div class="charts-grid">
+      <div class="card">
+        <h3 style="margin:0 0 12px;color:var(--leaf-deep)">වැඩියෙන්ම අලෙවි වූ අයිතම (Top Items)</h3>
+        ${topItems.length ? `<div class="top-list">${topItems.map(([n, q]) =>
+          `<div class="top-row"><span style="min-width:130px;font-weight:700">${esc(n)}</span><div class="top-bar"><i style="width:${Math.round(q/maxQty*100)}%"></i></div><strong>${q}</strong></div>`
+        ).join("")}</div>` : '<p class="muted">තවම දත්ත නැහැ.</p>'}
+      </div>
+      <div class="card">
+        <h3 style="margin:0 0 12px;color:var(--leaf-deep)">Recent Orders</h3>
+        ${orders.slice(0, 5).map(o => `<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)">
+          <div><b>${esc(o.name)}</b><br><small class="muted">${esc(o.date)} · Qty ${o.total_qty}</small></div>
+          <div style="text-align:right"><span class="st ${esc(o.status)}">${esc(o.status)}</span><br><small>${o.est_total != null ? money(o.est_total) : "—"}</small></div>
+        </div>`).join("") || '<p class="muted">තවම ඇණවුම් නැහැ.</p>'}
+        <button class="btn ghost sm" style="margin-top:12px;width:100%" data-tab="orders">සියලු ඇණවුම් බලන්න →</button>
+      </div>
+    </div>
+  `;
+
+  $("#refreshDash").onclick = render;
+
+  if(window.Chart){
+    charts.push(new Chart($("#revChart"), {
+      type: "bar",
+      data: {
+        labels: days.map(d => d.slice(5)),
+        datasets: [
+          { label: "Revenue (Rs.)", data: dayRev, backgroundColor: "#1F4E2F", borderRadius: 6 },
+          { label: "Orders", data: dayCnt, type: "line", borderColor: "#C64E15", backgroundColor: "#C64E15", yAxisID: "y1", tension: .3 }
+        ]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        scales: { y: { beginAtZero: true }, y1: { beginAtZero: true, position: "right", grid: { drawOnChartArea: false } } }
+      }
+    }));
+    charts.push(new Chart($("#stChart"), {
+      type: "doughnut",
+      data: {
+        labels: ["New", "Confirmed", "Delivered", "Cancelled"],
+        datasets: [{ data: stCounts, backgroundColor: ["#2563EB", "#D9A441", "#15733B", "#B3210C"] }]
+      },
+      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: "bottom" } } }
+    }));
+  }
+}
+
+/* ================= 2. ORDERS ================= */
+async function viewOrders(m){
+  $("#topActions").innerHTML = `<button class="btn ghost sm" id="exportCsv">⬇ Export CSV</button><button class="btn ghost sm" id="refreshOrd">↻ Refresh</button>`;
+  const { data, error } = await sb.from("orders").select("*").order("created_at", { ascending: false }).limit(500);
+  if(error) throw error;
+  cache.orders = data || [];
+
+  m.innerHTML = `
+    <div class="card">
+      <div class="toolbar">
+        <input type="search" id="ordQ" placeholder="නම, දුරකථන, ID හෝ අයිතම සොයන්න..." value="${esc(ordFilter.q)}">
+        <input type="date" id="ordDate" value="${esc(ordFilter.date)}" title="Filter by delivery date">
+        <button class="btn ghost sm" id="clearOrdF">Clear</button>
+      </div>
+      <div class="chips" id="ordChips">
+        ${["all","new","confirmed","delivered","cancelled"].map(s => `<button class="chip ${ordFilter.status === s ? "on" : ""}" data-st="${s}">${s === "all" ? "සියල්ල" : s.toUpperCase()} (${s === "all" ? cache.orders.length : cache.orders.filter(o => o.status === s).length})</button>`).join("")}
+      </div>
+    </div>
+    <div id="ordList"></div>
+  `;
+
+  renderOrdList();
+  $("#ordQ").oninput = e => { ordFilter.q = e.target.value; renderOrdList(); };
+  $("#ordDate").onchange = e => { ordFilter.date = e.target.value; renderOrdList(); };
+  $("#clearOrdF").onclick = () => { ordFilter = { q: "", status: "all", date: "" }; render(); };
+  $("#ordChips").onclick = e => {
+    const b = e.target.closest("[data-st]"); if(!b) return;
+    ordFilter.status = b.dataset.st;
+    document.querySelectorAll("#ordChips .chip").forEach(x => x.classList.toggle("on", x === b));
+    renderOrdList();
+  };
+  $("#refreshOrd").onclick = render;
+  $("#exportCsv").onclick = () => exportOrdersCSV(filteredOrders());
+}
+
+function filteredOrders(){
+  const ql = ordFilter.q.trim().toLowerCase();
+  return cache.orders.filter(o => {
+    if(ordFilter.status !== "all" && o.status !== ordFilter.status) return false;
+    if(ordFilter.date && o.date !== ordFilter.date) return false;
+    if(ql){
+      const hay = `#${o.id} ${o.name} ${o.phone} ${o.address || ""} ${(o.items || []).map(i => i.name + " " + (i.name_si || "")).join(" ")}`.toLowerCase();
+      if(!hay.includes(ql)) return false;
+    }
+    return true;
+  });
+}
+
+function renderOrdList(){
+  const list = filteredOrders();
+  const st = ["new","confirmed","delivered","cancelled"];
+  $("#ordList").innerHTML = list.map(o => {
+    const itemsHtml = (o.items || []).map(i => `${esc(i.name_si || i.name)} × <b>${i.qty}</b>${i.price != null ? ` (${money(i.price * i.qty)})` : ""}`).join(" · ");
+    const waMsg = `ආයුබෝවන් ${o.name}! ඔබේ Sripa Foods ඇණවුම (#${o.id}) අපි තහවුරු කළා. දිනය: ${o.date}${o.time ? " " + o.time : ""}. මුළු මිල: ${o.est_total != null ? money(o.est_total) : "WhatsApp එකෙන් තහවුරු කරනවා"}. ස්තූතියි!`;
+    return `<div class="card" data-oid="${o.id}">
+      <div class="ord-head">
+        <div>
+          <span class="st ${esc(o.status)}">${esc(o.status)}</span>
+          <b style="margin-left:6px;font-size:1.05rem">#${o.id} · ${esc(o.name)}</b>
+          · <a href="tel:${esc(o.phone)}">${esc(o.phone)}</a>
+          <div class="ord-meta">Order placed: ${new Date(o.created_at).toLocaleString()} · Needed: <b>${esc(o.date)} ${esc(o.time || "")}</b> · Method: <b>${esc(o.method)}</b></div>
+        </div>
+        <div style="text-align:right">
+          <strong style="font-size:1.15rem;color:var(--leaf-deep)">${o.est_total != null ? money(o.est_total) : "—"}</strong>
+          ${o.promo_code ? `<br><span class="promo-tag">PROMO: ${esc(o.promo_code)} (−${money(o.discount_amount || 0)})</span>` : ""}
+        </div>
+      </div>
+      <div class="ord-items">${itemsHtml} &nbsp;|&nbsp; Total Qty: <b>${o.total_qty}</b></div>
+      <div class="ord-meta">
+        ${o.address ? `📍 ${esc(o.address)}` : ""}
+        ${o.lat ? ` · <a target="_blank" href="https://www.google.com/maps?q=${o.lat},${o.lng}">Open Map Pin ↗</a>` : ""}
+        ${o.occasion ? ` · 🎉 ${esc(o.occasion)}` : ""}${o.people ? ` (${o.people} pax)` : ""}
+        ${o.email ? ` · ✉ ${esc(o.email)}` : ""}
+      </div>
+      ${o.allergy ? `<div class="allergy-tag">⚠ Allergy: ${esc(o.allergy)}</div>` : ""}
+      ${o.notes ? `<div class="ord-meta" style="margin-top:6px">📝 ${esc(o.notes)}</div>` : ""}
+      <div class="acts">
+        <select data-ostatus="${o.id}">${st.map(s => `<option value="${s}" ${s === o.status ? "selected" : ""}>${s.toUpperCase()}</option>`).join("")}</select>
+        <a class="btn wa sm" target="_blank" rel="noopener" href="https://wa.me/${waNum(o.phone)}?text=${encodeURIComponent(waMsg)}">💬 WhatsApp Reply</a>
+        <button class="btn ghost sm" type="button" data-print="${o.id}">🖨 Print Slip</button>
+        <button class="btn del sm" type="button" data-delo="${o.id}">Delete</button>
+      </div>
+    </div>`;
+  }).join("") || '<div class="card muted">ගැළපෙන ඇණවුම් නැහැ.</div>';
+}
+
+function exportOrdersCSV(rows){
+  const head = ["ID","Created At","Status","Name","Phone","Email","Date","Time","Method","Address","Qty","Promo","Discount","Est Total","Items","Allergy","Notes"];
+  const q = v => `"${String(v == null ? "" : v).replace(/"/g, '""')}"`;
+  const lines = [head.join(",")].concat(rows.map(o => [
+    o.id, o.created_at, o.status, o.name, o.phone, o.email || "", o.date, o.time || "", o.method, o.address || "",
+    o.total_qty, o.promo_code || "", o.discount_amount || 0, o.est_total || "",
+    (o.items || []).map(i => `${i.name} x${i.qty}`).join("; "), o.allergy || "", o.notes || ""
+  ].map(q).join(",")));
+  const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `sripa-orders-${new Date().toISOString().slice(0,10)}.csv`;
+  a.click();
+  toast("CSV Export වුණා!");
+}
+
+function printOrderSlip(id){
+  const o = cache.orders.find(x => String(x.id) === String(id)); if(!o) return;
+  const w = window.open("", "_blank", "width=420,height=650");
+  w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>Order #${o.id}</title>
+  <style>body{font:13px/1.5 system-ui,sans-serif;max-width:340px;margin:16px auto;color:#111}h2{margin:0}hr{border:0;border-top:1px dashed #666;margin:10px 0}table{width:100%;border-collapse:collapse}td{padding:3px 0}</style></head><body>
+  <h2>Sripa Foods</h2><div>Order Slip #${o.id} · ${o.status.toUpperCase()}</div><hr>
+  <div><b>${esc(o.name)}</b><br>Tel: ${esc(o.phone)}<br>Needed: ${esc(o.date)} ${esc(o.time || "")}<br>Method: ${esc(o.method)}<br>${o.address ? esc(o.address) : ""}</div><hr>
+  <table>${(o.items || []).map(i => `<tr><td>${esc(i.name)} × ${i.qty}</td><td style="text-align:right">${i.price != null ? money(i.price*i.qty) : ""}</td></tr>`).join("")}</table><hr>
+  ${o.promo_code ? `<div>Promo (${esc(o.promo_code)}): -${money(o.discount_amount || 0)}</div>` : ""}
+  <div><b>Total: ${o.est_total != null ? money(o.est_total) : "TBD"}</b> (Qty: ${o.total_qty})</div>
+  ${o.allergy ? `<p><b>⚠ Allergy:</b> ${esc(o.allergy)}</p>` : ""}
+  ${o.notes ? `<p><b>Note:</b> ${esc(o.notes)}</p>` : ""}
+  <script>window.print();<\/script></body></html>`);
+  w.document.close();
+}
+
+/* ================= 3. MENU ITEMS ================= */
+async function viewItems(m){
+  $("#topActions").innerHTML = `<button class="btn alt sm" id="addItem">+ අලුත් අයිතමයක්</button>` +
+    `<button class="btn ghost sm" id="seedItems">Import Default Menu</button>`;
+  const { data, error } = await sb.from("items").select("*").order("sort").order("id");
+  if(error) throw error;
+  cache.items = data || [];
+
+  m.innerHTML = `
+    <div class="card">
+      <div class="toolbar">
+        <input type="search" id="menuQ" placeholder="මෙනුවේ අයිතම සොයන්න..." value="${esc(menuFilter.q)}">
+        <div class="chips">
+          ${[["all","සියල්ල"],["sweet","කැවිලි"],["cake","කේක්"]].map(([k,l]) => `<button class="chip ${menuFilter.cat === k ? "on" : ""}" data-mcat="${k}">${l}</button>`).join("")}
+        </div>
+      </div>
+    </div>
+    <div id="itemList"></div>
+  `;
+  renderItemList();
+  $("#menuQ").oninput = e => { menuFilter.q = e.target.value; renderItemList(); };
+  document.querySelectorAll("[data-mcat]").forEach(b => b.onclick = () => {
+    menuFilter.cat = b.dataset.mcat;
+    document.querySelectorAll("[data-mcat]").forEach(x => x.classList.toggle("on", x === b));
+    renderItemList();
+  });
+  $("#addItem").onclick = async () => {
+    const { error } = await sb.from("items").insert({ name_si: "අලුත් අයිතමය", name_en: "New Item", cat: "sweet", show: false, sort: cache.items.length });
+    if(error) return toast(error.message, 1);
+    toast("අලුත් අයිතමය එකතු වුණා!");
+    render();
+  };
+  $("#seedItems").onclick = async () => {
+    if(!confirm("Defaults වලින් අලුත් items import කරන්නද?")) return;
+    const rows = D.items.map((i, n) => ({
+      name_si: i.n.si, name_en: i.n.en, cat: i.cat, price: i.price,
+      unit_si: i.u.si, unit_en: i.u.en, desc_si: i.d.si, desc_en: i.d.en,
+      image_url: i.img || null, min_qty: i.min || 1, bulk: i.bulk !== false, show: true, sort: n
+    }));
+    const { error } = await sb.from("items").insert(rows);
+    if(error) return toast(error.message, 1);
+    toast("Default menu import වුණා!");
+    render();
+  };
+}
+
+function renderItemList(){
+  const ql = menuFilter.q.trim().toLowerCase();
+  const list = cache.items.filter(i => (menuFilter.cat === "all" || i.cat === menuFilter.cat) && (!ql || `${i.name_si} ${i.name_en}`.toLowerCase().includes(ql)));
+  $("#itemList").innerHTML = list.map(r => `
+    <div class="card" data-id="${r.id}" data-tbl="items">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap">
+        <strong style="font-size:1.05rem;color:var(--leaf-deep)">${esc(r.name_si)} <small class="muted">(${esc(r.name_en)})</small></strong>
+        <div style="display:flex;gap:6px">
+          <button class="btn ghost sm" type="button" data-move="up" title="Move Up">↑</button>
+          <button class="btn ghost sm" type="button" data-move="down" title="Move Down">↓</button>
+        </div>
+      </div>
+      <div class="fgrid">
+        ${fld("name_si","නම (සිංහල)","text",r.name_si)}
+        ${fld("name_en","Name (English)","text",r.name_en)}
+        ${fld("cat","වර්ගය","select",r.cat,["sweet","cake"])}
+        ${fld("price","මිල (රු.)","number",r.price)}
+        ${fld("unit_si","ඒකකය (සිං)","text",r.unit_si)}
+        ${fld("unit_en","Unit (EN)","text",r.unit_en)}
+        ${fld("min_qty","අවම ඇණවුම","number",r.min_qty)}
+        ${fld("sort","Sort order","number",r.sort)}
+      </div>
+      <div class="fgrid">
+        ${fld("desc_si","විස්තරය (සිංහල)","area",r.desc_si)}
+        ${fld("desc_en","Description (EN)","area",r.desc_en)}
+      </div>
+      ${fld("image_url","ඡායාරූපය (Live Preview)","image",r.image_url)}
+      <div class="checks">
+        <label><input type="checkbox" data-k="show" ${r.show !== false ? "checked" : ""}> සයිට් එකේ පෙන්වන්න (Visible)</label>
+        <label><input type="checkbox" data-k="in_stock" ${r.in_stock !== false ? "checked" : ""}> In Stock (තිබේ)</label>
+        <label><input type="checkbox" data-k="bulk" ${r.bulk !== false ? "checked" : ""}> Free Delivery ගණනට ගන්න</label>
+      </div>
+      <div class="acts">
+        <button class="btn sm" type="button" data-save="items">💾 Save</button>
+        <button class="btn del sm" type="button" data-del="items">Delete</button>
+      </div>
+    </div>
+  `).join("") || '<div class="card muted">මෙනු අයිතම හමු නොවීය.</div>';
+}
+
+/* ================= 4. MEDIA MANAGER ================= */
+async function viewMedia(m){
+  $("#topActions").innerHTML = `<label class="btn alt sm" style="cursor:pointer">+ Upload Image<input type="file" accept="image/*" id="mediaUp" hidden></label>`;
+  const { data, error } = await sb.storage.from("media").list("u", { limit: 100, sortBy: { column: "created_at", order: "desc" } });
+  if(error) throw error;
+  const files = (data || []).filter(f => f.name && !f.name.startsWith("."));
+
+  m.innerHTML = `<div class="media-grid">${files.map(f => {
+    const path = "u/" + f.name;
+    const url = sb.storage.from("media").getPublicUrl(path).data.publicUrl;
+    return `<div class="media-card">
+      <img src="${esc(url)}" alt="${esc(f.name)}" loading="lazy">
+      <div class="mb">
+        <strong title="${esc(f.name)}">${esc(f.name)}</strong>
+        <div style="display:flex;gap:6px">
+          <button class="btn ghost sm" style="flex:1" type="button" data-copy="${esc(url)}">Copy URL</button>
+          <button class="btn del sm" type="button" data-delmedia="${esc(path)}">Del</button>
+        </div>
+      </div>
+    </div>`;
+  }).join("") || '<div class="card muted" style="grid-column:1/-1">තවම media bucket එකේ upload කළ images නැහැ.</div>'}</div>`;
+
+  $("#mediaUp").onchange = async e => {
+    const f = e.target.files[0]; if(!f) return;
+    try { toast("Upload වෙමින්..."); await uploadImageFile(f); toast("Upload වුණා!"); render(); }
+    catch(x){ toast(x.message, 1); }
+  };
+}
+
+/* ================= 5. OFFERS & PROMO CODES ================= */
+async function viewOffersAndPromos(m){
+  m.innerHTML = `<div class="subtabs">
+    <button class="chip ${offerSub === "offers" ? "on" : ""}" id="subOff">🎁 Offers & Banners</button>
+    <button class="chip ${offerSub === "promos" ? "on" : ""}" id="subPro">🏷 Promo / Discount Codes</button>
+  </div><div id="subBody"></div>`;
+  $("#subOff").onclick = () => { offerSub = "offers"; viewOffersAndPromos(m); };
+  $("#subPro").onclick = () => { offerSub = "promos"; viewOffersAndPromos(m); };
+
+  const body = $("#subBody");
+  if(offerSub === "offers"){
+    $("#topActions").innerHTML = `<button class="btn alt sm" id="addOffer">+ අලුත් Offer එකක්</button>`;
+    const { data, error } = await sb.from("offers").select("*").order("sort").order("id");
+    if(error) throw error;
+    body.innerHTML = (data || []).map(r => `
+      <div class="card" data-id="${r.id}" data-tbl="offers">
+        <div class="fgrid">
+          ${fld("title_si","මාතෘකාව (සිංහල)","text",r.title_si)}
+          ${fld("title_en","Title (EN)","text",r.title_en)}
+          ${fld("sort","Sort order","number",r.sort)}
+        </div>
+        <div class="fgrid">
+          ${fld("body_si","විස්තරය (සිංහල)","area",r.body_si)}
+          ${fld("body_en","Description (EN)","area",r.body_en)}
+        </div>
+        ${fld("image_url","ඡායාරූපය","image",r.image_url)}
+        <div class="checks"><label><input type="checkbox" data-k="active" ${r.active ? "checked" : ""}> සයිට් එකේ පෙන්වන්න (Active)</label></div>
+        <div class="acts"><button class="btn sm" type="button" data-save="offers">💾 Save</button><button class="btn del sm" type="button" data-del="offers">Delete</button></div>
+      </div>`).join("") || '<div class="card muted">තවම Offers නැහැ.</div>';
+    $("#addOffer").onclick = async () => {
+      const { error } = await sb.from("offers").insert({ title_si: "අලුත් Offer එක", active: false });
+      if(error) return toast(error.message, 1);
+      toast("Offer එක එකතු වුණා!"); viewOffersAndPromos(m);
+    };
+  } else {
+    $("#topActions").innerHTML = `<button class="btn alt sm" id="addPromo">+ අලුත් Promo Code එකක්</button>`;
+    const { data, error } = await sb.from("promo_codes").select("*").order("created_at", { ascending: false });
+    if(error){
+      body.innerHTML = `<div class="card err">promo_codes table එක තවම නැහැ. කරුණාකර <b>supabase-upgrade.sql</b> file එක Supabase SQL Editor එකේ Run කරන්න.</div>`;
+      return;
+    }
+    body.innerHTML = (data || []).map(r => `
+      <div class="card" data-id="${r.id}" data-tbl="promo_codes">
+        <div class="fgrid">
+          ${fld("code","Promo Code (e.g. AVURUDU10)","text",r.code)}
+          ${fld("discount_type","Type","select",r.discount_type,["percent","fixed"])}
+          ${fld("value","Value (% or Rs.)","number",r.value)}
+          ${fld("min_order","Min Order (Rs.)","number",r.min_order)}
+          ${fld("max_uses","Max Uses (blank = unlimited)","number",r.max_uses)}
+          ${fld("expires_at","Expires Date","date",r.expires_at)}
+        </div>
+        ${fld("description","Description","text",r.description)}
+        <div class="ord-meta">Used so far: <b>${r.uses_count || 0}</b> times</div>
+        <div class="checks"><label><input type="checkbox" data-k="active" ${r.active ? "checked" : ""}> Active</label></div>
+        <div class="acts"><button class="btn sm" type="button" data-save="promo_codes">💾 Save</button><button class="btn del sm" type="button" data-del="promo_codes">Delete</button></div>
+      </div>`).join("") || '<div class="card muted">තවම Promo Codes නැහැ.</div>';
+    $("#addPromo").onclick = async () => {
+      const code = "SRIPA" + Math.floor(100 + Math.random() * 900);
+      const { error } = await sb.from("promo_codes").insert({ code, discount_type: "percent", value: 10, min_order: 0, active: false });
+      if(error) return toast(error.message, 1);
+      toast("Promo code එකතු වුණා!"); viewOffersAndPromos(m);
+    };
+  }
+}
+
+/* ================= 6. REELS ================= */
+async function viewReels(m){
+  $("#topActions").innerHTML = `<button class="btn alt sm" id="addReel">+ අලුත් Reel එකක්</button>`;
+  const { data, error } = await sb.from("reels").select("*").order("sort").order("id");
+  if(error) throw error;
+  m.innerHTML = (data || []).map(r => `
+    <div class="card" data-id="${r.id}" data-tbl="reels">
+      <div class="fgrid">
+        ${fld("title_si","මාතෘකාව (සිංහල)","text",r.title_si)}
+        ${fld("title_en","Title (EN)","text",r.title_en)}
+        ${fld("kind","වර්ගය","select",r.kind,["Reel","Short","Video"])}
+        ${fld("platform","Platform","select",r.platform,["TikTok","YouTube","Facebook","Instagram"])}
+        ${fld("sort","Sort order","number",r.sort)}
+      </div>
+      ${fld("url","Video Link","text",r.url)}
+      ${fld("thumb_url","Thumbnail (YouTube නම් හිස්ව තියන්න)","image",r.thumb_url)}
+      <div class="checks"><label><input type="checkbox" data-k="show" ${r.show ? "checked" : ""}> සයිට් එකේ පෙන්වන්න</label></div>
+      <div class="acts"><button class="btn sm" type="button" data-save="reels">💾 Save</button><button class="btn del sm" type="button" data-del="reels">Delete</button></div>
+    </div>`).join("") || '<div class="card muted">තවම Reels නැහැ.</div>';
+  $("#addReel").onclick = async () => {
+    const { error } = await sb.from("reels").insert({ title_si: "අලුත් Reel එක", url: "https://", show: false });
+    if(error) return toast(error.message, 1);
+    toast("Reel එකතු වුණා!"); render();
+  };
+}
+
+/* ================= 7. REVIEWS ================= */
+async function viewReviews(m){
+  const { data, error } = await sb.from("reviews").select("*").order("approved").order("created_at", { ascending: false });
+  if(error) throw error;
+  cache.reviews = data || [];
+  const filtered = cache.reviews.filter(r => revFilter === "all" ? true : revFilter === "pending" ? !r.approved : r.approved);
+  m.innerHTML = `<div class="card"><div class="chips">
+    <button class="chip ${revFilter==="all"?"on":""}" data-rf="all">All (${cache.reviews.length})</button>
+    <button class="chip ${revFilter==="pending"?"on":""}" data-rf="pending">Pending (${cache.reviews.filter(r=>!r.approved).length})</button>
+    <button class="chip ${revFilter==="approved"?"on":""}" data-rf="approved">Approved (${cache.reviews.filter(r=>r.approved).length})</button>
+  </div></div>` + filtered.map(r => `
+    <div class="card" data-id="${r.id}" data-tbl="reviews">
+      <div class="fgrid">
+        ${fld("name","Name","text",r.name)}
+        ${fld("rating","Stars (1-5)","number",r.rating)}
+      </div>
+      ${fld("text","Review","area",r.text)}
+      <div class="ord-meta">${new Date(r.created_at).toLocaleString()}</div>
+      <div class="checks"><label><input type="checkbox" data-k="approved" ${r.approved ? "checked" : ""}> Approved (සයිට් එකේ පෙන්වන්න)</label></div>
+      <div class="acts"><button class="btn sm" type="button" data-save="reviews">💾 Save</button><button class="btn del sm" type="button" data-del="reviews">Delete</button></div>
+    </div>`).join("") || '<div class="card muted">Reviews නැහැ.</div>';
+  document.querySelectorAll("[data-rf]").forEach(b => b.onclick = () => { revFilter = b.dataset.rf; render(); });
+}
+
+/* ================= 8. SETTINGS ================= */
+const SET_FIELDS = [
+  ["freeKm","නොමිලේ බෙදාහැරීමේ දුර (කි.මී.)","number"],
+  ["freeDeliveryMinQty","නොමිලේ බෙදාහැරීමට අවම අයිතම ගණන","number"],
+  ["minDaysAhead","ඇණවුම් කලින් දැනුම් දිය යුතු අවම දින","number"],
+  ["hero_a_si","Hero line 1 (සිං)","text"],
+  ["hero_b_si","Hero line 2 (සිං)","text"],
+  ["hero_a_en","Hero line 1 (EN)","text"],
+  ["hero_b_en","Hero line 2 (EN)","text"],
+  ["hero_lead_si","Hero description (සිං)","area"],
+  ["hero_lead_en","Hero description (EN)","area"],
+  ["welcome_si","WhatsApp welcome message (සිං)","area"],
+  ["welcome_en","WhatsApp welcome message (EN)","area"],
+  ["announce_si","Top banner text (සිං)","text"],
+  ["announce_en","Top banner text (EN)","text"],
+  ["address_si","Public Location (සිං)","text"],
+  ["address_en","Public Location (EN)","text"],
+  ["address_note_si","Address note (සිං)","text"],
+  ["address_note_en","Address note (EN)","text"],
+  ["mapQuery","Public map search (landmark only)","text"],
+  ["hours_si","Order hours (සිං)","text"],
+  ["hours_en","Order hours (EN)","text"]
+];
+const LISTS = [
+  ["phones","දුරකථන අංක",[["label","සටහන","text"],["number","අංකය (0xxxxxxxxx)","text"],["whatsapp","WhatsApp ඇත","bool"]]],
+  ["emails","Email ලිපින",[["label","සටහන","text"],["email","Email","text"]]],
+  ["socials","Social Media",[["name","නම","text"],["url","Link","text"]]],
+  ["hero_images","Hero Photos (4ක් යෝග්‍යයි)",[["url","ඡායාරූපය","image"]]],
+  ["strip","Highlights Strip (3ක්)",[["si","සිංහල","text"],["en","English","text"]]],
+  ["why","ඇයි Sripa Foods?",[["si","සිංහල","text"],["en","English","text"]]],
+  ["steps","Order Steps",[["h_si","මාතෘකාව (සිං)","text"],["h_en","Title (EN)","text"],["p_si","විස්තරය (සිං)","area"],["p_en","Description (EN)","area"]]],
+  ["faq","FAQ",[["q_si","ප්‍රශ්නය (සිං)","text"],["q_en","Question (EN)","text"],["a_si","පිළිතුර (සිං)","area"],["a_en","Answer (EN)","area"]]]
+];
+
+async function viewSettings(m){
+  const { data } = await sb.from("settings").select("data").eq("id", 1).maybeSingle();
+  const v = Object.assign({}, D.settings, data && data.data);
+  m.innerHTML = `<div id="setbox">
+    <div class="card"><div class="fgrid">${SET_FIELDS.map(f => fld(f[0], f[1], f[2], v[f[0]])).join("")}</div></div>
+    ${LISTS.map(L => `<fieldset data-list="${L[0]}" class="card"><legend>${L[1]}</legend>${(v[L[0]]||[]).map(row => lrow(L[2], row)).join("")}<button class="btn alt sm" data-addrow type="button">+ එකතු කරන්න</button></fieldset>`).join("")}
+    <button class="btn" id="saveSettings" style="padding:12px 26px">💾 Save All Settings</button>
+  </div>`;
+  $("#saveSettings").onclick = async () => {
+    const { error } = await sb.from("settings").upsert({ id: 1, data: readBox($("#setbox")) });
+    if(error) return toast(error.message, 1);
+    toast("Settings save වුණා!");
+  };
+}
+
+function fld(k, l, type, v, opts){
+  let i = "";
+  if(type === "area") i = `<textarea data-k="${k}">${esc(v)}</textarea>`;
+  else if(type === "bool") return `<label class="f" style="display:flex;align-items:center;gap:8px"><input type="checkbox" data-k="${k}" ${v ? "checked" : ""} style="width:auto"><span>${l}</span></label>`;
+  else if(type === "select") i = `<select data-k="${k}">${(opts||[]).map(o => `<option ${o === v ? "selected" : ""}>${o}</option>`).join("")}</select>`;
+  else if(type === "image") i = `<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><input data-k="${k}" value="${esc(v)}" placeholder="URL හෝ image එකක් upload කරන්න" style="flex:1;min-width:200px"><input type="file" accept="image/*" data-up style="width:auto"></div>${v ? `<img class="th" src="${esc(v)}" alt="">` : '<img class="th" style="display:none" alt="">'}`;
+  else i = `<input data-k="${k}" type="${type}" step="any" value="${esc(v)}">`;
+  return `<label class="f"><span>${l}</span>${i}</label>`;
+}
+
+function lrow(sub, v){
+  return `<div class="lrow"><div class="fgrid">${sub.map(f => fld(f[0], f[1], f[2], v && v[f[0]])).join("")}</div><button class="btn del sm" data-delrow type="button">ඉවත් කරන්න</button></div>`;
+}
+
+function readBox(box, isRow){
+  const o = {};
+  box.querySelectorAll("[data-k]").forEach(e => {
+    if(!isRow && e.closest("[data-list]")) return;
+    const k = e.dataset.k;
+    o[k] = e.type === "checkbox" ? e.checked : e.type === "number" ? (e.value === "" ? null : Number(e.value)) : e.value;
+  });
+  if(!isRow){
+    box.querySelectorAll("[data-list]").forEach(f => {
+      o[f.dataset.list] = [...f.querySelectorAll(".lrow")].map(r => readBox(r, 1));
+    });
+  }
+  return o;
+}
+
+async function uploadImageFile(file){
+  const bmp = await createImageBitmap(file);
+  const s = Math.min(1, 1200 / Math.max(bmp.width, bmp.height));
+  const c = document.createElement("canvas");
+  c.width = Math.round(bmp.width * s); c.height = Math.round(bmp.height * s);
+  c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+  const blob = await new Promise(r => c.toBlob(r, "image/jpeg", 0.85));
+  const path = "u/" + Date.now() + ".jpg";
+  const { error } = await sb.storage.from("media").upload(path, blob, { contentType: "image/jpeg" });
+  if(error) throw error;
+  return sb.storage.from("media").getPublicUrl(path).data.publicUrl;
+}
+
+/* Global Delegated Events */
+document.addEventListener("change", async e => {
+  const el = e.target;
+  if(el.dataset.ostatus){
+    const { error } = await sb.from("orders").update({ status: el.value }).eq("id", el.dataset.ostatus);
+    if(error) return toast(error.message, 1);
+    const o = cache.orders.find(x => String(x.id) === String(el.dataset.ostatus));
+    if(o) o.status = el.value;
+    renderOrdList(); renderNav();
+    toast("Order status update වුණා!");
+  }
+  if(el.hasAttribute("data-up") && el.files[0]){
+    try {
+      toast("Upload වෙමින්...");
+      const url = await uploadImageFile(el.files[0]);
+      const inp = el.previousElementSibling;
+      inp.value = url;
+      const preview = el.parentElement.nextElementSibling;
+      if(preview && preview.tagName === "IMG"){ preview.src = url; preview.style.display = "block"; }
+      toast("Upload වුණා! Save button එක ඔබන්න.");
+    } catch(x){ toast(x.message, 1); }
+  }
 });
-document.addEventListener('click',async e=>{
- const b=e.target.closest('button');if(!b)return;
- try{
-  if(b.dataset.tab){tab=b.dataset.tab;note('');return render()}
-  if(b.hasAttribute('data-delrow')){b.closest('.lrow').remove();return note('ඉවත් කළා. Save එබීම අමතක කරන්න.')}
-  if(b.hasAttribute('data-addrow')){const L=LISTS.find(x=>x[0]===b.closest('[data-list]').dataset.list);b.insertAdjacentHTML('beforebegin',lrow(L[2],{whatsapp:false}));return}
-  const card=b.closest('.card'),id=card&&card.dataset.id;
-  if(b.hasAttribute('data-add')){const {error}=await sb.from(tab).insert(SCHEMA[tab].blank);if(error)throw error;note('අලුත් එකක් එකතු වුණා. පහළට ගිහින් සකස් කරන්න.');return render()}
-  if(b.hasAttribute('data-seed')){const rows=D.items.map((i,n)=>({name_si:i.n.si,name_en:i.n.en,cat:i.cat,price:i.price,unit_si:i.u.si,unit_en:i.u.en,desc_si:i.d.si,desc_en:i.d.en,image_url:i.img||null,min_qty:i.min||1,bulk:i.bulk!==false,show:true,sort:n}));const {error}=await sb.from('items').insert(rows);if(error)throw error;note('Import වුණා');return render()}
-  if(b.hasAttribute('data-save')){const {error}=await sb.from(tab).update(read(card)).eq('id',id);if(error)throw error;return note('Save වුණා')}
-  if(b.hasAttribute('data-del')||b.hasAttribute('data-delo')){if(!confirm('මේක මකන්නද?'))return;const {error}=await sb.from(b.hasAttribute('data-delo')?'orders':tab).delete().eq('id',id);if(error)throw error;note('මැකුවා');return render()}
-  if(b.hasAttribute('data-saveset')){const {error}=await sb.from('settings').upsert({id:1,data:read($('#setbox'))});if(error)throw error;return note('Settings save වුණා. Site එක refresh කළාම පෙනෙනවා.')}
- }catch(x){note(x.message,1)}
+
+document.addEventListener("click", async e => {
+  const b = e.target.closest("button"); if(!b) return;
+  try {
+    if(b.dataset.tab){ tab = b.dataset.tab; return render(); }
+    if(b.dataset.print) return printOrderSlip(b.dataset.print);
+    if(b.dataset.copy){ await navigator.clipboard.writeText(b.dataset.copy); return toast("URL Copied!"); }
+    if(b.dataset.delmedia){
+      if(!confirm("මේ image එක delete කරන්නද?")) return;
+      const { error } = await sb.storage.from("media").remove([b.dataset.delmedia]);
+      if(error) throw error;
+      toast("Image delete වුණා!"); return render();
+    }
+    if(b.hasAttribute("data-delrow")){ b.closest(".lrow").remove(); return toast("ඉවත් කළා. Save ඔබන්න."); }
+    if(b.hasAttribute("data-addrow")){
+      const L = LISTS.find(x => x[0] === b.closest("[data-list]").dataset.list);
+      b.insertAdjacentHTML("beforebegin", lrow(L[2], { whatsapp: false }));
+      return;
+    }
+    if(b.dataset.delo){
+      if(!confirm("මේ ඇණවුම මකන්නද?")) return;
+      const { error } = await sb.from("orders").delete().eq("id", b.dataset.delo);
+      if(error) throw error;
+      toast("Order deleted!"); return render();
+    }
+    if(b.dataset.move){
+      const card = b.closest("[data-id]"), id = card.dataset.id;
+      const idx = cache.items.findIndex(x => String(x.id) === String(id));
+      const swapIdx = b.dataset.move === "up" ? idx - 1 : idx + 1;
+      if(swapIdx < 0 || swapIdx >= cache.items.length) return;
+      const a = cache.items[idx], c = cache.items[swapIdx];
+      await Promise.all([
+        sb.from("items").update({ sort: swapIdx }).eq("id", a.id),
+        sb.from("items").update({ sort: idx }).eq("id", c.id)
+      ]);
+      toast("Order updated!"); return render();
+    }
+    if(b.dataset.save){
+      const tbl = b.dataset.save, card = b.closest("[data-id]"), id = card.dataset.id;
+      const payload = readBox(card);
+      let { error } = await sb.from(tbl).update(payload).eq("id", id);
+      if(error && tbl === "items" && "in_stock" in payload){
+        delete payload.in_stock;
+        const r = await sb.from(tbl).update(payload).eq("id", id);
+        error = r.error;
+      }
+      if(error) throw error;
+      toast("Save වුණා!");
+      if(tbl === "reviews") fetchCounts();
+      return;
+    }
+    if(b.dataset.del){
+      if(!confirm("මේක මකන්නද?")) return;
+      const tbl = b.dataset.del, card = b.closest("[data-id]"), id = card.dataset.id;
+      const { error } = await sb.from(tbl).delete().eq("id", id);
+      if(error) throw error;
+      toast("Deleted!"); return render();
+    }
+  } catch(x){ toast(x.message, 1); }
 });
-</script></body></html>
+</script>
+</body>
+</html>

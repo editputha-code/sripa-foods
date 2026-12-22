@@ -1,0 +1,15 @@
+/*
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(self), camera=(), microphone=()
+
+/images/*
+  Cache-Control: public, max-age=2592000, immutable
+
+/favicon.png
+  Cache-Control: public, max-age=604800
+
+/admin.html
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
