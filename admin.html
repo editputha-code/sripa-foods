@@ -22,6 +22,7 @@
   --font:'Bricolage Grotesque','Noto Sans Sinhala',system-ui,sans-serif;
 }
 *{box-sizing:border-box}
+[hidden]{display:none !important}
 body{margin:0;font:14.5px/1.55 var(--font);background:var(--bg);color:var(--ink)}
 a{color:var(--leaf)}
 button,input,select,textarea{font:inherit}
@@ -136,6 +137,9 @@ fieldset.card legend{font-weight:800;color:var(--leaf-deep);padding:0 6px}
 .muted{color:var(--muted)}
 .subtabs{display:flex;gap:8px;margin-bottom:14px;border-bottom:1px solid var(--line);padding-bottom:10px}
 
+.card{transition:transform .2s,box-shadow .2s}
+main.content > *{animation:fadeUp .28s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (max-width:900px){
   .app{grid-template-columns:1fr}
   aside.side{position:static;height:auto;padding:12px}
@@ -156,10 +160,34 @@ fieldset.card legend{font-weight:800;color:var(--leaf-deep);padding:0 6px}
       <div><h1>Sripa Foods Admin</h1><small>Advanced Store Dashboard</small></div>
     </div>
     <div id="lmsg"></div>
-    <input id="em" type="email" placeholder="Admin Email" autocomplete="username">
-    <input id="pw" type="password" placeholder="Password" autocomplete="current-password">
-    <button class="btn" id="go" style="width:100%;padding:12px">Login</button>
+
+    <div id="loginFormBox">
+      <input id="em" type="email" placeholder="Admin Email" autocomplete="username">
+      <input id="pw" type="password" placeholder="Password" autocomplete="current-password">
+      <button class="btn" id="go" style="width:100%;padding:12px">Login</button>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:.86rem">
+        <button type="button" id="showForgot" style="border:0;background:none;color:var(--leaf);font-weight:700;cursor:pointer;padding:0">Forgot password?</button>
+        <a href="index.html" style="color:var(--muted);text-decoration:none">← Back to site</a>
+      </div>
+    </div>
+
+    <div id="forgotBox" hidden>
+      <p class="muted" style="font-size:.88rem;margin:0 0 12px">ඔබගේ Admin Email එක දමන්න. Supabase මගින් password reset link එකක් email එකට එවනවා.</p>
+      <input id="rem" type="email" placeholder="Admin Email" autocomplete="email">
+      <button class="btn alt" id="sendReset" style="width:100%;padding:12px">Send Reset Link</button>
+      <button type="button" id="backLogin" class="btn ghost" style="width:100%;margin-top:8px">← Back to Login</button>
+      <p style="font-size:.8rem;color:var(--muted);margin:12px 0 0;text-align:center">Email access නැත්නම්: <a target="_blank" rel="noopener" href="https://wa.me/94770692016?text=Sripa%20Foods%20Admin%20password%20recovery%20request">WhatsApp Approval Request</a></p>
+    </div>
+
+    <div id="resetBox" hidden>
+      <p style="font-weight:700;color:var(--leaf-deep);margin:0 0 8px">Set New Admin Password</p>
+      <input id="npw" type="password" placeholder="New password (min 8 chars)" autocomplete="new-password">
+      <input id="npw2" type="password" placeholder="Confirm new password" autocomplete="new-password">
+      <button class="btn" id="saveNewPw" style="width:100%;padding:12px">Update Password & Enter</button>
+    </div>
+
     <p class="err" id="lerr" style="margin-top:10px"></p>
+    <p id="lok" style="color:var(--ok);font-weight:700;margin-top:10px;font-size:.88rem"></p>
   </div>
 </div>
 
@@ -210,7 +238,7 @@ const TABS = [
   ["settings", "⚙️ Settings"]
 ];
 
-let tab = "dashboard";
+const validTabs = TABS.map(x => x[0]); let tab = validTabs.includes(location.hash.slice(1)) ? location.hash.slice(1) : "dashboard";
 let offerSub = "offers";
 let ordFilter = { q: "", status: "all", date: "" };
 let menuFilter = { q: "", cat: "all" };
@@ -234,12 +262,53 @@ if(!sb){
   sb.auth.getSession().then(({ data }) => { if(data.session) start(); });
   $("#go").onclick = async () => {
     $("#lerr").textContent = "";
-    const { error } = await sb.auth.signInWithPassword({ email: $("#em").value.trim(), password: $("#pw").value });
-    if(error) $("#lerr").textContent = error.message;
-    else start();
+    const btn = $("#go");
+    btn.disabled = true; btn.textContent = "Logging in...";
+    try {
+      const { error } = await sb.auth.signInWithPassword({ email: $("#em").value.trim(), password: $("#pw").value });
+      if(error) $("#lerr").textContent = error.message;
+      else start();
+    } catch(e) {
+      $("#lerr").textContent = e.message || "Login failed.";
+    } finally {
+      btn.disabled = false; btn.textContent = "Login";
+    }
   };
   $("#pw").addEventListener("keydown", e => { if(e.key === "Enter") $("#go").click(); });
-  $("#out").onclick = async () => { await sb.auth.signOut(); location.reload(); };
+  $("#out").onclick = async () => { await sb.auth.signOut(); location.hash = ""; location.reload(); };
+
+  // Forgot password & email recovery flow
+  const showBox = id => { ["loginFormBox","forgotBox","resetBox"].forEach(k => $("#"+k).hidden = (k !== id)); $("#lerr").textContent = ""; $("#lok").textContent = ""; };
+  $("#showForgot").onclick = () => { $("#rem").value = $("#em").value.trim(); showBox("forgotBox"); };
+  $("#backLogin").onclick = () => showBox("loginFormBox");
+  $("#sendReset").onclick = async () => {
+    const email = $("#rem").value.trim();
+    $("#lerr").textContent = ""; $("#lok").textContent = "";
+    if(!email) { $("#lerr").textContent = "කරුණාකර email එක ඇතුළත් කරන්න."; return; }
+    const btn = $("#sendReset"); btn.disabled = true; btn.textContent = "Sending...";
+    try {
+      const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname });
+      if(error) $("#lerr").textContent = error.message;
+      else $("#lok").textContent = "Reset link එක ඔබේ email inbox එකට යැව්වා! (Spam folder එකත් බලන්න)";
+    } catch(e){ $("#lerr").textContent = e.message; }
+    finally { btn.disabled = false; btn.textContent = "Send Reset Link"; }
+  };
+  $("#saveNewPw").onclick = async () => {
+    const p1 = $("#npw").value, p2 = $("#npw2").value;
+    $("#lerr").textContent = "";
+    if(p1.length < 8){ $("#lerr").textContent = "Password එක අවම අකුරු 8ක් විය යුතුයි."; return; }
+    if(p1 !== p2){ $("#lerr").textContent = "Password දෙක සමාන නැහැ."; return; }
+    const { error } = await sb.auth.updateUser({ password: p1 });
+    if(error) $("#lerr").textContent = error.message;
+    else { toast("Password updated!"); showBox("loginFormBox"); start(); }
+  };
+  sb.auth.onAuthStateChange((event) => {
+    if(event === "PASSWORD_RECOVERY"){
+      $("#appView").hidden = true;
+      $("#loginView").hidden = false;
+      showBox("resetBox");
+    }
+  });
 }
 
 function start(){
@@ -290,7 +359,10 @@ async function render(){
     else if(tab === "reviews") await viewReviews(m);
     else if(tab === "settings") await viewSettings(m);
   } catch(e){
-    m.innerHTML = `<div class="card err">Error: ${esc(e.message)}</div>`;
+    const hint = /permission denied/i.test(e.message || "")
+      ? '<br><small style="color:var(--ink);font-weight:500">Fix: <b>supabase-fix-permissions.sql</b> code එක Supabase SQL Editor එකේ paste කරලා <b>Run</b> කරන්න, ඊළඟට මේ page එක refresh කරන්න.</small>'
+      : "";
+    m.innerHTML = `<div class="card err">Error: ${esc(e.message)}${hint}</div>`;
   }
   renderNav();
 }
@@ -616,7 +688,13 @@ async function viewMedia(m){
   if(error) throw error;
   const files = (data || []).filter(f => f.name && !f.name.startsWith("."));
 
-  m.innerHTML = `<div class="media-grid">${files.map(f => {
+  const totalBytes = files.reduce((a, f) => a + (Number(f.metadata && f.metadata.size) || 0), 0);
+  const totalMB = (totalBytes / (1024 * 1024)).toFixed(2);
+  const pct = Math.min(100, Math.max(1, (totalBytes / (1024 * 1024 * 1024)) * 100));
+  m.innerHTML = `<div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap">
+    <div><b>Supabase Storage (1 GB Free)</b><div class="ord-meta">${files.length} files · <b>${totalMB} MB</b> used of 1,024 MB</div></div>
+    <div style="flex:1;min-width:180px;max-width:340px;height:10px;background:var(--bg);border-radius:99px;overflow:hidden"><i style="display:block;height:100%;width:${pct}%;background:var(--leaf);border-radius:99px"></i></div>
+  </div><div class="media-grid">${files.map(f => {
     const path = "u/" + f.name;
     const url = sb.storage.from("media").getPublicUrl(path).data.publicUrl;
     return `<div class="media-card">
@@ -871,7 +949,7 @@ document.addEventListener("change", async e => {
 document.addEventListener("click", async e => {
   const b = e.target.closest("button"); if(!b) return;
   try {
-    if(b.dataset.tab){ tab = b.dataset.tab; return render(); }
+    if(b.dataset.tab){ tab = b.dataset.tab; history.replaceState(null, "", "#" + tab); return render(); }
     if(b.dataset.print) return printOrderSlip(b.dataset.print);
     if(b.dataset.copy){ await navigator.clipboard.writeText(b.dataset.copy); return toast("URL Copied!"); }
     if(b.dataset.delmedia){
