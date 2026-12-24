@@ -1,0 +1,13 @@
+{
+  "name": "Sripa Foods — සම්ප්‍රදායික කැවිලි & කේක්",
+  "short_name": "Sripa Foods",
+  "description": "Traditional Sri Lankan sweets and cakes freshly made in our home kitchen. Order via WhatsApp.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#062118",
+  "theme_color": "#0B3D2E",
+  "icons": [
+    { "src": "favicon.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "images/logo-sm.webp", "sizes": "512x512", "type": "image/webp" }
+  ]
+}
