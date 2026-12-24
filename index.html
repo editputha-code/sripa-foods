@@ -332,7 +332,7 @@ footer a:hover{color:var(--accent-light)}
       </div>
     </div>
     <div class="collage reveal in" id="heroCollage">
-      <img src="images/hero-assorted-sweets.jpg?v=3" alt="Sri Lankan Sweets">
+      <img src="images/hero-assorted-sweets.jpg?v=4" alt="Sri Lankan Sweets">
       <img src="images/konda-kavum.jpg?v=3" alt="Konda Kavum">
       <img src="images/mun-kavum.jpg?v=3" alt="Mun Kavum">
       <img src="images/butter-cake.jpg?v=3" alt="Butter Cake">
@@ -527,7 +527,7 @@ footer a:hover{color:var(--accent-light)}
           </div>
         </div>
         <div class="field">
-          <label data-t="f_date">අවශ්‍ය දිනය * (දින <span id="minDaysLbl">3</span>+ කලින්)</label>
+          <label><span data-t="f_date">අවශ්‍ය දිනය *</span> (<span id="minDaysLbl">3</span>+ days ahead)</label>
           <input type="date" id="custDate" required onchange="checkDateCapacity()">
           <small id="dateCapMsg" style="display:block;margin-top:4px;font-weight:600"></small>
         </div>
@@ -644,7 +644,6 @@ footer a:hover{color:var(--accent-light)}
       <p><a href="#giftbox">Custom Gift Box</a></p>
       <p><a href="#faq" data-t="nav_faq">ප්‍රශ්න</a></p>
       <p><a href="javascript:void(0)" onclick="openTrack()">Track Order</a></p>
-      <p><a href="admin.html">Admin Panel</a></p>
     </div>
   </div>
   <div class="container foot-bottom">
@@ -755,8 +754,8 @@ let gbSelected = new Set(['konda-kavum','mun-kavum','athirasa','kokis']);
 // Init Supabase if config.js loaded
 try {
   const cfg = window.SRIPA_CONFIG || window.SUPABASE_CONFIG || {};
-  const url = cfg.url || cfg.supabaseUrl || window.SUPABASE_URL;
-  const key = cfg.anonKey || cfg.supabaseAnonKey || window.SUPABASE_ANON_KEY;
+  const url = cfg.SUPABASE_URL || cfg.url || cfg.supabaseUrl || window.SUPABASE_URL;
+  const key = cfg.SUPABASE_ANON_KEY || cfg.anonKey || cfg.supabaseAnonKey || window.SUPABASE_ANON_KEY;
   if (url && key && window.supabase) {
     sb = window.supabase.createClient(url, key);
   }
@@ -905,7 +904,7 @@ async function loadFromSupabase(){
       });
     }
     if (offRes.data && offRes.data.length) OFFERS = offRes.data;
-    if (postRes.data) POSTS = postRes.data;
+    if (postRes.data && postRes.data.length) POSTS = postRes.data;
     if (reelRes.data) REELS = reelRes.data;
     if (revRes.data) REVIEWS = revRes.data;
     renderAll();
@@ -956,7 +955,7 @@ function renderAll(){
   $('#heroB').textContent = lang==='si' ? S.hero_b_si : S.hero_b_en;
   $('#heroLead').textContent = lang==='si' ? S.hero_lead_si : S.hero_lead_en;
   $('#stDays').textContent = (S.minDaysAhead || 3) + '+ Days';
-  $('#minDaysLbl').textContent = S.minDaysAhead || 3;
+  if ($('#minDaysLbl')) $('#minDaysLbl').textContent = S.minDaysAhead || 3;
   $('#footAddr').textContent = lang==='si' ? (S.address_si || window.SRIPA_DEFAULTS.settings.address_si) : (S.address_en || window.SRIPA_DEFAULTS.settings.address_en);
   $('#footHours').textContent = lang==='si' ? (S.hours_si || window.SRIPA_DEFAULTS.settings.hours_si) : (S.hours_en || window.SRIPA_DEFAULTS.settings.hours_en);
   $('#stripIn').innerHTML = (S.strip || []).map(x => `<div class="strip-item">✨ ${esc((x[lang]||x.si).replace('{d}',S.minDaysAhead||3).replace('{km}',S.freeKm||3).replace('{q}',S.freeDeliveryMinQty||100))}</div>`).join('');

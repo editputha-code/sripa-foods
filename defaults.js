@@ -37,7 +37,7 @@ window.SRIPA_DEFAULTS = {
       thanks: "ස්තූතියි {name}! Sripa Foods කැවිලි රසවිඳින්න. ඔබේ අදහස වෙබ් අඩවියේ Review එකක් විදිහට දාන්න පුළුවන්: https://sripafoods.pages.dev/#reviews"
     },
     hero_images: [
-      { url: "images/hero-assorted-sweets.jpg?v=3" },
+      { url: "images/hero-assorted-sweets.jpg?v=4" },
       { url: "images/konda-kavum.jpg?v=3" },
       { url: "images/mun-kavum.jpg?v=3" },
       { url: "images/butter-cake.jpg?v=3" }
@@ -141,7 +141,92 @@ window.SRIPA_DEFAULTS = {
       active: true
     }
   ],
-  posts: [],
+  posts: [
+  {
+    "image_url": "images/posts/post-00-full-menu.jpg",
+    "title_si": "සම්පූර්ණ මෙනුව",
+    "title_en": "Our Traditional Sweets & Cakes",
+    "caption_si": "ගෙදරදීම අලුතින් සාදන කැවිලි සහ කේක්.",
+    "caption_en": "Freshly homemade. Order 3 days in advance."
+  },
+  {
+    "image_url": "images/posts/post-00-cakes-offer.jpg",
+    "title_si": "කේක් විශේෂ දීමනාව",
+    "title_en": "Special Offer — Homemade Cakes",
+    "caption_si": "Butter Cake Rs. 1,100 · Cupcake Rs. 100",
+    "caption_en": "Save Rs. 200 on Butter Cake & Rs. 20 on Cupcakes!"
+  },
+  {
+    "image_url": "images/posts/post-07-konda-kavum.jpg",
+    "title_si": "කොණ්ඩ කැවුම්",
+    "title_en": "Konda Kavum",
+    "caption_si": "Rs. 90 · අවම ඇණවුම 25",
+    "caption_en": "Rs. 90 per piece · Min. order: 25"
+  },
+  {
+    "image_url": "images/posts/post-08-mun-kavum.jpg",
+    "title_si": "මුං කැවුම්",
+    "title_en": "Mun Kavum",
+    "caption_si": "Rs. 80 · අවම ඇණවුම 25",
+    "caption_en": "Rs. 80 per piece · Min. order: 25"
+  },
+  {
+    "image_url": "images/posts/post-10-athirasa.jpg",
+    "title_si": "අතිරස",
+    "title_en": "Athirasa",
+    "caption_si": "Rs. 70 · අවම ඇණවුම 25",
+    "caption_en": "Rs. 70 per piece · Min. order: 25"
+  },
+  {
+    "image_url": "images/posts/post-09-weli-thalapa.jpg",
+    "title_si": "වැලි තලප",
+    "title_en": "Weli Thalapa",
+    "caption_si": "Rs. 70 · අවම ඇණවුම 25",
+    "caption_en": "Rs. 70 per piece · Min. order: 25"
+  },
+  {
+    "image_url": "images/posts/post-05-helapa.jpg",
+    "title_si": "හෙලප",
+    "title_en": "Helapa",
+    "caption_si": "Rs. 70 · අවම ඇණවුම 25",
+    "caption_en": "Rs. 70 per piece · Min. order: 25"
+  },
+  {
+    "image_url": "images/posts/post-06-mung-guli.jpg",
+    "title_si": "මුං ගුලි",
+    "title_en": "Mung Guli",
+    "caption_si": "Rs. 65 · අවම ඇණවුම 25",
+    "caption_en": "Rs. 65 per piece · Min. order: 25"
+  },
+  {
+    "image_url": "images/posts/post-03-aggala.jpg",
+    "title_si": "අග්ගලා",
+    "title_en": "Aggala",
+    "caption_si": "Rs. 60 · අවම ඇණවුම 25",
+    "caption_en": "Rs. 60 per piece · Min. order: 25"
+  },
+  {
+    "image_url": "images/posts/post-02-kokis.jpg",
+    "title_si": "කොකිස්",
+    "title_en": "Kokis",
+    "caption_si": "Rs. 50 · අවම ඇණවුම 25",
+    "caption_en": "Rs. 50 per piece · Min. order: 25"
+  },
+  {
+    "image_url": "images/posts/post-04-butter-cake.jpg",
+    "title_si": "බටර් කේක් (1kg)",
+    "title_en": "Butter Cake (1 kg)",
+    "caption_si": "Rs. 1,100 · අවම ඇණවුම 1 kg",
+    "caption_en": "Rs. 1,100 · 1 kg · Min. order: 1 kg"
+  },
+  {
+    "image_url": "images/posts/post-01-cupcake.jpg",
+    "title_si": "කප්කේක්",
+    "title_en": "Cupcake",
+    "caption_si": "Rs. 100 · අවම ඇණවුම 10",
+    "caption_en": "Rs. 100 per piece · Min. order: 10"
+  }
+],
   items: [
     {
       id: "konda-kavum", cat: "sweet", img: "images/konda-kavum.jpg?v=3", price: 90, min: 25, in_stock: true, bulk: true, show: true,
