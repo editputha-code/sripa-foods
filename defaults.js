@@ -43,12 +43,12 @@ window.SRIPA_DEFAULTS = {
       { url: "images/mun-kavum.jpg?v=3" },
       { url: "images/butter-cake.jpg?v=3" }
     ],
-    hero_a_si: "සැබෑ රසට,",
+    hero_a_si: "ගෙදර රසට,",
     hero_b_si: "දොරකඩටම.",
-    hero_a_en: "Authentic taste,",
+    hero_a_en: "Home taste,",
     hero_b_en: "at your door.",
-    hero_lead_si: "උසස් තත්ත්වයේ අමුද්‍රව්‍ය යොදා සම්ප්‍රදායික වට්ටෝරුවට අනුව නැවුම්ව සාදන කැවිලි සහ කේක්. කැමති දේ තෝරා WhatsApp එකෙන් ඇණවුම් කරන්න.",
-    hero_lead_en: "Traditional Sri Lankan sweets and cakes, freshly crafted to order with premium ingredients. Pick your favourites and order through WhatsApp.",
+    hero_lead_si: "ගෙදරදීම අලුතින් සාදන සම්ප්‍රදායික කැවිලි සහ කේක්. කැමති දේ තෝරලා WhatsApp එකෙන් ඇණවුම් කරන්න.",
+    hero_lead_en: "Traditional Sri Lankan sweets and cakes, freshly homemade to order. Pick your favourites and order through WhatsApp.",
     welcome_si: "ආයුබෝවන්! Sripa Foods ගැන විස්තර දැනගන්න කැමතියි.",
     welcome_en: "Hello Sripa Foods! I'd like to know more about your sweets and cakes.",
     address_si: "ගල්ලොලුව බුද්ධ ප්‍රතිමාව අසල",
@@ -57,15 +57,15 @@ window.SRIPA_DEFAULTS = {
     address_note_en: "Exact pickup time and directions are confirmed on WhatsApp.",
     hours_si: "පෙ.ව. 8.00 – ප.ව. 8.00 (WhatsApp ඇණවුම්)",
     hours_en: "8:00 AM – 8:00 PM (WhatsApp orders)",
-    announce_si: "සම්ප්‍රදායික ලාංකීය කැවිලි සහ කේක් · ඇණවුම් දින {d}කට කලින් දැනුම් දෙන්න",
-    announce_en: "Authentic Sri Lankan sweets & cakes, freshly crafted to order · Please order {d} days ahead",
+    announce_si: "ගෙදරදීම අලුතින් සාදන සම්ප්‍රදායික කැවිලි සහ කේක් · ඇණවුම් දින {d}කට කලින් දැනුම් දෙන්න",
+    announce_en: "Traditional Sri Lankan sweets & cakes, freshly homemade · Please order {d} days ahead",
     strip: [
-      { si: "ඇණවුම අනුව නැවුම්ව සාදන ලදී", en: "Freshly crafted to order" },
+      { si: "ගෙදරදීම අලුතින් සාදන ලදී", en: "Freshly homemade" },
       { si: "අයිතම {q}+ නම් කි.මී. {km}ක් ඇතුළත නොමිලේ ගෙනැවිත් දීම", en: "Free delivery within {km} km for {q}+ items" },
       { si: "ඇණවුම් දින {d}කට කලින් දැනුම් දෙන්න", en: "Please order {d} days ahead" }
     ],
     why: [
-      { si: "උසස් ප්‍රමිතියෙන් නැවුම්ව සාදන කැවිලි සහ කේක්", en: "Freshly crafted sweets and cakes" },
+      { si: "ගෙදරදීම අලුතින් සාදන කැවිලි සහ කේක්", en: "Sweets and cakes freshly made at home" },
       { si: "සම්ප්‍රදායික ලාංකීය රස", en: "Traditional Sri Lankan flavours" },
       { si: "ඇණවුම අනුව සාදන නිසා අලුත්", en: "Made to order, so always fresh" },
       { si: "අයිතම {q}+ නම් කි.මී. {km}ක් ඇතුළත නොමිලේ ගෙනැවිත් දීම", en: "Free delivery within {km} km for {q}+ items" },
@@ -88,16 +88,16 @@ window.SRIPA_DEFAULTS = {
       {
         h_si: "අපි තහවුරු කරලා ගෙනැවිත් දෙනවා",
         h_en: "We confirm and deliver",
-        p_si: "අපි WhatsApp එකෙන් ඇණවුම තහවුරු කරලා, නැවුම්ව සාදා ඔබ තෝරපු දිනට ලබාදෙනවා.",
-        p_en: "We confirm your order on WhatsApp, craft it fresh, and deliver on your chosen date."
+        p_si: "අපි WhatsApp එකෙන් ඇණවුම තහවුරු කරලා, ගෙදරදීම අලුතින් සාදලා ඔබ තෝරපු දිනට ලබාදෙනවා.",
+        p_en: "We confirm your order on WhatsApp, make it freshly homemade, and deliver on your chosen date."
       }
     ],
     faq: [
       {
         q_si: "ඇණවුම් කලින් දැනුම් දිය යුතුද?",
         q_en: "Do I need to order in advance?",
-        a_si: "ඔව්, සෑම ඇණවුමක්ම නැවුම්ව සාදන නිසා අවම වශයෙන් දින {d}කට කලින් දැනුම් දෙන්න.",
-        a_en: "Yes, every order is freshly crafted to order, so please order at least {d} days ahead."
+        a_si: "ඔව්, අපි ගෙදරදීම අලුතින් සාදන නිසා අවම වශයෙන් දින {d}කට කලින් දැනුම් දෙන්න.",
+        a_en: "Yes, everything is freshly homemade, so please order at least {d} days ahead."
       },
       {
         q_si: "Payment slip photo එක යවන්නේ කොහොමද?",
