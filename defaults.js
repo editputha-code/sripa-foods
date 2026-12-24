@@ -37,10 +37,10 @@ window.SRIPA_DEFAULTS = {
       thanks: "ස්තූතියි {name}! Sripa Foods කැවිලි රසවිඳින්න. ඔබේ අදහස වෙබ් අඩවියේ Review එකක් විදිහට දාන්න පුළුවන්: https://sripafoods.pages.dev/#reviews"
     },
     hero_images: [
-      { url: "images/hero-assorted-sweets.jpg" },
-      { url: "images/konda-kavum.jpg" },
-      { url: "images/mun-kavum.jpg" },
-      { url: "images/butter-cake.jpg" }
+      { url: "images/hero-assorted-sweets.jpg?v=3" },
+      { url: "images/konda-kavum.jpg?v=3" },
+      { url: "images/mun-kavum.jpg?v=3" },
+      { url: "images/butter-cake.jpg?v=3" }
     ],
     hero_a_si: "ගෙදර රසට,",
     hero_b_si: "දොරකඩටම.",
@@ -56,8 +56,8 @@ window.SRIPA_DEFAULTS = {
     address_note_en: "Exact pickup time and directions are confirmed on WhatsApp.",
     hours_si: "පෙ.ව. 8.00 – ප.ව. 8.00 (WhatsApp ඇණවුම්)",
     hours_en: "8:00 AM – 8:00 PM (WhatsApp orders)",
-    announce_si: "ගෙදරදීම සාදන කැවිලි සහ කේක් · බටර් කේක් (1kg) රු. 1,100 · ඇණවුම් දින {d}කට කලින් දැනුම් දෙන්න",
-    announce_en: "Home-made sweets & cakes · Butter Cake (1kg) Rs. 1,100 · Please order {d} days ahead",
+    announce_si: "ගෙදරදීම අලුතින් සාදන සම්ප්‍රදායික කැවිලි සහ කේක් · ඇණවුම් දින {d}කට කලින් දැනුම් දෙන්න",
+    announce_en: "Traditional Sri Lankan sweets & cakes, freshly made at home · Please order {d} days ahead",
     strip: [
       { si: "ගෙදරදීම අලුතින් සාදන ලදී", en: "Freshly made at home" },
       { si: "අයිතම {q}+ නම් කි.මී. {km}ක් ඇතුළත නොමිලේ ගෙනැවිත් දීම", en: "Free delivery within {km} km for {q}+ items" },
@@ -144,7 +144,7 @@ window.SRIPA_DEFAULTS = {
   posts: [],
   items: [
     {
-      id: "konda-kavum", cat: "sweet", img: "images/konda-kavum.jpg", price: 90, min: 25, in_stock: true, bulk: true, show: true,
+      id: "konda-kavum", cat: "sweet", img: "images/konda-kavum.jpg?v=3", price: 90, min: 25, in_stock: true, bulk: true, show: true,
       tags: ["traditional", "eggless"],
       shelf_life: "10–14 days",
       ingredients: "Rice flour, kithul treacle, wheat flour, coconut oil, salt",
@@ -159,7 +159,7 @@ window.SRIPA_DEFAULTS = {
       d: { si: "කිතුල් පැණි සහ හාල්පිටි වලින් බැදගත්, උඩින් කොණ්ඩයක් වැනි හැඩයක් සහිත සම්ප්‍රදායික කැවුම.", en: "Traditional oil cake fried in treacle and rice-flour batter, with its signature topknot." }
     },
     {
-      id: "mun-kavum", cat: "sweet", img: "images/mun-kavum.jpg", price: 80, min: 25, in_stock: true, bulk: true, show: true,
+      id: "mun-kavum", cat: "sweet", img: "images/mun-kavum.jpg?v=3", price: 80, min: 25, in_stock: true, bulk: true, show: true,
       tags: ["traditional", "eggless"],
       shelf_life: "10–14 days",
       ingredients: "Mung bean flour, rice flour, kithul treacle, turmeric, coconut oil",
@@ -174,7 +174,7 @@ window.SRIPA_DEFAULTS = {
       d: { si: "මුං ඇට පිටි සහ පැණි වලින් සාදන, දියමන්ති හැඩැති මෘදු කැවුම.", en: "Diamond-shaped, soft and sweet kavum made with mung bean flour and treacle." }
     },
     {
-      id: "athirasa", cat: "sweet", img: "images/athirasa.jpg", price: 70, min: 25, in_stock: true, bulk: true, show: true,
+      id: "athirasa", cat: "sweet", img: "images/athirasa.jpg?v=3", price: 70, min: 25, in_stock: true, bulk: true, show: true,
       tags: ["traditional", "eggless"],
       shelf_life: "7–10 days",
       ingredients: "Rice flour, jaggery/treacle, cardamom, coconut oil",
@@ -189,7 +189,7 @@ window.SRIPA_DEFAULTS = {
       d: { si: "හාල්පිටි සහ පැණි වලින් සාදා බැදගත්, සුවඳ මුසු මෘදු පැණි රස අතිරසය.", en: "Soft, fragrant rice flour and jaggery disc, fried until golden." }
     },
     {
-      id: "aggala", cat: "sweet", img: "images/aggala.jpg", price: 60, min: 25, in_stock: true, bulk: true, show: true,
+      id: "aggala", cat: "sweet", img: "images/aggala.jpg?v=3", price: 60, min: 25, in_stock: true, bulk: true, show: true,
       tags: ["traditional", "eggless", "less-sugar"],
       shelf_life: "10–14 days",
       ingredients: "Roasted rice flour, jaggery, pepper, scraped coconut",
@@ -203,7 +203,7 @@ window.SRIPA_DEFAULTS = {
       d: { si: "බැදපු සහල් පිටි සහ පැණි වලින් සාදන, පරම්පරාගත රසැති අග්ගලා ගෙඩි.", en: "Traditional sweet balls made with roasted rice flour and jaggery." }
     },
     {
-      id: "welithalapa", cat: "sweet", img: "images/weli-thalapa.jpg", price: 70, min: 25, in_stock: true, bulk: true, show: true,
+      id: "welithalapa", cat: "sweet", img: "images/weli-thalapa.jpg?v=3", price: 70, min: 25, in_stock: true, bulk: true, show: true,
       tags: ["traditional", "eggless"],
       shelf_life: "4–6 days",
       ingredients: "Rice flour, fresh coconut, kithul treacle, cardamom",
@@ -217,7 +217,7 @@ window.SRIPA_DEFAULTS = {
       d: { si: "හාල්පිටි, පොල් සහ පැණි මිශ්‍ර කර තම්බා සාදන සම්ප්‍රදායික රසකැවිල්ල.", en: "A traditional steamed sweet of rice flour, coconut and jaggery." }
     },
     {
-      id: "helapa", cat: "sweet", img: "images/helapa.jpg", price: 70, min: 25, in_stock: true, bulk: true, show: true,
+      id: "helapa", cat: "sweet", img: "images/helapa.jpg?v=3", price: 70, min: 25, in_stock: true, bulk: true, show: true,
       tags: ["traditional", "eggless", "less-sugar"],
       shelf_life: "2–3 days",
       ingredients: "Kurakkan flour, rice flour, coconut, jaggery, wrapped in kenda leaf",
@@ -231,7 +231,7 @@ window.SRIPA_DEFAULTS = {
       d: { si: "කොළයක ඔතා තම්බා ගන්නා, පොල් සහ පැණි පුරවපු සුවඳ කැවිල්ල.", en: "A leaf-wrapped steamed sweet filled with coconut and jaggery." }
     },
     {
-      id: "mung-guli", cat: "sweet", img: "images/mung-guli.jpg", price: 65, min: 25, in_stock: true, bulk: true, show: true,
+      id: "mung-guli", cat: "sweet", img: "images/mung-guli.jpg?v=3", price: 65, min: 25, in_stock: true, bulk: true, show: true,
       tags: ["traditional", "eggless"],
       shelf_life: "7–10 days",
       ingredients: "Roasted green gram, kithul treacle, wheat flour batter, coconut oil",
@@ -245,7 +245,7 @@ window.SRIPA_DEFAULTS = {
       d: { si: "බැදපු මුං ඇට සහ කිතුල් පැණි වලින් සාදා, ලා පිටි මිශ්‍රණයක ගල්වා බැදගත්, උඩින් කුරකුරු ඇතුළතින් මෘදු කැවිල්ල.", en: "A roasted green gram and kithul treacle filling coated in a light batter and deep-fried: crisp outside, soft inside." }
     },
     {
-      id: "kokis", cat: "sweet", img: "images/kokis.jpg", price: 50, min: 25, in_stock: true, bulk: true, show: true,
+      id: "kokis", cat: "sweet", img: "images/kokis.jpg?v=3", price: 50, min: 25, in_stock: true, bulk: true, show: true,
       tags: ["traditional", "eggless"],
       shelf_life: "14–21 days",
       ingredients: "Rice flour, thick coconut milk, turmeric, salt, coconut oil",
@@ -260,7 +260,7 @@ window.SRIPA_DEFAULTS = {
       d: { si: "හාල්පිටි සහ පොල්කිරි වලින් සාදා, මල් හැඩැති අච්චුවකින් බැදගත් කුරකුරු කොකිස්.", en: "Crisp, flower-shaped rice flour and coconut milk fritters, fried in a traditional mould." }
     },
     {
-      id: "cupcake", cat: "cake", img: "images/cupcake.jpg", price: 100, min: 10, in_stock: true, bulk: false, show: true,
+      id: "cupcake", cat: "cake", img: "images/cupcake.jpg?v=3", price: 100, min: 10, in_stock: true, bulk: false, show: true,
       tags: ["fresh"],
       shelf_life: "3–5 days",
       ingredients: "Butter, sugar, eggs, wheat flour, vanilla, milk",
@@ -274,7 +274,7 @@ window.SRIPA_DEFAULTS = {
       d: { si: "ක්‍රීම් අයිසින් නැති, මෘදු සහ සුවඳ සාමාන්‍ය කප්කේක්.", en: "Soft, fluffy plain cupcakes, baked fresh (no icing)." }
     },
     {
-      id: "butter-cake", cat: "cake", img: "images/butter-cake.jpg", price: 1100, min: 1, in_stock: true, bulk: false, show: true,
+      id: "butter-cake", cat: "cake", img: "images/butter-cake.jpg?v=3", price: 1100, min: 1, in_stock: true, bulk: false, show: true,
       tags: ["fresh"],
       shelf_life: "4–5 days",
       ingredients: "Pure butter, sugar, eggs, wheat flour, vanilla",

@@ -272,7 +272,7 @@ footer a:hover{color:var(--accent-light)}
 <div class="topbar">
   <div class="container topbar-in">
     <span class="status-pill" id="shopStatusPill"><span class="status-dot"></span><span id="shopStatusTxt">දැන් ඇණවුම් භාරගනී</span></span>
-    <span id="announceTxt">ගෙදරදීම සාදන කැවිලි සහ කේක් · බටර් කේක් (1kg) රු. 1,100</span>
+    <span id="announceTxt">ගෙදරදීම අලුතින් සාදන සම්ප්‍රදායික කැවිලි සහ කේක් · දින 3කට කලින් දැනුම් දෙන්න</span>
   </div>
 </div>
 
@@ -318,7 +318,7 @@ footer a:hover{color:var(--accent-light)}
 <section class="hero">
   <div class="container hero-grid">
     <div class="reveal in">
-      <div class="hero-eyebrow">✨ <span data-t="eyebrow">සාම්ප්‍රදායික ගෘහස්ථ රසය · Sripa Foods v3</span></div>
+      <div class="hero-eyebrow">✨ <span data-t="eyebrow">සාම්ප්‍රදායික ගෘහස්ථ රසය · Sripa Foods</span></div>
       <h1><span id="heroA">ගෙදර රසට,</span><br><span id="heroB">දොරකඩටම.</span></h1>
       <p class="lead" id="heroLead">ගෙදරදීම අලුතින් සාදන සම්ප්‍රදායික කැවිලි සහ කේක්. කැමති දේ තෝරලා WhatsApp එකෙන් ඇණවුම් කරන්න.</p>
       <div class="hero-cta">
@@ -327,15 +327,15 @@ footer a:hover{color:var(--accent-light)}
       </div>
       <div class="hero-stats">
         <div class="hstat"><strong>100%</strong><span data-t="st_fresh">ගෙදරදීම අලුතින්</span></div>
-        <div class="hstat"><strong>Rs. 1,100</strong><span data-t="st_cake">බටර් කේක් (1kg)</span></div>
+        <div class="hstat"><strong>10+</strong><span data-t="st_var">කැවිලි සහ කේක් වර්ග</span></div>
         <div class="hstat"><strong id="stDays">3+ Days</strong><span data-t="st_ahead">කලින් ඇණවුම්</span></div>
       </div>
     </div>
     <div class="collage reveal in" id="heroCollage">
-      <img src="images/hero-assorted-sweets.jpg" alt="Sri Lankan Sweets">
-      <img src="images/konda-kavum.jpg" alt="Konda Kavum">
-      <img src="images/mun-kavum.jpg" alt="Mun Kavum">
-      <img src="images/butter-cake.jpg" alt="Butter Cake">
+      <img src="images/hero-assorted-sweets.jpg?v=3" alt="Sri Lankan Sweets">
+      <img src="images/konda-kavum.jpg?v=3" alt="Konda Kavum">
+      <img src="images/mun-kavum.jpg?v=3" alt="Mun Kavum">
+      <img src="images/butter-cake.jpg?v=3" alt="Butter Cake">
     </div>
   </div>
 </section>
@@ -425,7 +425,7 @@ footer a:hover{color:var(--accent-light)}
         <input type="text" id="gbNote" placeholder="e.g. සුබ අලුත් අවුරුද්දක් වේවා! / Happy Birthday!">
       </div>
       <div class="quote-res" id="gbSummary"></div>
-      <button class="btn btn-brand" style="width:100%;margin-top:12px" onclick="addGiftBoxToCart()" data-t="gb_add">Add Gift Box to Cart</button>
+      <div style="display:flex;gap:8px;margin-top:12px"><button type="button" class="btn btn-soft" onclick="clearGiftBox()" data-t="clear_btn">Clear</button><button type="button" class="btn btn-brand" style="flex:1" onclick="addGiftBoxToCart()" data-t="gb_add">Add Gift Box to Cart</button></div>
     </div>
 
     <div class="panel reveal">
@@ -448,7 +448,7 @@ footer a:hover{color:var(--accent-light)}
         <input type="number" id="bqAvg" value="72" min="40" max="500" oninput="calcBulk()">
       </div>
       <div class="quote-res" id="bqResult"></div>
-      <button class="btn btn-wa" style="width:100%;margin-top:12px" onclick="sendBulkWA()" data-t="bq_wa">Get Exact Quote on WhatsApp</button>
+      <div style="display:flex;gap:8px;margin-top:12px"><button type="button" class="btn btn-soft" onclick="clearBulk()" data-t="clear_btn">Clear</button><button type="button" class="btn btn-wa" style="flex:1" onclick="sendBulkWA()" data-t="bq_wa">Get Exact Quote on WhatsApp</button></div>
     </div>
   </div>
 </section>
@@ -479,9 +479,52 @@ footer a:hover{color:var(--accent-light)}
           <label data-t="f_name">ඔබේ නම *</label>
           <input type="text" id="custName" required placeholder="e.g. Kasun Perera">
         </div>
-        <div class="field">
-          <label data-t="f_phone">WhatsApp / දුරකථන අංකය *</label>
-          <input type="tel" id="custPhone" required placeholder="07X XXX XXXX">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <div class="field">
+            <label data-t="f_phone">WhatsApp / දුරකථන අංකය *</label>
+            <input type="tel" id="custPhone" required placeholder="07X XXX XXXX">
+          </div>
+          <div class="field">
+            <label data-t="f_email">Email (Optional)</label>
+            <input type="email" id="custEmail" placeholder="you@example.com">
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <div class="field">
+            <label data-t="f_occ">අවස්ථාව / Event</label>
+            <select id="custOcc">
+              <option value="Home / Tea">Home / Tea Table</option>
+              <option value="Avurudu / Festival">Avurudu / Festival</option>
+              <option value="Almsgiving / Dana">Almsgiving (දානේ)</option>
+              <option value="Wedding / Homecoming">Wedding / Homecoming</option>
+              <option value="Birthday / Party">Birthday / Party</option>
+              <option value="Gift Box">Gift Order</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label data-t="f_guests">අමුත්තන් ගණන (Optional)</label>
+            <input type="number" id="custGuests" min="1" max="5000" placeholder="e.g. 50">
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <div class="field">
+            <label data-t="f_method">ලබාගන්නා ක්‍රමය *</label>
+            <select id="custMethod">
+              <option value="free">Free Delivery (3km / 100+ items)</option>
+              <option value="far">Delivery (Charge confirmed on WA)</option>
+              <option value="pickup">Self Pickup</option>
+            </select>
+          </div>
+          <div class="field">
+            <label data-t="f_time">කැමති වේලාව</label>
+            <select id="custTime">
+              <option value="Morning (8 AM - 12 PM)">Morning (8 AM – 12 PM)</option>
+              <option value="Afternoon (12 PM - 4 PM)">Afternoon (12 PM – 4 PM)</option>
+              <option value="Evening (4 PM - 8 PM)">Evening (4 PM – 8 PM)</option>
+              <option value="Flexible">Flexible</option>
+            </select>
+          </div>
         </div>
         <div class="field">
           <label data-t="f_date">අවශ්‍ය දිනය * (දින <span id="minDaysLbl">3</span>+ කලින්)</label>
@@ -491,6 +534,10 @@ footer a:hover{color:var(--accent-light)}
         <div class="field">
           <label data-t="f_addr">ලිපිනය / නගරය *</label>
           <input type="text" id="custAddr" required placeholder="ඔබේ ප්‍රදේශය / landmark">
+        </div>
+        <div class="field">
+          <label data-t="f_allergy">අසාත්මිකතා / ආහාර සීමා (Allergies / Dietary)</label>
+          <input type="text" id="custAllergy" placeholder="e.g. Less sugar, no nuts, eggless...">
         </div>
         <div class="field">
           <label data-t="f_map">📍 Map Pin (දුර සහ delivery fee auto ගණනය කරන්න click කරන්න)</label>
@@ -510,9 +557,13 @@ footer a:hover{color:var(--accent-light)}
           <div id="slipPreviewWrap"></div>
         </div>
 
-        <button type="submit" class="btn btn-wa" style="width:100%;font-size:1rem;padding:14px" id="submitOrderBtn">
-          📲 WhatsApp එකෙන් ඇණවුම යවන්න
-        </button>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button type="button" class="btn btn-soft" onclick="clearOrderForm()" data-t="clear_btn">Clear Form</button>
+          <button type="submit" class="btn btn-wa" style="flex:1;font-size:1rem;padding:14px" id="submitOrderBtn">
+            <svg width="20" height="20" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3C8.82 3 3 8.82 3 16c0 2.29.6 4.44 1.65 6.3L3 29l6.9-1.61A12.93 12.93 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3zm6.96 18.23c-.29.82-1.7 1.56-2.34 1.66-.6.09-1.35.13-2.18-.14-.5-.16-1.15-.37-1.98-.73-3.48-1.5-5.76-5-5.93-5.23-.17-.23-1.42-1.89-1.42-3.6 0-1.72.9-2.56 1.22-2.91.32-.35.7-.44.93-.44.23 0 .47 0 .67.01.21.01.5-.08.78.6.29.7.99 2.41 1.07 2.58.09.18.14.38.03.61-.12.23-.17.38-.35.58-.17.2-.37.45-.52.61-.18.17-.36.36-.15.71.2.35.91 1.5 1.95 2.43 1.34 1.19 2.47 1.56 2.82 1.74.35.17.55.14.76-.09.2-.23.88-1.02 1.11-1.37.23-.35.47-.29.79-.17.32.12 2.04.96 2.39 1.14.35.17.58.26.67.41.09.14.09.82-.2 1.64z"/></svg>
+            <span data-t="send_wa_btn">WhatsApp එකෙන් ඇණවුම යවන්න</span>
+          </button>
+        </div>
         <div id="orderResultBox" style="margin-top:14px" hidden></div>
       </form>
 
@@ -568,26 +619,44 @@ footer a:hover{color:var(--accent-light)}
     </div>
     <div>
       <h4 data-t="foot_contact">සම්බන්ධ වන්න</h4>
-      <p><a href="https://wa.me/94770692016" target="_blank">📱 WhatsApp: 0770692016</a></p>
-      <p><a href="mailto:sripafoods77@gmail.com">✉️ sripafoods77@gmail.com</a></p>
-      <p><a href="https://www.facebook.com/sripafoods" target="_blank">📘 Facebook: sripafoods</a></p>
+      <p style="display:flex;align-items:center;gap:10px;margin:10px 0">
+        <a href="https://wa.me/94770692016" target="_blank" style="display:inline-flex;align-items:center;gap:10px">
+          <svg width="22" height="22" viewBox="0 0 32 32" fill="#25D366" aria-hidden="true"><path d="M16 3C8.82 3 3 8.82 3 16c0 2.29.6 4.44 1.65 6.3L3 29l6.9-1.61A12.93 12.93 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3zm6.96 18.23c-.29.82-1.7 1.56-2.34 1.66-.6.09-1.35.13-2.18-.14-.5-.16-1.15-.37-1.98-.73-3.48-1.5-5.76-5-5.93-5.23-.17-.23-1.42-1.89-1.42-3.6 0-1.72.9-2.56 1.22-2.91.32-.35.7-.44.93-.44.23 0 .47 0 .67.01.21.01.5-.08.78.6.29.7.99 2.41 1.07 2.58.09.18.14.38.03.61-.12.23-.17.38-.35.58-.17.2-.37.45-.52.61-.18.17-.36.36-.15.71.2.35.91 1.5 1.95 2.43 1.34 1.19 2.47 1.56 2.82 1.74.35.17.55.14.76-.09.2-.23.88-1.02 1.11-1.37.23-.35.47-.29.79-.17.32.12 2.04.96 2.39 1.14.35.17.58.26.67.41.09.14.09.82-.2 1.64z"/></svg>
+          <span>WhatsApp: 0770692016</span>
+        </a>
+      </p>
+      <p style="display:flex;align-items:center;gap:10px;margin:10px 0">
+        <a href="mailto:sripafoods77@gmail.com" style="display:inline-flex;align-items:center;gap:10px">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#F3B15B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          <span>sripafoods77@gmail.com</span>
+        </a>
+      </p>
+      <p style="display:flex;align-items:center;gap:10px;margin:10px 0">
+        <a href="https://www.facebook.com/sripafoods" target="_blank" style="display:inline-flex;align-items:center;gap:10px">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="#1877F2" aria-hidden="true"><path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.235 2.686.235v2.97h-1.514c-1.491 0-1.956.93-1.956 1.886v2.269h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/></svg>
+          <span>Facebook: sripafoods</span>
+        </a>
+      </p>
     </div>
     <div>
       <h4 data-t="foot_links">ප්‍රයෝජනවත්</h4>
       <p><a href="#menu" data-t="nav_menu">මෙනුව</a></p>
       <p><a href="#giftbox">Custom Gift Box</a></p>
+      <p><a href="#faq" data-t="nav_faq">ප්‍රශ්න</a></p>
       <p><a href="javascript:void(0)" onclick="openTrack()">Track Order</a></p>
       <p><a href="admin.html">Admin Panel</a></p>
     </div>
   </div>
   <div class="container foot-bottom">
     <span>© 2026 Sripa Foods. All rights reserved.</span>
-    <span>Near the Galloluwa Buddhist Statue · sripafoods77@gmail.com</span>
+    <span style="opacity:.65">Sripa Foods · Authentic Home Kitchen</span>
   </div>
 </footer>
 
-<!-- Floating WhatsApp Button -->
-<a href="https://wa.me/94770692016" target="_blank" class="wa-float" aria-label="Chat on WhatsApp">💬</a>
+<!-- Floating Official WhatsApp Button -->
+<a href="https://wa.me/94770692016" target="_blank" class="wa-float" aria-label="Chat on WhatsApp" title="Chat on WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 32 32" fill="#FFFFFF" aria-hidden="true"><path d="M16 3C8.82 3 3 8.82 3 16c0 2.29.6 4.44 1.65 6.3L3 29l6.9-1.61A12.93 12.93 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3zm6.96 18.23c-.29.82-1.7 1.56-2.34 1.66-.6.09-1.35.13-2.18-.14-.5-.16-1.15-.37-1.98-.73-3.48-1.5-5.76-5-5.93-5.23-.17-.23-1.42-1.89-1.42-3.6 0-1.72.9-2.56 1.22-2.91.32-.35.7-.44.93-.44.23 0 .47 0 .67.01.21.01.5-.08.78.6.29.7.99 2.41 1.07 2.58.09.18.14.38.03.61-.12.23-.17.38-.35.58-.17.2-.37.45-.52.61-.18.17-.36.36-.15.71.2.35.91 1.5 1.95 2.43 1.34 1.19 2.47 1.56 2.82 1.74.35.17.55.14.76-.09.2-.23.88-1.02 1.11-1.37.23-.35.47-.29.79-.17.32.12 2.04.96 2.39 1.14.35.17.58.26.67.41.09.14.09.82-.2 1.64z"/></svg>
+</a>
 
 <!-- Subtle Live Social Proof Toast (Feature 11) -->
 <div class="sp-toast" id="spToast" hidden></div>
@@ -625,13 +694,13 @@ const escPlain = s => String(s ?? '').trim();
 const UI = {
   si: {
     nav_menu:"මෙනුව", nav_posts:"Posts", nav_gift:"Gift Box", nav_order:"ඇණවුම්", nav_faq:"ප්‍රශ්න", nav_track:"Track",
-    eyebrow:"සාම්ප්‍රදායික ගෘහස්ථ රසය · Sripa Foods v3", cta_order:"දැන් ඇණවුම් කරන්න", cta_gift:"🎁 Gift Box හදන්න",
-    st_fresh:"ගෙදරදීම අලුතින්", st_cake:"බටර් කේක් (1kg)", st_ahead:"කලින් ඇණවුම්",
+    eyebrow:"සාම්ප්‍රදායික ගෘහස්ථ රසය · Sripa Foods", cta_order:"දැන් ඇණවුම් කරන්න", cta_gift:"🎁 Gift Box හදන්න",
+    st_fresh:"ගෙදරදීම අලුතින්", st_var:"කැවිලි සහ කේක් වර්ග", st_ahead:"කලින් ඇණවුම්",
     offers_title:"විශේෂ දීමනා", menu_title:"අපේ මෙනුව", menu_sub:"අයිතමය click කරලා ingredients, shelf-life සහ pack sizes බලන්න.",
     saved_btn:"Favorites", f_all:"සියල්ල", f_sweet:"කැවිලි", f_cake:"කේක්",
     posts_title:"අපේ නිර්මාණ සහ Posts", posts_sub:"අලුත් offers, festive flyers සහ Sripa Foods design posts.",
     gb_title:"🎁 Custom Gift Box Builder", gb_sub:"කැමති කැවිලි 4–6ක් තෝරලා තෑගි පෙට්ටිය හදාගන්න.",
-    gb_size:"Box Size", gb_ribbon:"Ribbon Color", gb_note:"Greeting Card Wish (Optional)", gb_add:"Gift Box එක Cart එකට දාන්න",
+    gb_size:"Box Size", gb_ribbon:"Ribbon Color", gb_note:"Greeting Card Wish (Optional)", gb_add:"Gift Box එක Cart එකට දාන්න", clear_btn:"Clear", send_wa_btn:"WhatsApp එකෙන් ඇණවුම යවන්න", f_email:"Email (Optional)", f_occ:"අවස්ථාව / Event", f_guests:"අමුත්තන් ගණන (Optional)", f_method:"ලබාගන්නා ක්‍රමය *", f_time:"කැමති වේලාව", f_allergy:"අසාත්මිකතා / ආහාර සීමා",
     bq_title:"🎉 මංගල / දානේ Bulk Quote Calculator", bq_sub:"අමුත්තන් ගණන දුන්නම recommended ප්‍රමාණය සහ වට්ටම බලන්න.",
     bq_event:"Event Type", bq_guests:"අමුත්තන් ගණන", bq_avg:"සාමාන්‍ය මිල (LKR)", bq_wa:"WhatsApp එකෙන් Exact Quote ගන්න",
     reels_title:"Reels & Videos", order_title:"ඇණවුම් පෝරමය", order_sub:"තොරතුරු පුරවලා යවන්න — Payment slip photo එකත් WhatsApp එකටම එනවා.",
@@ -644,13 +713,13 @@ const UI = {
   },
   en: {
     nav_menu:"Menu", nav_posts:"Posts", nav_gift:"Gift Box", nav_order:"Order", nav_faq:"FAQ", nav_track:"Track",
-    eyebrow:"Authentic Home Kitchen · Sripa Foods v3", cta_order:"Order Now", cta_gift:"🎁 Build Gift Box",
-    st_fresh:"Freshly Homemade", st_cake:"Butter Cake (1kg)", st_ahead:"Advance Order",
+    eyebrow:"Authentic Sri Lankan Home Kitchen", cta_order:"Order Now", cta_gift:"🎁 Build Gift Box",
+    st_fresh:"Freshly Homemade", st_var:"Sweets & Cake Varieties", st_ahead:"Advance Order",
     offers_title:"Special Offers", menu_title:"Our Menu", menu_sub:"Click any item to view ingredients, shelf life, and pack sizes.",
     saved_btn:"Favorites", f_all:"All", f_sweet:"Sweets", f_cake:"Cakes",
     posts_title:"Our Designed Posts & Updates", posts_sub:"Latest offers, seasonal flyers, and Sripa Foods creations.",
     gb_title:"🎁 Custom Gift Box Builder", gb_sub:"Pick 4–6 sweets to build your personalized gift box.",
-    gb_size:"Box Size", gb_ribbon:"Ribbon Color", gb_note:"Greeting Card Wish (Optional)", gb_add:"Add Gift Box to Cart",
+    gb_size:"Box Size", gb_ribbon:"Ribbon Color", gb_note:"Greeting Card Wish (Optional)", gb_add:"Add Gift Box to Cart", clear_btn:"Clear", send_wa_btn:"Send Order on WhatsApp", f_email:"Email (Optional)", f_occ:"Event / Occasion", f_guests:"Guest Count (Optional)", f_method:"Delivery Method *", f_time:"Preferred Time Slot", f_allergy:"Allergies / Dietary Needs",
     bq_title:"🎉 Wedding & Almsgiving Quote Calculator", bq_sub:"Enter guest count to estimate sweet quantity and bulk discount.",
     bq_event:"Event Type", bq_guests:"Guest Count", bq_avg:"Avg Price per Sweet (LKR)", bq_wa:"Get Exact Quote on WhatsApp",
     reels_title:"Reels & Videos", order_title:"Order Form", order_sub:"Submit details — payment slip photo goes straight to our WhatsApp.",
@@ -760,34 +829,82 @@ async function compressImageToWebP(file, maxW = 1280, quality = 0.82){
   });
 }
 
+const LOCAL_IMG_MAP = {
+  'konda-kavum': 'images/konda-kavum.jpg?v=3',
+  'mun-kavum': 'images/mun-kavum.jpg?v=3',
+  'athirasa': 'images/athirasa.jpg?v=3',
+  'aggala': 'images/aggala.jpg?v=3',
+  'welithalapa': 'images/weli-thalapa.jpg?v=3',
+  'weli-thalapa': 'images/weli-thalapa.jpg?v=3',
+  'helapa': 'images/helapa.jpg?v=3',
+  'mung-guli': 'images/mung-guli.jpg?v=3',
+  'kokis': 'images/kokis.jpg?v=3',
+  'cupcake': 'images/cupcake.jpg?v=3',
+  'butter-cake': 'images/butter-cake.jpg?v=3'
+};
+function resolveItemImg(id, nameEn, dbUrl){
+  const key = String(id || '').toLowerCase();
+  const nkey = String(nameEn || '').toLowerCase().replace(/\s+/g,'-');
+  if (dbUrl && dbUrl.startsWith('https://')) return dbUrl;
+  if (LOCAL_IMG_MAP[key]) return LOCAL_IMG_MAP[key];
+  if (LOCAL_IMG_MAP[nkey]) return LOCAL_IMG_MAP[nkey];
+  for (const [k, v] of Object.entries(LOCAL_IMG_MAP)){
+    if (nkey.includes(k) || key.includes(k)) return v;
+  }
+  return dbUrl ? (dbUrl.includes('?') ? dbUrl : dbUrl + '?v=3') : 'images/konda-kavum.jpg?v=3';
+}
 async function loadFromSupabase(){
   if (!sb) return;
   try {
     const [setRes, itRes, offRes, postRes, reelRes, revRes] = await Promise.all([
       sb.from('settings').select('*'),
-      sb.from('items').select('*').eq('show', true).order('sort_order', {ascending:true}),
-      sb.from('offers').select('*').eq('active', true).order('sort_order', {ascending:true}),
+      sb.from('items').select('*').eq('show', true).order('sort', {ascending:true}),
+      sb.from('offers').select('*').eq('active', true).order('sort', {ascending:true}),
       sb.from('posts').select('*').eq('show', true).order('sort_order', {ascending:true}),
-      sb.from('reels').select('*').eq('show', true).order('sort_order', {ascending:true}),
+      sb.from('reels').select('*').eq('show', true).order('sort', {ascending:true}),
       sb.from('reviews').select('*').eq('approved', true).order('created_at', {ascending:false})
     ]);
     if (setRes.data && setRes.data.length){
-      setRes.data.forEach(r => { if (r.key && r.value !== null) S[r.key] = r.value; });
+      const row = setRes.data[0];
+      const liveData = (row && row.data && typeof row.data === 'object') ? row.data : null;
+      if (liveData){
+        const keepFaq = S.faq;
+        S = Object.assign({}, S, liveData);
+        if (!Array.isArray(S.faq) || !S.faq.length) S.faq = keepFaq;
+      }
+      // Keep announcement clean (no forced Butter Cake price highlight)
+      if (!S.announce_en || S.announce_en.includes('Butter Cake (1kg) Rs. 1,100')) {
+        S.announce_en = window.SRIPA_DEFAULTS.settings.announce_en;
+        S.announce_si = window.SRIPA_DEFAULTS.settings.announce_si;
+      }
+      if (!S.address_en) S.address_en = window.SRIPA_DEFAULTS.settings.address_en;
+      if (!S.hours_en) S.hours_en = window.SRIPA_DEFAULTS.settings.hours_en;
     }
     if (itRes.data && itRes.data.length){
-      ITEMS = itRes.data.map(r => ({
-        id: r.id, cat: r.cat || 'sweet', img: r.img || 'images/konda-kavum.jpg',
-        price: Number(r.price || 0), min: Number(r.min || 1),
-        in_stock: r.in_stock !== false, bulk: r.bulk !== false, show: r.show !== false,
-        tags: Array.isArray(r.tags) ? r.tags : [],
-        variants: Array.isArray(r.variants) ? r.variants : [],
-        ingredients: r.ingredients || '', shelf_life: r.shelf_life || '',
-        n: { si: r.name_si || r.n?.si || r.id, en: r.name_en || r.n?.en || r.id },
-        u: { si: r.unit_si || r.u?.si || 'කෑල්ල', en: r.unit_en || r.u?.en || 'pc' },
-        d: { si: r.desc_si || r.d?.si || '', en: r.desc_en || r.d?.en || '' }
-      }));
+      const defMap = {};
+      window.SRIPA_DEFAULTS.items.forEach(d => { defMap[d.id] = d; defMap[d.n.en.toLowerCase()] = d; });
+      ITEMS = itRes.data.map(r => {
+        const d = defMap[r.id] || defMap[String(r.name_en||'').toLowerCase()] || {};
+        return {
+          id: String(r.id || d.id || ''),
+          cat: r.cat || d.cat || 'sweet',
+          img: resolveItemImg(r.id, r.name_en, r.image_url || r.img),
+          price: Number(r.price ?? d.price ?? 0),
+          min: Number(r.min_qty ?? r.min ?? d.min ?? 1),
+          in_stock: r.in_stock !== false,
+          bulk: r.bulk !== false,
+          show: r.show !== false,
+          tags: (Array.isArray(r.tags) && r.tags.length) ? r.tags : (d.tags || []),
+          variants: (Array.isArray(r.variants) && r.variants.length) ? r.variants : (d.variants || []),
+          ingredients: r.ingredients || d.ingredients || '',
+          shelf_life: r.shelf_life || d.shelf_life || '',
+          n: { si: r.name_si || d.n?.si || r.id, en: r.name_en || d.n?.en || r.id },
+          u: { si: r.unit_si || d.u?.si || 'කෑල්ල', en: r.unit_en || d.u?.en || 'pc' },
+          d: { si: r.desc_si || d.d?.si || '', en: r.desc_en || d.d?.en || '' }
+        };
+      });
     }
-    if (offRes.data) OFFERS = offRes.data;
+    if (offRes.data && offRes.data.length) OFFERS = offRes.data;
     if (postRes.data) POSTS = postRes.data;
     if (reelRes.data) REELS = reelRes.data;
     if (revRes.data) REVIEWS = revRes.data;
@@ -840,8 +957,8 @@ function renderAll(){
   $('#heroLead').textContent = lang==='si' ? S.hero_lead_si : S.hero_lead_en;
   $('#stDays').textContent = (S.minDaysAhead || 3) + '+ Days';
   $('#minDaysLbl').textContent = S.minDaysAhead || 3;
-  $('#footAddr').textContent = lang==='si' ? S.address_si : S.address_en;
-  $('#footHours').textContent = lang==='si' ? S.hours_si : S.hours_en;
+  $('#footAddr').textContent = lang==='si' ? (S.address_si || window.SRIPA_DEFAULTS.settings.address_si) : (S.address_en || window.SRIPA_DEFAULTS.settings.address_en);
+  $('#footHours').textContent = lang==='si' ? (S.hours_si || window.SRIPA_DEFAULTS.settings.hours_si) : (S.hours_en || window.SRIPA_DEFAULTS.settings.hours_en);
   $('#stripIn').innerHTML = (S.strip || []).map(x => `<div class="strip-item">✨ ${esc((x[lang]||x.si).replace('{d}',S.minDaysAhead||3).replace('{km}',S.freeKm||3).replace('{q}',S.freeDeliveryMinQty||100))}</div>`).join('');
   $('#favCount').textContent = favs.length;
   renderOffers();
@@ -962,7 +1079,8 @@ function renderReviews(){
 
 function renderFAQ(){
   const q = ($('#faqSearch').value || '').toLowerCase();
-  const list = (S.faq || []).filter(f => !q || (f.q_si+f.q_en+f.a_si+f.a_en).toLowerCase().includes(q));
+  const faqSrc = (Array.isArray(S.faq) && S.faq.length) ? S.faq : window.SRIPA_DEFAULTS.settings.faq;
+  const list = faqSrc.filter(f => !q || (f.q_si+f.q_en+f.a_si+f.a_en).toLowerCase().includes(q));
   $('#faqList').innerHTML = list.map(f => `
     <div class="faq-item">
       <button type="button" class="faq-q" onclick="this.parentElement.classList.toggle('open')">
@@ -1023,11 +1141,33 @@ window.reorderLast = function(){
 // Gift Box Builder (Feature 3)
 function renderGiftBoxPick(){
   const sweets = ITEMS.filter(x=>x.cat==='sweet' && x.in_stock);
+  if (sweets.length && [...gbSelected].every(id => !sweets.some(s=>s.id===id))) {
+    sweets.slice(0,4).forEach(s => gbSelected.add(s.id));
+  }
   $('#gbPick').innerHTML = sweets.map(it => `
     <div class="gp-chip ${gbSelected.has(it.id)?'sel':''}" onclick="toggleGbItem('${esc(it.id)}')">
       ${esc(it.n[lang]||it.n.en)}
     </div>`).join('');
 }
+window.clearGiftBox = function(){
+  gbSelected = new Set();
+  $('#gbSize').value = '50';
+  $('#gbRibbon').value = 'Gold';
+  $('#gbNote').value = '';
+  renderGiftBoxPick();
+  $('#gbSummary').innerHTML = lang==='si' ? 'කැවිලි වර්ග 2–6ක් තෝරන්න.' : 'Pick 2–6 sweets above to see total.';
+};
+window.clearBulk = function(){
+  $('#bqEvent').value = '2'; $('#bqGuests').value = '100'; $('#bqAvg').value = '72'; calcBulk();
+};
+window.clearOrderForm = function(){
+  $('#orderForm').reset();
+  slipFileBlob = null; $('#slipPreviewWrap').innerHTML = '';
+  if (marker && map) { map.removeLayer(marker); marker = null; }
+  pickedLatLng = null; distanceKm = 0; deliveryFee = 0;
+  $('#distInfo').textContent = ''; $('#dateCapMsg').textContent = '';
+  renderCart();
+};
 window.toggleGbItem = function(id){
   if (gbSelected.has(id)) { if (gbSelected.size > 2) gbSelected.delete(id); }
   else { if (gbSelected.size < 6) gbSelected.add(id); }
@@ -1243,6 +1383,12 @@ window.submitOrder = async function(e){
   const date = $('#custDate').value;
   const addr = escPlain($('#custAddr').value);
   const note = escPlain($('#custNote').value);
+  const email = escPlain($('#custEmail')?.value || '');
+  const occ = $('#custOcc')?.value || '';
+  const guests = $('#custGuests')?.value ? Number($('#custGuests').value) : null;
+  const method = $('#custMethod')?.value || 'far';
+  const timeSlot = $('#custTime')?.value || '';
+  const allergy = escPlain($('#custAllergy')?.value || '');
   const t = calcTotals();
   const trackCode = 'SF-' + Math.floor(100000 + Math.random()*900000);
   let slipUrl = '';
@@ -1289,7 +1435,7 @@ window.submitOrder = async function(e){
   // 3. Build WhatsApp message WITH direct slip photo link!
   const lines = cart.map(c => `• ${c.name} × ${c.qty} = Rs. ${Math.round(c.price*c.qty).toLocaleString()}`).join('\n');
   let msg = `🍰 *Sripa Foods Order (${trackCode})*\n\n`;
-  msg += `👤 නම: ${name}\n📱 දුරකථන: ${phone}\n📅 අවශ්‍ය දිනය: ${date}\n📍 ප්‍රදේශය: ${addr}\n`;
+  msg += `👤 නම: ${name}\n📱 දුරකථන: ${phone}\n` + (email?`✉️ Email: ${email}\n`:'') + `🎉 Event: ${occ}` + (guests?` (${guests} guests)`:'') + `\n🚚 Method: ${method}\n📅 දිනය: ${date} (${timeSlot})\n📍 ප්‍රදේශය: ${addr}\n` + (allergy?`⚠️ Allergies: ${allergy}\n`:'');
   if (pickedLatLng) msg += `🗺 Map Pin: https://maps.google.com/?q=${pickedLatLng.lat.toFixed(5)},${pickedLatLng.lng.toFixed(5)}\n`;
   msg += `\n*ඇණවුම්:*\n${lines}\n\n`;
   if (t.discount) msg += `🎟 Discount (${activePromo?.code}): -Rs. ${t.discount}\n`;
@@ -1395,16 +1541,24 @@ const io = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIn
 $$('.reveal').forEach(el => io.observe(el));
 
 // Subtle Live Social Proof Toast (Feature 11)
-const SP_MSGS = [
-  "ගම්පහින් කොණ්ඩ කැවුම් 50ක් ඇණවුම් කළා · පැය 2කට පෙර",
-  "මීගමුවෙන් Butter Cake (1kg) එකක් ඇණවුම් කළා · අද උදේ",
-  "වේයන්ගොඩින් කොකිස් 100ක් ඇණවුම් කළා · ඊයේ"
-];
+const SP_MSGS = {
+  si: [
+    "ගම්පහින් කොණ්ඩ කැවුම් 50ක් ඇණවුම් කළා · පැය 2කට පෙර",
+    "මීගමුවෙන් මුං කැවුම් 50ක් ඇණවුම් කළා · අද උදේ",
+    "වේයන්ගොඩින් කොකිස් 100ක් ඇණවුම් කළා · ඊයේ"
+  ],
+  en: [
+    "50 Konda Kavum ordered from Gampaha · 2h ago",
+    "50 Mun Kavum ordered from Negombo · this morning",
+    "100 Kokis ordered from Veyangoda · yesterday"
+  ]
+};
 let spIdx = 0;
 setInterval(() => {
   if (!S.socialProofEnabled) return;
   const el = $('#spToast');
-  el.innerHTML = `<span>🍰</span><span>${SP_MSGS[spIdx % SP_MSGS.length]}</span>`;
+  const arr = SP_MSGS[lang] || SP_MSGS.si;
+  el.innerHTML = `<span style="width:8px;height:8px;border-radius:50%;background:var(--ok);flex:0 0 8px"></span><span>${arr[spIdx % arr.length]}</span>`;
   el.hidden = false; spIdx++;
   setTimeout(() => el.hidden = true, 4800);
 }, 22000);
