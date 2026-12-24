@@ -313,6 +313,7 @@ th{color:var(--muted);font-size:.76rem;text-transform:uppercase}
           <div class="field"><label>Delivery Fee per extra km (Rs.)</label><input id="setFeeKm" type="number" value="60"></div>
           <div class="field"><label>Blackout / Closed Dates (comma separated YYYY-MM-DD)</label><input id="setBlackout" placeholder="2026-04-13, 2026-04-14"></div>
           <div class="field"><label>Social Proof Toast</label><select id="setSocialProof"><option value="true">Enabled</option><option value="false">Disabled</option></select></div>
+          <div class="field"><label>Promo Code Box (Checkout)</label><select id="setPromoEnabled"><option value="false">Hidden (Clean Order Form)</option><option value="true">Visible (Show Promo Box)</option></select></div>
         </div>
         <div class="grid-2">
           <div class="field"><label>Announcement Bar (සිංහල)</label><input id="setAnnSi"></div>
@@ -346,8 +347,8 @@ let revChart = null, statusChart = null;
 
 try {
   const cfg = window.SRIPA_CONFIG || window.SUPABASE_CONFIG || {};
-  const url = cfg.url || cfg.supabaseUrl || window.SUPABASE_URL;
-  const key = cfg.anonKey || cfg.supabaseAnonKey || window.SUPABASE_ANON_KEY;
+  const url = cfg.SUPABASE_URL || cfg.url || cfg.supabaseUrl || window.SUPABASE_URL;
+  const key = cfg.SUPABASE_ANON_KEY || cfg.anonKey || cfg.supabaseAnonKey || window.SUPABASE_ANON_KEY;
   if (url && key && window.supabase) sb = window.supabase.createClient(url, key);
 } catch(e){}
 
@@ -487,7 +488,7 @@ async function loadAllData(){
     reviews = rvR.data || [];
     logs = lR.data || [];
     settings = JSON.parse(JSON.stringify(window.SRIPA_DEFAULTS.settings));
-    (sR.data || []).forEach(r => { settings[r.key] = r.value; });
+    if (sR.data && sR.data[0] && sR.data[0].data) settings = Object.assign({}, settings, sR.data[0].data);
 
     renderDashboard(); renderOrders(); renderBakingSheet(); renderCRM();
     renderItems(); renderPostsAdmin(); renderPromos(); renderReviewsAdmin();
@@ -814,6 +815,7 @@ function fillSettings(){
   $('#setFeeKm').value = settings.deliveryFeePerKm || 60;
   $('#setBlackout').value = (settings.blackoutDates || []).join(', ');
   $('#setSocialProof').value = String(settings.socialProofEnabled !== false);
+  if ($('#setPromoEnabled')) $('#setPromoEnabled').value = String(Boolean(settings.promoEnabled));
   $('#setAnnSi').value = settings.announce_si || '';
   $('#setAnnEn').value = settings.announce_en || '';
   $('#setCdEnd').value = settings.countdownEnd || '';
@@ -834,13 +836,17 @@ window.saveSettings = async () => {
     ['deliveryFeePerKm', Number($('#setFeeKm').value||60)],
     ['blackoutDates', $('#setBlackout').value.split(',').map(s=>s.trim()).filter(Boolean)],
     ['socialProofEnabled', $('#setSocialProof').value==='true'],
+    ['promoEnabled', $('#setPromoEnabled')?.value==='true'],
     ['announce_si', $('#setAnnSi').value],
     ['announce_en', $('#setAnnEn').value],
     ['countdownEnd', $('#setCdEnd').value],
     ['countdownEnabled', Boolean($('#setCdEnd').value)],
     ['countdownTitle_si', $('#setCdTitleSi').value]
   ];
-  await sb.from('settings').upsert(pairs.map(([key,value])=>({key,value})));
+  const merged = Object.assign({}, settings);
+  pairs.forEach(([k,v]) => merged[k] = v);
+  await sb.from('settings').upsert({ id: 1, data: merged });
+  settings = merged;
   await logAction('save_settings', 'settings', 'global');
   toast('✅ Settings saved to live site!');
 };

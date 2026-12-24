@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Sripa Foods | සම්ප්‍රදායික කැවිලි සහ කේක් — Home-made Sweets & Cakes</title>
+<title>Sripa Foods | සම්ප්‍රදායික කැවිලි සහ කේක් — Authentic Sweets & Cakes</title>
 <meta name="description" content="Traditional Sri Lankan sweets (Konda Kavum, Mun Kavum, Kokis, Athirasa, Helapa, Aggala) and Butter Cake (1kg Rs. 1,100), freshly made in our home kitchen near the Galloluwa Buddhist Statue. Order via WhatsApp.">
 <meta name="theme-color" content="#0B3D2E">
 <meta property="og:type" content="website">
@@ -247,6 +247,39 @@ footer a:hover{color:var(--accent-light)}
 .wa-float{position:fixed;bottom:18px;right:18px;width:54px;height:54px;border-radius:50%;background:#1FA855;color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.5rem;box-shadow:0 12px 28px rgba(31,168,85,.38);z-index:70;transition:transform .2s}
 .wa-float:hover{transform:scale(1.08)}
 
+
+/* 3D Coverflow Posts Showcase (inspired by mansaranna.lk) */
+.cf-section{background:radial-gradient(ellipse at 50% 0%,rgba(22,94,71,.38),transparent 65%),#071410;color:#FAF6F0;padding:58px 0 48px;overflow:hidden;position:relative}
+.cf-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;margin-bottom:26px}
+.cf-title{font-family:var(--serif);font-size:clamp(1.65rem,3vw,2.2rem);margin:0;color:#fff}
+.cf-sub{margin:4px 0 0;color:rgba(250,246,240,.68);font-size:.9rem}
+.cf-stage{position:relative;height:430px;display:flex;align-items:center;justify-content:center;perspective:1200px;user-select:none;touch-action:pan-y}
+.cf-card{position:absolute;width:300px;max-width:78vw;aspect-ratio:1/1;border-radius:22px;overflow:hidden;background:#111;border:1px solid rgba(255,255,255,.16);box-shadow:0 24px 60px rgba(0,0,0,.55);cursor:pointer;transition:transform .52s cubic-bezier(.22,.8,.26,1),opacity .45s ease,filter .45s ease;will-change:transform}
+.cf-card img{width:100%;height:100%;object-fit:cover;display:block}
+.cf-card-cap{position:absolute;left:0;right:0;bottom:0;padding:24px 16px 14px;background:linear-gradient(transparent,rgba(0,0,0,.85));color:#fff;font-size:.86rem}
+.cf-card-cap strong{display:block;font-size:1rem;color:#F3B15B;margin-bottom:2px}
+.cf-card.is-hidden{opacity:0;pointer-events:none;transform:translateX(0) scale(.65)}
+.cf-card.is-center{z-index:5;opacity:1;transform:translateX(0) scale(1);border-color:rgba(243,177,91,.55)}
+.cf-card.is-left-1{z-index:4;opacity:.68;filter:brightness(.72);transform:translateX(-220px) scale(.84) rotateY(16deg)}
+.cf-card.is-right-1{z-index:4;opacity:.68;filter:brightness(.72);transform:translateX(220px) scale(.84) rotateY(-16deg)}
+.cf-card.is-left-2{z-index:3;opacity:.34;filter:brightness(.5);transform:translateX(-390px) scale(.70) rotateY(22deg)}
+.cf-card.is-right-2{z-index:3;opacity:.34;filter:brightness(.5);transform:translateX(390px) scale(.70) rotateY(-22deg)}
+.cf-controls{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:16px}
+.cf-btn{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#fff;font-size:1.2rem;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s}
+.cf-btn:hover{background:var(--accent);border-color:var(--accent);transform:scale(1.06)}
+.cf-counter{font-weight:700;font-size:.9rem;letter-spacing:.08em;color:rgba(250,246,240,.85);font-variant-numeric:tabular-nums;min-width:68px;text-align:center}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:0;background:rgba(6,33,24,.78);color:#fff;font-size:1.2rem;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:3}
+.lb-nav:hover{background:var(--accent)}
+.lb-prev{left:12px}
+.lb-next{right:12px}
+@media(max-width:700px){
+  .cf-stage{height:350px}
+  .cf-card{width:255px}
+  .cf-card.is-left-1{transform:translateX(-115px) scale(.82) rotateY(16deg)}
+  .cf-card.is-right-1{transform:translateX(115px) scale(.82) rotateY(-16deg)}
+  .cf-card.is-left-2,.cf-card.is-right-2{opacity:0;pointer-events:none}
+}
+
 /* Scroll Reveal */
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
 .reveal.in{opacity:1;transform:translateY(0)}
@@ -318,7 +351,7 @@ footer a:hover{color:var(--accent-light)}
 <section class="hero">
   <div class="container hero-grid">
     <div class="reveal in">
-      <div class="hero-eyebrow">✨ <span data-t="eyebrow">සාම්ප්‍රදායික ගෘහස්ථ රසය · Sripa Foods</span></div>
+      <div class="hero-eyebrow">✨ <span data-t="eyebrow">සම්ප්‍රදායික ලාංකීය රසය · Sripa Foods</span></div>
       <h1><span id="heroA">ගෙදර රසට,</span><br><span id="heroB">දොරකඩටම.</span></h1>
       <p class="lead" id="heroLead">ගෙදරදීම අලුතින් සාදන සම්ප්‍රදායික කැවිලි සහ කේක්. කැමති දේ තෝරලා WhatsApp එකෙන් ඇණවුම් කරන්න.</p>
       <div class="hero-cta">
@@ -345,12 +378,30 @@ footer a:hover{color:var(--accent-light)}
   <div class="container strip-in" id="stripIn"></div>
 </div>
 
-<!-- Offers -->
+<!-- Updates & Announcements — 3D Coverflow Showcase (Right after Hero!) -->
+<section class="cf-section" id="posts">
+  <div class="container">
+    <div class="cf-head">
+      <div>
+        <h2 class="cf-title" data-t="posts_title">අලුත් පුවත් සහ නිවේදන</h2>
+        <p class="cf-sub" data-t="posts_sub">මෙනුව, දීමනා සහ අලුත් නිර්මාණ එකම තැනකින් බලන්න.</p>
+      </div>
+    </div>
+    <div class="cf-stage" id="cfStage"></div>
+    <div class="cf-controls">
+      <button type="button" class="cf-btn" onclick="cfStep(-1)" aria-label="Previous post">←</button>
+      <span class="cf-counter" id="cfCounter">01 / 01</span>
+      <button type="button" class="cf-btn" onclick="cfStep(1)" aria-label="Next post">→</button>
+    </div>
+  </div>
+</section>
+
+<!-- Delivery Info -->
 <section class="section" id="offersSec" hidden>
   <div class="container">
     <div class="sec-head">
       <div>
-        <h2 class="sec-title" data-t="offers_title">විශේෂ දීමනා</h2>
+        <h2 class="sec-title" data-t="offers_title">ගෙනැවිත් දීමේ තොරතුරු</h2>
       </div>
     </div>
     <div class="offers-grid" id="offersGrid"></div>
@@ -383,18 +434,7 @@ footer a:hover{color:var(--accent-light)}
   </div>
 </section>
 
-<!-- Designed Posts / Promo Gallery Section (User requested!) -->
-<section class="section section-alt" id="posts">
-  <div class="container">
-    <div class="sec-head reveal">
-      <div>
-        <h2 class="sec-title" data-t="posts_title">අපේ නිර්මාණ සහ Posts</h2>
-        <p class="sec-sub" data-t="posts_sub">අලුත් offers, festive flyers සහ Sripa Foods design posts.</p>
-      </div>
-    </div>
-    <div class="posts-grid" id="postsGrid"></div>
-  </div>
-</section>
+
 
 <!-- Custom Gift Box Builder (Feature 3) & Wedding/Almsgiving Bulk Quote Calculator (Feature 4) -->
 <section class="section" id="giftbox">
@@ -441,11 +481,11 @@ footer a:hover{color:var(--accent-light)}
       </div>
       <div class="field">
         <label data-t="bq_guests">Guest Count (අමුත්තන් ගණන)</label>
-        <input type="number" id="bqGuests" value="100" min="20" max="5000" oninput="calcBulk()">
+        <input type="number" id="bqGuests" value="" placeholder="e.g. 100" min="10" max="5000" oninput="calcBulk()">
       </div>
       <div class="field">
         <label data-t="bq_avg">Estimated Avg Price per Sweet (LKR)</label>
-        <input type="number" id="bqAvg" value="72" min="40" max="500" oninput="calcBulk()">
+        <input type="number" id="bqAvg" value="" placeholder="e.g. 72" min="30" max="1000" oninput="calcBulk()">
       </div>
       <div class="quote-res" id="bqResult"></div>
       <div style="display:flex;gap:8px;margin-top:12px"><button type="button" class="btn btn-soft" onclick="clearBulk()" data-t="clear_btn">Clear</button><button type="button" class="btn btn-wa" style="flex:1" onclick="sendBulkWA()" data-t="bq_wa">Get Exact Quote on WhatsApp</button></div>
@@ -570,7 +610,7 @@ footer a:hover{color:var(--accent-light)}
       <div class="panel reveal">
         <h3 data-t="sum_title">ඇණවුම් සාරාංශය</h3>
         <div id="orderCartSummary"></div>
-        <div class="field" style="margin-top:12px">
+        <div class="field" id="promoWrap" style="margin-top:12px" hidden>
           <label>Promo Code</label>
           <div style="display:flex;gap:8px">
             <input type="text" id="promoInput" placeholder="e.g. AVURUDU10" style="text-transform:uppercase">
@@ -648,7 +688,7 @@ footer a:hover{color:var(--accent-light)}
   </div>
   <div class="container foot-bottom">
     <span>© 2026 Sripa Foods. All rights reserved.</span>
-    <span style="opacity:.65">Sripa Foods · Authentic Home Kitchen</span>
+    <span style="opacity:.65">Sripa Foods · Authentic Sweets & Cakes</span>
   </div>
 </footer>
 
@@ -692,13 +732,13 @@ const escPlain = s => String(s ?? '').trim();
 
 const UI = {
   si: {
-    nav_menu:"මෙනුව", nav_posts:"Posts", nav_gift:"Gift Box", nav_order:"ඇණවුම්", nav_faq:"ප්‍රශ්න", nav_track:"Track",
-    eyebrow:"සාම්ප්‍රදායික ගෘහස්ථ රසය · Sripa Foods", cta_order:"දැන් ඇණවුම් කරන්න", cta_gift:"🎁 Gift Box හදන්න",
-    st_fresh:"ගෙදරදීම අලුතින්", st_var:"කැවිලි සහ කේක් වර්ග", st_ahead:"කලින් ඇණවුම්",
-    offers_title:"විශේෂ දීමනා", menu_title:"අපේ මෙනුව", menu_sub:"අයිතමය click කරලා ingredients, shelf-life සහ pack sizes බලන්න.",
+    nav_menu:"මෙනුව", nav_posts:"Updates", nav_gift:"Gift Box", nav_order:"ඇණවුම්", nav_faq:"ප්‍රශ්න", nav_track:"Track",
+    eyebrow:"සම්ප්‍රදායික ලාංකීය රසය · Sripa Foods", cta_order:"දැන් ඇණවුම් කරන්න", cta_gift:"🎁 Gift Box හදන්න",
+    st_fresh:"ඇණවුමට නැවුම්ව", st_var:"කැවිලි සහ කේක් වර්ග", st_ahead:"කලින් ඇණවුම්",
+    offers_title:"ගෙනැවිත් දීමේ තොරතුරු", menu_title:"අපේ මෙනුව", menu_sub:"අයිතමය click කරලා ingredients, shelf-life සහ pack sizes බලන්න.",
     saved_btn:"Favorites", f_all:"සියල්ල", f_sweet:"කැවිලි", f_cake:"කේක්",
-    posts_title:"අපේ නිර්මාණ සහ Posts", posts_sub:"අලුත් offers, festive flyers සහ Sripa Foods design posts.",
-    gb_title:"🎁 Custom Gift Box Builder", gb_sub:"කැමති කැවිලි 4–6ක් තෝරලා තෑගි පෙට්ටිය හදාගන්න.",
+    posts_title:"අලුත් පුවත් සහ නිවේදන", posts_sub:"මෙනුව, දීමනා සහ අලුත් නිර්මාණ එකම තැනකින් බලන්න.",
+    gb_title:"🎁 Custom Gift Box Builder", gb_sub:"කැමති කැවිලි වර්ග 2ක් හෝ සියල්ලම තෝරලා තෑගි පෙට්ටිය හදාගන්න.",
     gb_size:"Box Size", gb_ribbon:"Ribbon Color", gb_note:"Greeting Card Wish (Optional)", gb_add:"Gift Box එක Cart එකට දාන්න", clear_btn:"Clear", send_wa_btn:"WhatsApp එකෙන් ඇණවුම යවන්න", f_email:"Email (Optional)", f_occ:"අවස්ථාව / Event", f_guests:"අමුත්තන් ගණන (Optional)", f_method:"ලබාගන්නා ක්‍රමය *", f_time:"කැමති වේලාව", f_allergy:"අසාත්මිකතා / ආහාර සීමා",
     bq_title:"🎉 මංගල / දානේ Bulk Quote Calculator", bq_sub:"අමුත්තන් ගණන දුන්නම recommended ප්‍රමාණය සහ වට්ටම බලන්න.",
     bq_event:"Event Type", bq_guests:"අමුත්තන් ගණන", bq_avg:"සාමාන්‍ය මිල (LKR)", bq_wa:"WhatsApp එකෙන් Exact Quote ගන්න",
@@ -711,13 +751,13 @@ const UI = {
     faq_title:"නිතර අසන ප්‍රශ්න (FAQ)", foot_contact:"සම්බන්ධ වන්න", foot_links:"ප්‍රයෝජනවත්", cart_title:"ඔබේ Cart එක"
   },
   en: {
-    nav_menu:"Menu", nav_posts:"Posts", nav_gift:"Gift Box", nav_order:"Order", nav_faq:"FAQ", nav_track:"Track",
-    eyebrow:"Authentic Sri Lankan Home Kitchen", cta_order:"Order Now", cta_gift:"🎁 Build Gift Box",
-    st_fresh:"Freshly Homemade", st_var:"Sweets & Cake Varieties", st_ahead:"Advance Order",
-    offers_title:"Special Offers", menu_title:"Our Menu", menu_sub:"Click any item to view ingredients, shelf life, and pack sizes.",
+    nav_menu:"Menu", nav_posts:"Updates", nav_gift:"Gift Box", nav_order:"Order", nav_faq:"FAQ", nav_track:"Track",
+    eyebrow:"Authentic Sri Lankan Sweets & Cakes", cta_order:"Order Now", cta_gift:"🎁 Build Gift Box",
+    st_fresh:"Freshly Crafted", st_var:"Sweets & Cake Varieties", st_ahead:"Advance Order",
+    offers_title:"Delivery Information", menu_title:"Our Menu", menu_sub:"Click any item to view ingredients, shelf life, and pack sizes.",
     saved_btn:"Favorites", f_all:"All", f_sweet:"Sweets", f_cake:"Cakes",
-    posts_title:"Our Designed Posts & Updates", posts_sub:"Latest offers, seasonal flyers, and Sripa Foods creations.",
-    gb_title:"🎁 Custom Gift Box Builder", gb_sub:"Pick 4–6 sweets to build your personalized gift box.",
+    posts_title:"Updates & Announcements", posts_sub:"Browse our latest menu cards, offers, and highlights.",
+    gb_title:"🎁 Custom Gift Box Builder", gb_sub:"Pick 2 or all available sweets to customize your gift box.",
     gb_size:"Box Size", gb_ribbon:"Ribbon Color", gb_note:"Greeting Card Wish (Optional)", gb_add:"Add Gift Box to Cart", clear_btn:"Clear", send_wa_btn:"Send Order on WhatsApp", f_email:"Email (Optional)", f_occ:"Event / Occasion", f_guests:"Guest Count (Optional)", f_method:"Delivery Method *", f_time:"Preferred Time Slot", f_allergy:"Allergies / Dietary Needs",
     bq_title:"🎉 Wedding & Almsgiving Quote Calculator", bq_sub:"Enter guest count to estimate sweet quantity and bulk discount.",
     bq_event:"Event Type", bq_guests:"Guest Count", bq_avg:"Avg Price per Sweet (LKR)", bq_wa:"Get Exact Quote on WhatsApp",
@@ -913,6 +953,7 @@ async function loadFromSupabase(){
 
 function applyThemeAndStatus(){
   document.body.dataset.theme = S.themePreset || 'emerald';
+  if ($('#promoWrap')) $('#promoWrap').hidden = !S.promoEnabled;
   const pill = $('#shopStatusPill');
   const st = S.shopStatus || 'open';
   pill.className = 'status-pill ' + st;
@@ -1025,30 +1066,66 @@ window.updateCardPrice = function(id){
   if (v) $('#price_'+id).textContent = fmtMoney(v.price);
 };
 
+let cfIdx = 0;
 function renderPosts(){
+  const stage = $('#cfStage');
+  if (!stage) return;
   if (!POSTS.length){
-    $('#postsGrid').innerHTML = `<div class="panel" style="grid-column:1/-1;text-align:center;color:var(--muted)">
-      <p style="margin:0">${lang==='si' ? 'ඔබ design කරපු posts Admin Panel → Posts වලින් upload කළාම මෙතන ලස්සනට පෙන්නනවා. ✨' : 'Upload your designed promo posts via Admin Panel → Posts to showcase them here.'}</p>
-    </div>`;
+    stage.innerHTML = `<div style="text-align:center;color:rgba(255,255,255,.7)">${lang==='si'?'අලුත් පුවත් ඉක්මනින්...':'Updates coming soon...'}</div>`;
+    $('#cfCounter').textContent = '00 / 00';
     return;
   }
-  $('#postsGrid').innerHTML = POSTS.map((p,i) => `
-    <div class="post-card reveal in" onclick="openPostLightbox(${i})">
-      <img src="${esc(p.image_url)}" alt="${esc(p.title_en || 'Sripa Foods Post')}" loading="lazy">
-      <div class="post-cap">
+  cfIdx = ((cfIdx % POSTS.length) + POSTS.length) % POSTS.length;
+  stage.innerHTML = POSTS.map((p,i) => {
+    let diff = i - cfIdx;
+    const n = POSTS.length;
+    if (diff > n/2) diff -= n;
+    if (diff < -n/2) diff += n;
+    let cls = 'cf-card is-hidden';
+    if (diff === 0) cls = 'cf-card is-center';
+    else if (diff === -1) cls = 'cf-card is-left-1';
+    else if (diff === 1) cls = 'cf-card is-right-1';
+    else if (diff === -2) cls = 'cf-card is-left-2';
+    else if (diff === 2) cls = 'cf-card is-right-2';
+    const act = diff === 0 ? `openPostLightbox(${i})` : `cfGo(${i})`;
+    return `<div class="${cls}" onclick="${act}">
+      <img src="${esc(p.image_url)}" alt="${esc(p.title_en || 'Sripa Foods')}" loading="lazy">
+      <div class="cf-card-cap">
         <strong>${esc(lang==='si' ? (p.title_si || p.title_en) : (p.title_en || p.title_si))}</strong>
         <span>${esc(lang==='si' ? (p.caption_si || '') : (p.caption_en || ''))}</span>
       </div>
-    </div>`).join('');
+    </div>`;
+  }).join('');
+  $('#cfCounter').textContent = `${String(cfIdx+1).padStart(2,'0')} / ${String(POSTS.length).padStart(2,'0')}`;
 }
+window.cfStep = d => { if (!POSTS.length) return; cfIdx = (cfIdx + d + POSTS.length) % POSTS.length; renderPosts(); };
+window.cfGo = i => { cfIdx = i; renderPosts(); };
 
+// Touch swipe on coverflow
+let cfTouchX = null;
+document.addEventListener('touchstart', e => { if (e.target.closest('#cfStage')) cfTouchX = e.touches[0].clientX; }, {passive:true});
+document.addEventListener('touchend', e => {
+  if (cfTouchX === null) return;
+  const dx = e.changedTouches[0].clientX - cfTouchX; cfTouchX = null;
+  if (Math.abs(dx) > 40) cfStep(dx < 0 ? 1 : -1);
+}, {passive:true});
+
+let lbIdx = 0;
 window.openPostLightbox = function(idx){
-  const p = POSTS[idx]; if (!p) return;
+  if (!POSTS.length) return;
+  lbIdx = ((idx % POSTS.length) + POSTS.length) % POSTS.length;
+  const p = POSTS[lbIdx];
   openModal(`
-    <img src="${esc(p.image_url)}" style="width:100%;border-radius:14px;margin-bottom:12px">
-    <h3 style="margin:0 0 6px;color:var(--brand)">${esc(lang==='si' ? (p.title_si||p.title_en) : (p.title_en||p.title_si))}</h3>
-    <p style="margin:0 0 12px;color:var(--muted)">${esc(lang==='si' ? (p.caption_si||'') : (p.caption_en||''))}</p>
-    ${p.cta_url ? `<a href="${esc(p.cta_url)}" target="_blank" class="btn btn-brand">View More</a>` : ''}
+    <div style="position:relative">
+      <button type="button" class="lb-nav lb-prev" onclick="event.stopPropagation();openPostLightbox(${lbIdx-1})" aria-label="Previous">←</button>
+      <img src="${esc(p.image_url)}" style="width:100%;border-radius:14px;margin-bottom:12px">
+      <button type="button" class="lb-nav lb-next" onclick="event.stopPropagation();openPostLightbox(${lbIdx+1})" aria-label="Next">→</button>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+      <h3 style="margin:0;color:var(--brand)">${esc(lang==='si' ? (p.title_si||p.title_en) : (p.title_en||p.title_si))}</h3>
+      <span style="font-size:.82rem;font-weight:700;color:var(--muted)">${String(lbIdx+1).padStart(2,'0')} / ${String(POSTS.length).padStart(2,'0')}</span>
+    </div>
+    <p style="margin:6px 0 0;color:var(--muted)">${esc(lang==='si' ? (p.caption_si||'') : (p.caption_en||''))}</p>
   `);
 };
 
@@ -1154,10 +1231,10 @@ window.clearGiftBox = function(){
   $('#gbRibbon').value = 'Gold';
   $('#gbNote').value = '';
   renderGiftBoxPick();
-  $('#gbSummary').innerHTML = lang==='si' ? 'කැවිලි වර්ග 2–6ක් තෝරන්න.' : 'Pick 2–6 sweets above to see total.';
+  $('#gbSummary').innerHTML = lang==='si' ? 'කැවිලි වර්ග 2ක් හෝ ඊට වැඩියෙන් තෝරන්න.' : 'Pick 2 or more sweets above to see total.';
 };
 window.clearBulk = function(){
-  $('#bqEvent').value = '2'; $('#bqGuests').value = '100'; $('#bqAvg').value = '72'; calcBulk();
+  $('#bqEvent').value = '2'; $('#bqGuests').value = ''; $('#bqAvg').value = ''; calcBulk();
 };
 window.clearOrderForm = function(){
   $('#orderForm').reset();
@@ -1169,7 +1246,7 @@ window.clearOrderForm = function(){
 };
 window.toggleGbItem = function(id){
   if (gbSelected.has(id)) { if (gbSelected.size > 2) gbSelected.delete(id); }
-  else { if (gbSelected.size < 6) gbSelected.add(id); }
+  else { gbSelected.add(id); }
   renderGiftBoxPick(); calcGiftBox();
 };
 window.calcGiftBox = function(){
@@ -1194,18 +1271,22 @@ window.addGiftBoxToCart = function(){
 // Wedding / Almsgiving Bulk Quote Calculator (Feature 4)
 window.calcBulk = function(){
   const perGuest = Number($('#bqEvent').value || 2);
-  const guests = Math.max(1, Number($('#bqGuests').value || 100));
-  const avg = Number($('#bqAvg').value || 72);
+  const gRaw = $('#bqGuests').value.trim();
+  const aRaw = $('#bqAvg').value.trim();
+  if (!gRaw || !aRaw){
+    $('#bqResult').innerHTML = `<span style="color:var(--muted)">${lang==='si' ? 'අමුත්තන් ගණන සහ සාමාන්‍ය මිල ඇතුළත් කරන්න.' : 'Enter guest count and average price to calculate.'}</span>`;
+    return null;
+  }
+  const guests = Math.max(1, Number(gRaw));
+  const avg = Math.max(1, Number(aRaw));
   const qty = Math.ceil(guests * perGuest);
-  const raw = qty * avg;
-  const discPct = qty >= 500 ? 10 : qty >= 250 ? 6 : qty >= 100 ? 3 : 0;
-  const disc = Math.round(raw * discPct / 100);
-  const finalTotal = raw - disc;
-  $('#bqResult').innerHTML = `Recommended Qty: <strong>${qty} pcs</strong><br>Estimated Subtotal: ${fmtMoney(raw)}<br>Bulk Discount (${discPct}%): -${fmtMoney(disc)}<br><strong style="color:var(--accent);font-size:1.06rem">Est. Total: ${fmtMoney(finalTotal)}</strong>`;
-  return { qty, discPct, finalTotal, guests };
+  const total = qty * avg;
+  $('#bqResult').innerHTML = `Recommended Qty: <strong>${qty} pcs</strong><br><strong style="color:var(--accent);font-size:1.06rem">Est. Total: ${fmtMoney(total)}</strong><br><small style="color:var(--muted)">${lang==='si'?'*විශාල ඇණවුම් වට්ටම් WhatsApp එකෙන් තීරණය කරනවා.':'*Special bulk offers are confirmed directly on WhatsApp.'}</small>`;
+  return { qty, finalTotal: total, guests };
 };
 window.sendBulkWA = function(){
   const q = calcBulk();
+  if (!q){ alert(lang==="si" ? "අමුත්තන් ගණන සහ මිල ඇතුළත් කරන්න." : "Please enter guest count and average price first."); return; }
   const msg = `ආයුබෝවන් Sripa Foods! මට Bulk Order Quote එකක් අවශ්‍යයි.\nGuests: ${q.guests}\nEst. Sweets Qty: ${q.qty} pcs\nEst. Budget: Rs. ${q.finalTotal}`;
   window.open(`https://wa.me/${waNumber()}?text=${encodeURIComponent(msg)}`, '_blank');
 };

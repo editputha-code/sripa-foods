@@ -18,6 +18,7 @@ window.SRIPA_DEFAULTS = {
     countdownTitle_en: "Seasonal pre-orders close in",
     countdownEnd: "",
     socialProofEnabled: true,
+    promoEnabled: false,
     currencyRates: { LKR: 1, USD: 0.0033, GBP: 0.0026, AUD: 0.0051 },
     blackoutDates: [],
     mapQuery: "Galloluwa Buddhist Statue, Sri Lanka",
@@ -42,12 +43,12 @@ window.SRIPA_DEFAULTS = {
       { url: "images/mun-kavum.jpg?v=3" },
       { url: "images/butter-cake.jpg?v=3" }
     ],
-    hero_a_si: "ගෙදර රසට,",
+    hero_a_si: "සැබෑ රසට,",
     hero_b_si: "දොරකඩටම.",
-    hero_a_en: "Home taste,",
+    hero_a_en: "Authentic taste,",
     hero_b_en: "at your door.",
-    hero_lead_si: "ගෙදරදීම අලුතින් සාදන සම්ප්‍රදායික කැවිලි සහ කේක්. කැමති දේ තෝරලා WhatsApp එකෙන් ඇණවුම් කරන්න.",
-    hero_lead_en: "Traditional Sri Lankan sweets and cakes, freshly made in our home kitchen. Pick your favourites and order through WhatsApp.",
+    hero_lead_si: "උසස් තත්ත්වයේ අමුද්‍රව්‍ය යොදා සම්ප්‍රදායික වට්ටෝරුවට අනුව නැවුම්ව සාදන කැවිලි සහ කේක්. කැමති දේ තෝරා WhatsApp එකෙන් ඇණවුම් කරන්න.",
+    hero_lead_en: "Traditional Sri Lankan sweets and cakes, freshly crafted to order with premium ingredients. Pick your favourites and order through WhatsApp.",
     welcome_si: "ආයුබෝවන්! Sripa Foods ගැන විස්තර දැනගන්න කැමතියි.",
     welcome_en: "Hello Sripa Foods! I'd like to know more about your sweets and cakes.",
     address_si: "ගල්ලොලුව බුද්ධ ප්‍රතිමාව අසල",
@@ -56,15 +57,15 @@ window.SRIPA_DEFAULTS = {
     address_note_en: "Exact pickup time and directions are confirmed on WhatsApp.",
     hours_si: "පෙ.ව. 8.00 – ප.ව. 8.00 (WhatsApp ඇණවුම්)",
     hours_en: "8:00 AM – 8:00 PM (WhatsApp orders)",
-    announce_si: "ගෙදරදීම අලුතින් සාදන සම්ප්‍රදායික කැවිලි සහ කේක් · ඇණවුම් දින {d}කට කලින් දැනුම් දෙන්න",
-    announce_en: "Traditional Sri Lankan sweets & cakes, freshly made at home · Please order {d} days ahead",
+    announce_si: "සම්ප්‍රදායික ලාංකීය කැවිලි සහ කේක් · ඇණවුම් දින {d}කට කලින් දැනුම් දෙන්න",
+    announce_en: "Authentic Sri Lankan sweets & cakes, freshly crafted to order · Please order {d} days ahead",
     strip: [
-      { si: "ගෙදරදීම අලුතින් සාදන ලදී", en: "Freshly made at home" },
+      { si: "ඇණවුම අනුව නැවුම්ව සාදන ලදී", en: "Freshly crafted to order" },
       { si: "අයිතම {q}+ නම් කි.මී. {km}ක් ඇතුළත නොමිලේ ගෙනැවිත් දීම", en: "Free delivery within {km} km for {q}+ items" },
       { si: "ඇණවුම් දින {d}කට කලින් දැනුම් දෙන්න", en: "Please order {d} days ahead" }
     ],
     why: [
-      { si: "ගෙදරදීම අලුතින් සාදන කැවිලි සහ කේක්", en: "Sweets and cakes freshly made at home" },
+      { si: "උසස් ප්‍රමිතියෙන් නැවුම්ව සාදන කැවිලි සහ කේක්", en: "Freshly crafted sweets and cakes" },
       { si: "සම්ප්‍රදායික ලාංකීය රස", en: "Traditional Sri Lankan flavours" },
       { si: "ඇණවුම අනුව සාදන නිසා අලුත්", en: "Made to order, so always fresh" },
       { si: "අයිතම {q}+ නම් කි.මී. {km}ක් ඇතුළත නොමිලේ ගෙනැවිත් දීම", en: "Free delivery within {km} km for {q}+ items" },
@@ -87,16 +88,16 @@ window.SRIPA_DEFAULTS = {
       {
         h_si: "අපි තහවුරු කරලා ගෙනැවිත් දෙනවා",
         h_en: "We confirm and deliver",
-        p_si: "අපි WhatsApp එකෙන් ඇණවුම තහවුරු කරලා, අලුතින් සාදලා ඔබ තෝරපු දිනට ලබාදෙනවා.",
-        p_en: "We confirm your order on WhatsApp, bake fresh at home, and deliver on your chosen date."
+        p_si: "අපි WhatsApp එකෙන් ඇණවුම තහවුරු කරලා, නැවුම්ව සාදා ඔබ තෝරපු දිනට ලබාදෙනවා.",
+        p_en: "We confirm your order on WhatsApp, craft it fresh, and deliver on your chosen date."
       }
     ],
     faq: [
       {
         q_si: "ඇණවුම් කලින් දැනුම් දිය යුතුද?",
         q_en: "Do I need to order in advance?",
-        a_si: "ඔව්, අපි ගෙදරදීම අලුතින් සාදන නිසා අවම වශයෙන් දින {d}කට කලින් දැනුම් දෙන්න.",
-        a_en: "Yes, everything is made fresh at home, so please order at least {d} days ahead."
+        a_si: "ඔව්, සෑම ඇණවුමක්ම නැවුම්ව සාදන නිසා අවම වශයෙන් දින {d}කට කලින් දැනුම් දෙන්න.",
+        a_en: "Yes, every order is freshly crafted to order, so please order at least {d} days ahead."
       },
       {
         q_si: "Payment slip photo එක යවන්නේ කොහොමද?",
@@ -133,7 +134,7 @@ window.SRIPA_DEFAULTS = {
   offers: [
     {
       id: "d1",
-      title_si: "අයිතම 100+ ට නොමිලේ ගෙනැවිත් දීම",
+      title_si: "නොමිලේ ගෙනැවිත් දීමේ සේවාව (අයිතම 100+)",
       title_en: "Free delivery for 100+ items",
       body_si: "කි.මී. 3ක් ඇතුළත, අයිතම 100ක් හෝ ඊට වැඩි ඇණවුම් සඳහා ගෙනැවිත් දීම සම්පූර්ණයෙන්ම නොමිලේ. ඇණවුම් දින 3කට කලින් දැනුම් දෙන්න.",
       body_en: "Delivery within 3 km is completely free for orders of 100 or more items. Please order 3 days ahead.",
@@ -237,7 +238,7 @@ window.SRIPA_DEFAULTS = {
       variants: [
         { label: "Single (1 pc)", price: 90, qty_step: 1 },
         { label: "25 Pack", price: 2250, pack_qty: 25 },
-        { label: "50 Pack", price: 4400, pack_qty: 50 }
+        { label: "50 Pack", price: 4500, pack_qty: 50 }
       ],
       n: { si: "කොණ්ඩ කැවුම්", en: "Konda Kavum" },
       u: { si: "කැවුම", en: "kavum" },
@@ -252,7 +253,7 @@ window.SRIPA_DEFAULTS = {
       variants: [
         { label: "Single (1 pc)", price: 80, qty_step: 1 },
         { label: "25 Pack", price: 2000, pack_qty: 25 },
-        { label: "50 Pack", price: 3900, pack_qty: 50 }
+        { label: "50 Pack", price: 4000, pack_qty: 50 }
       ],
       n: { si: "මුං කැවුම්", en: "Mun Kavum" },
       u: { si: "කැවුම", en: "kavum" },
@@ -267,7 +268,7 @@ window.SRIPA_DEFAULTS = {
       variants: [
         { label: "Single (1 pc)", price: 70, qty_step: 1 },
         { label: "25 Pack", price: 1750, pack_qty: 25 },
-        { label: "50 Pack", price: 3400, pack_qty: 50 }
+        { label: "50 Pack", price: 3500, pack_qty: 50 }
       ],
       n: { si: "අතිරස", en: "Athirasa" },
       u: { si: "අතිරස", en: "athirasa" },
@@ -338,7 +339,7 @@ window.SRIPA_DEFAULTS = {
       variants: [
         { label: "Single (1 pc)", price: 50, qty_step: 1 },
         { label: "25 Pack", price: 1250, pack_qty: 25 },
-        { label: "50 Pack", price: 2450, pack_qty: 50 }
+        { label: "50 Pack", price: 2500, pack_qty: 50 }
       ],
       n: { si: "කොකිස්", en: "Kokis" },
       u: { si: "කොකිස්", en: "kokis" },
@@ -352,7 +353,7 @@ window.SRIPA_DEFAULTS = {
       cost_price: 55,
       variants: [
         { label: "10 Cupcakes", price: 1000, pack_qty: 10 },
-        { label: "20 Cupcakes", price: 1950, pack_qty: 20 }
+        { label: "20 Cupcakes", price: 2000, pack_qty: 20 }
       ],
       n: { si: "කප්කේක්", en: "Cupcakes" },
       u: { si: "කප්කේක්", en: "cupcake" },
@@ -367,7 +368,7 @@ window.SRIPA_DEFAULTS = {
       variants: [
         { label: "500 g", price: 600, weight: "500g" },
         { label: "1 kg", price: 1100, weight: "1kg" },
-        { label: "2 kg", price: 2150, weight: "2kg" }
+        { label: "2 kg", price: 2200, weight: "2kg" }
       ],
       n: { si: "බටර් කේක්", en: "Butter Cake" },
       u: { si: "කේක් (කිලෝ 1)", en: "cake (1 kg)" },
