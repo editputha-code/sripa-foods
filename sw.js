@@ -1,5 +1,5 @@
 /* Sripa Foods v3.1 Service Worker — Network-First & Fresh Image Cache */
-const CACHE = "sripa-v4-cache-1";
+const CACHE = "sripa-v4.1-cache-1";
 
 self.addEventListener("install", (e) => {
   self.skipWaiting();

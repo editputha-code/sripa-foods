@@ -28,7 +28,7 @@
   "telephone": "+94770692016",
   "email": "sripafoods77@gmail.com",
   "servesCuisine": "Sri Lankan Sweets & Cakes",
-  "priceRange": "Rs. 50 - Rs. 2150",
+  "priceRange": "Rs. 40 - Rs. 2200",
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "Near the Galloluwa Buddhist Statue",
@@ -934,7 +934,7 @@ async function loadFromSupabase(){
           bulk: r.bulk !== false,
           show: r.show !== false,
           tags: (Array.isArray(r.tags) && r.tags.length) ? r.tags : (d.tags || []),
-          variants: (Array.isArray(r.variants) && r.variants.length) ? r.variants : (d.variants || []),
+          variants: ((Array.isArray(r.variants) && r.variants.length) ? r.variants : (d.variants || [])).filter(v => !/single|1\s*pc|500\s*g/i.test(String(v.label||''))).length ? ((Array.isArray(r.variants) && r.variants.length) ? r.variants : (d.variants || [])).filter(v => !/single|1\s*pc|500\s*g/i.test(String(v.label||''))) : (d.variants || []),
           ingredients: r.ingredients || d.ingredients || '',
           shelf_life: r.shelf_life || d.shelf_life || '',
           n: { si: r.name_si || d.n?.si || r.id, en: r.name_en || d.n?.en || r.id },
@@ -1336,8 +1336,15 @@ function saveCart(){
   renderCart();
 }
 function changeQty(idx, d){
-  cart[idx].qty += d;
-  if (cart[idx].qty <= 0) cart.splice(idx,1);
+  const item = cart[idx]; if (!item) return;
+  const next = item.qty + d;
+  if (d < 0 && item.min > 1 && next < item.min) {
+    cart.splice(idx, 1);
+  } else if (next <= 0) {
+    cart.splice(idx, 1);
+  } else {
+    item.qty = next;
+  }
   saveCart();
 }
 function calcTotals(){
@@ -1352,10 +1359,10 @@ function calcTotals(){
   }
   const freeMin = S.freeDeliveryMinQty || 100;
   const freeKm = S.freeKm || 3;
-  let dFee = deliveryFee;
-  if (totalPcs >= freeMin && distanceKm <= freeKm) dFee = 0;
-  const total = Math.max(0, subtotal - discount + dFee);
-  return { subtotal, totalPcs, discount, dFee, total };
+  const pickmeApplies = (totalPcs < freeMin) || (distanceKm > freeKm);
+  const dFee = 0; // Exact PickMe/Uber delivery fee confirmed on WhatsApp
+  const total = Math.max(0, subtotal - discount);
+  return { subtotal, totalPcs, discount, dFee, total, pickmeApplies, freeMin, freeKm };
 }
 
 function renderCart(){
@@ -1385,7 +1392,13 @@ function renderCart(){
 
   $('#cartBody').innerHTML = `
     <div style="font-size:.8rem;font-weight:600;color:var(--brand)">
-      ${t.totalPcs >= freeMin ? `🎉 Free delivery unlocked (within ${S.freeKm||3} km)!` : `Add ${freeMin - t.totalPcs} more pcs for free delivery (${S.freeKm||3} km)`}
+      ${t.pickmeApplies
+        ? (lang==='si'
+            ? `🛵 කෑලි ${freeMin}ට අඩු හෝ ${t.freeKm} kmට වැඩි නම් Delivery ගාස්තුව PickMe / Uber ගාණට WhatsApp හරහා තීරණය වේ.`
+            : `🛵 Under ${freeMin} pcs or over ${t.freeKm} km: Delivery fee follows PickMe / Uber rate (confirmed on WhatsApp).`)
+        : (lang==='si'
+            ? `🎉 කෑලි ${freeMin}+ සම්පූර්ණයි! ගල්ලොලුව බුද්ධ ප්‍රතිමාවේ සිට ${t.freeKm} km ඇතුළත නොමිලේ delivery.`
+            : `🎉 ${freeMin}+ pcs reached! Free local delivery within ${t.freeKm} km of Galloluwa Buddhist Statue.`)}
       <div class="prog-wrap"><div class="prog-bar" style="width:${pct}%"></div></div>
     </div>
     ${itemsHtml}
@@ -1401,7 +1414,15 @@ function renderCart(){
   $('#orderTotals').innerHTML = `
     <div style="display:flex;justify-content:space-between;margin-bottom:6px"><span>Subtotal</span><span>${fmtMoney(t.subtotal)}</span></div>
     ${t.discount ? `<div style="display:flex;justify-content:space-between;margin-bottom:6px;color:var(--ok)"><span>Discount (${esc(activePromo?.code||'')})</span><span>-${fmtMoney(t.discount)}</span></div>` : ''}
-    <div style="display:flex;justify-content:space-between;margin-bottom:6px"><span>Delivery (${distanceKm ? distanceKm.toFixed(1)+' km' : 'Est.'})</span><span>${t.dFee ? fmtMoney(t.dFee) : 'Free / Confirm'}</span></div>
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px;font-size:.86rem">
+      <span>${lang==='si' ? 'Delivery ගාස්තුව' : 'Delivery Fee'} ${distanceKm ? '('+distanceKm.toFixed(1)+' km)' : ''}</span>
+      <span style="text-align:right;font-weight:700;color:${t.pickmeApplies ? 'var(--accent)' : 'var(--ok)'}">${t.pickmeApplies ? (lang==='si' ? 'PickMe / Uber ගාණට (WhatsApp)' : 'PickMe / Uber rate (WhatsApp)') : (lang==='si' ? 'නොමිලේ (3 km ඇතුළත)' : 'Free (within 3 km)')}</span>
+    </div>
+    <div style="font-size:.78rem;background:#FFF7ED;border:1px solid #FDBA74;color:#9A3412;padding:8px 10px;border-radius:10px;margin-bottom:8px;line-height:1.45">
+      ${lang==='si'
+        ? '📍 <strong>ගල්ලොලුව බුද්ධ ප්‍රතිමාව අසල</strong> සිට <strong>3 km ට වැඩි</strong> නම් හෝ මුළු ඇණවුම <strong>කෑලි 100 ට අඩු</strong> නම්, Delivery ගාස්තුව <strong>PickMe / Uber</strong> ගාණට අනුව WhatsApp එකෙන් නිවැරදිව දන්වනු ලැබේ.'
+        : '📍 For orders <strong>under 100 pcs</strong> or <strong>over 3 km</strong> from <strong>Galloluwa Buddhist Statue</strong>, delivery follows the <strong>PickMe / Uber</strong> rate and will be confirmed on WhatsApp.'}
+    </div>
     <div style="display:flex;justify-content:space-between;font-weight:800;font-size:1.15rem;color:var(--brand);padding-top:8px;border-top:1px solid var(--line)"><span>Total</span><span>${fmtMoney(t.total)}</span></div>`;
 }
 
@@ -1438,9 +1459,15 @@ function initMap(){
       if (marker) map.removeLayer(marker);
       marker = L.marker(e.latlng).addTo(map);
       distanceKm = haversine(BASE_LAT, BASE_LNG, e.latlng.lat, e.latlng.lng);
-      const extraKm = Math.max(0, Math.ceil(distanceKm - (S.freeKm || 3)));
-      deliveryFee = extraKm * (S.deliveryFeePerKm || 60);
-      $('#distInfo').textContent = `📏 Est. distance: ${distanceKm.toFixed(1)} km · Delivery fee est.: ${fmtMoney(deliveryFee)}`;
+      deliveryFee = 0;
+      const tCur = calcTotals();
+      $('#distInfo').textContent = tCur.pickmeApplies
+        ? (lang==='si'
+            ? `📏 දුර: ~${distanceKm.toFixed(1)} km · PickMe / Uber ගාස්තුව WhatsApp හරහා දන්වයි.`
+            : `📏 Distance: ~${distanceKm.toFixed(1)} km · PickMe / Uber rate confirmed on WhatsApp.`)
+        : (lang==='si'
+            ? `📏 දුර: ~${distanceKm.toFixed(1)} km · කෑලි 100+ සහ 3 km ඇතුළත නොමිලේ delivery!`
+            : `📏 Distance: ~${distanceKm.toFixed(1)} km · Free delivery (100+ pcs within 3 km)!`);
       renderCart();
     });
   } catch(e){}
@@ -1544,7 +1571,9 @@ window.submitOrder = async function(e){
   if (pickedLatLng) msg += `🗺 Map Pin: https://maps.google.com/?q=${pickedLatLng.lat.toFixed(5)},${pickedLatLng.lng.toFixed(5)}\n`;
   msg += `\n*ඇණවුම්:*\n${lines}\n\n`;
   if (t.discount) msg += `🎟 Discount (${activePromo?.code}): -Rs. ${t.discount}\n`;
-  if (t.dFee) msg += `🚚 Delivery Est.: Rs. ${t.dFee}\n`;
+  msg += t.pickmeApplies
+    ? `🛵 Delivery ගාස්තුව: PickMe / Uber ගාණට WhatsApp හරහා තහවුරු කරගන්න (කෑලි ${t.totalPcs}${distanceKm ? ', ~'+distanceKm.toFixed(1)+' km' : ''})\n`
+    : `🚚 Delivery: නොමිලේ (කෑලි 100+ සහ 3 km ඇතුළත)\n`;
   msg += `💰 *මුළු මුදල: Rs. ${Math.round(t.total).toLocaleString()}*\n`;
   if (note) msg += `📝 Note / Gift Wish: ${note}\n`;
   if (slipUrl) {

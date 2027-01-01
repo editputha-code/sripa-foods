@@ -236,9 +236,8 @@ window.SRIPA_DEFAULTS = {
       ingredients: "Rice flour, kithul treacle, wheat flour, coconut oil, salt",
       cost_price: 50,
       variants: [
-        { label: "Single (1 pc)", price: 60, qty_step: 1 },
-        { label: "25 Pack", price: 1500, pack_qty: 25 },
-        { label: "50 Pack", price: 3000, pack_qty: 50 }
+        { label: "25 Pack", price: 1750, pack_qty: 25 },
+        { label: "50 Pack", price: 3500, pack_qty: 50 }
       ],
       n: { si: "කොණ්ඩ කැවුම්", en: "Konda Kavum" },
       u: { si: "කැවුම", en: "kavum" },
@@ -251,7 +250,6 @@ window.SRIPA_DEFAULTS = {
       ingredients: "Mung bean flour, rice flour, kithul treacle, turmeric, coconut oil",
       cost_price: 45,
       variants: [
-        { label: "Single (1 pc)", price: 60, qty_step: 1 },
         { label: "25 Pack", price: 1500, pack_qty: 25 },
         { label: "50 Pack", price: 3000, pack_qty: 50 }
       ],
@@ -266,9 +264,8 @@ window.SRIPA_DEFAULTS = {
       ingredients: "Rice flour, jaggery/treacle, cardamom, coconut oil",
       cost_price: 38,
       variants: [
-        { label: "Single (1 pc)", price: 70, qty_step: 1 },
-        { label: "25 Pack", price: 1750, pack_qty: 25 },
-        { label: "50 Pack", price: 3500, pack_qty: 50 }
+        { label: "25 Pack", price: 1500, pack_qty: 25 },
+        { label: "50 Pack", price: 3000, pack_qty: 50 }
       ],
       n: { si: "අතිරස", en: "Athirasa" },
       u: { si: "අතිරස", en: "athirasa" },
@@ -281,8 +278,8 @@ window.SRIPA_DEFAULTS = {
       ingredients: "Roasted rice flour, jaggery, pepper, scraped coconut",
       cost_price: 30,
       variants: [
-        { label: "Single (1 pc)", price: 60, qty_step: 1 },
-        { label: "25 Pack", price: 1500, pack_qty: 25 }
+        { label: "25 Pack", price: 1500, pack_qty: 25 },
+        { label: "50 Pack", price: 3000, pack_qty: 50 }
       ],
       n: { si: "අග්ගලා", en: "Aggala" },
       u: { si: "අග්ගලා ගෙඩියක්", en: "aggala ball" },
@@ -295,8 +292,8 @@ window.SRIPA_DEFAULTS = {
       ingredients: "Rice flour, fresh coconut, kithul treacle, cardamom",
       cost_price: 38,
       variants: [
-        { label: "Single (1 pc)", price: 70, qty_step: 1 },
-        { label: "25 Pack", price: 1750, pack_qty: 25 }
+        { label: "25 Pack", price: 1750, pack_qty: 25 },
+        { label: "50 Pack", price: 3500, pack_qty: 50 }
       ],
       n: { si: "වැලි තලප", en: "Weli Thalapa" },
       u: { si: "කෑල්ල", en: "piece" },
@@ -309,8 +306,8 @@ window.SRIPA_DEFAULTS = {
       ingredients: "Kurakkan flour, rice flour, coconut, jaggery, wrapped in kenda leaf",
       cost_price: 38,
       variants: [
-        { label: "Single (1 pc)", price: 70, qty_step: 1 },
-        { label: "25 Pack", price: 1750, pack_qty: 25 }
+        { label: "25 Pack", price: 1750, pack_qty: 25 },
+        { label: "50 Pack", price: 3500, pack_qty: 50 }
       ],
       n: { si: "හෙලප", en: "Helapa" },
       u: { si: "හෙලප", en: "helapa" },
@@ -323,8 +320,8 @@ window.SRIPA_DEFAULTS = {
       ingredients: "Roasted green gram, kithul treacle, wheat flour batter, coconut oil",
       cost_price: 35,
       variants: [
-        { label: "Single (1 pc)", price: 65, qty_step: 1 },
-        { label: "25 Pack", price: 1625, pack_qty: 25 }
+        { label: "25 Pack", price: 1625, pack_qty: 25 },
+        { label: "50 Pack", price: 3250, pack_qty: 50 }
       ],
       n: { si: "මුං ගුලි", en: "Mung Guli" },
       u: { si: "ගුලියක්", en: "guli" },
@@ -337,7 +334,6 @@ window.SRIPA_DEFAULTS = {
       ingredients: "Rice flour, thick coconut milk, turmeric, salt, coconut oil",
       cost_price: 25,
       variants: [
-        { label: "Single (1 pc)", price: 40, qty_step: 1 },
         { label: "25 Pack", price: 1000, pack_qty: 25 },
         { label: "50 Pack", price: 2000, pack_qty: 50 }
       ],
@@ -366,7 +362,6 @@ window.SRIPA_DEFAULTS = {
       ingredients: "Pure butter, sugar, eggs, wheat flour, vanilla",
       cost_price: 680,
       variants: [
-        { label: "500 g", price: 600, weight: "500g" },
         { label: "1 kg", price: 1100, weight: "1kg" },
         { label: "2 kg", price: 2200, weight: "2kg" }
       ],
