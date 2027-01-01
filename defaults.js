@@ -158,25 +158,25 @@ window.SRIPA_DEFAULTS = {
     "caption_en": "Save Rs. 200 on Butter Cake & Rs. 20 on Cupcakes!"
   },
   {
-    "image_url": "images/posts/post-07-konda-kavum.jpg",
+    "image_url": "images/posts/post-07-konda-kavum.jpg?v=4",
     "title_si": "කොණ්ඩ කැවුම්",
     "title_en": "Konda Kavum",
-    "caption_si": "Rs. 90 · අවම ඇණවුම 25",
-    "caption_en": "Rs. 90 per piece · Min. order: 25"
-  },
-  {
-    "image_url": "images/posts/post-08-mun-kavum.jpg",
-    "title_si": "මුං කැවුම්",
-    "title_en": "Mun Kavum",
-    "caption_si": "Rs. 80 · අවම ඇණවුම 25",
-    "caption_en": "Rs. 80 per piece · Min. order: 25"
-  },
-  {
-    "image_url": "images/posts/post-10-athirasa.jpg",
-    "title_si": "අතිරස",
-    "title_en": "Athirasa",
     "caption_si": "Rs. 70 · අවම ඇණවුම 25",
     "caption_en": "Rs. 70 per piece · Min. order: 25"
+  },
+  {
+    "image_url": "images/posts/post-08-mun-kavum.jpg?v=4",
+    "title_si": "මුං කැවුම්",
+    "title_en": "Mun Kavum",
+    "caption_si": "Rs. 60 · අවම ඇණවුම 25",
+    "caption_en": "Rs. 60 per piece · Min. order: 25"
+  },
+  {
+    "image_url": "images/posts/post-10-athirasa.jpg?v=4",
+    "title_si": "අතිරස",
+    "title_en": "Athirasa",
+    "caption_si": "Rs. 60 · අවම ඇණවුම 25",
+    "caption_en": "Rs. 60 per piece · Min. order: 25"
   },
   {
     "image_url": "images/posts/post-09-weli-thalapa.jpg",
@@ -207,11 +207,11 @@ window.SRIPA_DEFAULTS = {
     "caption_en": "Rs. 60 per piece · Min. order: 25"
   },
   {
-    "image_url": "images/posts/post-02-kokis.jpg",
+    "image_url": "images/posts/post-02-kokis.jpg?v=4",
     "title_si": "කොකිස්",
     "title_en": "Kokis",
-    "caption_si": "Rs. 50 · අවම ඇණවුම 25",
-    "caption_en": "Rs. 50 per piece · Min. order: 25"
+    "caption_si": "Rs. 40 · අවම ඇණවුම 25",
+    "caption_en": "Rs. 40 per piece · Min. order: 25"
   },
   {
     "image_url": "images/posts/post-04-butter-cake.jpg",
@@ -230,37 +230,37 @@ window.SRIPA_DEFAULTS = {
 ],
   items: [
     {
-      id: "konda-kavum", cat: "sweet", img: "images/konda-kavum.jpg?v=3", price: 90, min: 25, in_stock: true, bulk: true, show: true,
+      id: "konda-kavum", cat: "sweet", img: "images/konda-kavum.jpg?v=4", price: 70, min: 25, in_stock: true, bulk: true, show: true,
       tags: ["traditional", "eggless"],
       shelf_life: "10–14 days",
       ingredients: "Rice flour, kithul treacle, wheat flour, coconut oil, salt",
       cost_price: 50,
       variants: [
-        { label: "Single (1 pc)", price: 90, qty_step: 1 },
-        { label: "25 Pack", price: 2250, pack_qty: 25 },
-        { label: "50 Pack", price: 4500, pack_qty: 50 }
+        { label: "Single (1 pc)", price: 60, qty_step: 1 },
+        { label: "25 Pack", price: 1500, pack_qty: 25 },
+        { label: "50 Pack", price: 3000, pack_qty: 50 }
       ],
       n: { si: "කොණ්ඩ කැවුම්", en: "Konda Kavum" },
       u: { si: "කැවුම", en: "kavum" },
       d: { si: "කිතුල් පැණි සහ හාල්පිටි වලින් බැදගත්, උඩින් කොණ්ඩයක් වැනි හැඩයක් සහිත සම්ප්‍රදායික කැවුම.", en: "Traditional oil cake fried in treacle and rice-flour batter, with its signature topknot." }
     },
     {
-      id: "mun-kavum", cat: "sweet", img: "images/mun-kavum.jpg?v=3", price: 80, min: 25, in_stock: true, bulk: true, show: true,
+      id: "mun-kavum", cat: "sweet", img: "images/mun-kavum.jpg?v=4", price: 60, min: 25, in_stock: true, bulk: true, show: true,
       tags: ["traditional", "eggless"],
       shelf_life: "10–14 days",
       ingredients: "Mung bean flour, rice flour, kithul treacle, turmeric, coconut oil",
       cost_price: 45,
       variants: [
-        { label: "Single (1 pc)", price: 80, qty_step: 1 },
-        { label: "25 Pack", price: 2000, pack_qty: 25 },
-        { label: "50 Pack", price: 4000, pack_qty: 50 }
+        { label: "Single (1 pc)", price: 60, qty_step: 1 },
+        { label: "25 Pack", price: 1500, pack_qty: 25 },
+        { label: "50 Pack", price: 3000, pack_qty: 50 }
       ],
       n: { si: "මුං කැවුම්", en: "Mun Kavum" },
       u: { si: "කැවුම", en: "kavum" },
       d: { si: "මුං ඇට පිටි සහ පැණි වලින් සාදන, දියමන්ති හැඩැති මෘදු කැවුම.", en: "Diamond-shaped, soft and sweet kavum made with mung bean flour and treacle." }
     },
     {
-      id: "athirasa", cat: "sweet", img: "images/athirasa.jpg?v=3", price: 70, min: 25, in_stock: true, bulk: true, show: true,
+      id: "athirasa", cat: "sweet", img: "images/athirasa.jpg?v=4", price: 60, min: 25, in_stock: true, bulk: true, show: true,
       tags: ["traditional", "eggless"],
       shelf_life: "7–10 days",
       ingredients: "Rice flour, jaggery/treacle, cardamom, coconut oil",
@@ -331,15 +331,15 @@ window.SRIPA_DEFAULTS = {
       d: { si: "බැදපු මුං ඇට සහ කිතුල් පැණි වලින් සාදා, ලා පිටි මිශ්‍රණයක ගල්වා බැදගත්, උඩින් කුරකුරු ඇතුළතින් මෘදු කැවිල්ල.", en: "A roasted green gram and kithul treacle filling coated in a light batter and deep-fried: crisp outside, soft inside." }
     },
     {
-      id: "kokis", cat: "sweet", img: "images/kokis.jpg?v=3", price: 50, min: 25, in_stock: true, bulk: true, show: true,
+      id: "kokis", cat: "sweet", img: "images/kokis.jpg?v=4", price: 40, min: 25, in_stock: true, bulk: true, show: true,
       tags: ["traditional", "eggless"],
       shelf_life: "14–21 days",
       ingredients: "Rice flour, thick coconut milk, turmeric, salt, coconut oil",
       cost_price: 25,
       variants: [
-        { label: "Single (1 pc)", price: 50, qty_step: 1 },
-        { label: "25 Pack", price: 1250, pack_qty: 25 },
-        { label: "50 Pack", price: 2500, pack_qty: 50 }
+        { label: "Single (1 pc)", price: 40, qty_step: 1 },
+        { label: "25 Pack", price: 1000, pack_qty: 25 },
+        { label: "50 Pack", price: 2000, pack_qty: 50 }
       ],
       n: { si: "කොකිස්", en: "Kokis" },
       u: { si: "කොකිස්", en: "kokis" },

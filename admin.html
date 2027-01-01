@@ -148,7 +148,8 @@ th{color:var(--muted);font-size:.76rem;text-transform:uppercase}
     <button class="nav-item" data-tab="baking">👨‍🍳 Baking Sheet</button>
     <button class="nav-item" data-tab="crm">👥 Customer CRM</button>
     <button class="nav-item" data-tab="items">🧁 Menu & Costs</button>
-    <button class="nav-item" data-tab="posts">🎨 Designed Posts</button>
+    <button class="nav-item" data-tab="posts">🎨 Posts & Updates</button>
+    <button class="nav-item" data-tab="reels">🎬 Reels & Videos</button>
     <button class="nav-item" data-tab="media">🖼️ Media (1GB)</button>
     <button class="nav-item" data-tab="promos">🎁 Offers & Promos</button>
     <button class="nav-item" data-tab="reviews">⭐ Reviews</button>
@@ -233,20 +234,51 @@ th{color:var(--muted);font-size:.76rem;text-transform:uppercase}
       <div class="card"><div id="itemsTable"></div></div>
     </section>
 
-    <!-- DESIGNED POSTS MANAGER (User requested!) -->
+    <!-- FULL POSTS & UPDATES CMS -->
     <section id="tab-posts" class="tab fade" hidden>
       <div class="card">
-        <h3 style="margin-top:0">🎨 Upload Designed Post (Auto WebP Compressed)</h3>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px">
+          <h3 style="margin:0">🎨 Posts, Notices & Announcements CMS</h3>
+          <button class="btn btn-soft btn-sm" onclick="importDefaultPosts()">📥 Import Default Posts (12)</button>
+        </div>
         <div class="grid-2">
           <div class="field"><label>Title (සිංහල)</label><input id="postTitleSi" placeholder="e.g. අවුරුදු විශේෂ"></div>
           <div class="field"><label>Title (English)</label><input id="postTitleEn" placeholder="e.g. Avurudu Special"></div>
-          <div class="field"><label>Caption (සිංහල)</label><input id="postCapSi" placeholder="Post description"></div>
+          <div class="field"><label>Caption (සිංහල)</label><textarea id="postCapSi" rows="2" placeholder="සිංහල විස්තරය..."></textarea></div>
+          <div class="field"><label>Caption (English)</label><textarea id="postCapEn" rows="2" placeholder="English description..."></textarea></div>
+          <div class="field"><label>Badge / Category</label>
+            <select id="postBadge">
+              <option value="Post">Post</option>
+              <option value="Offer">Offer</option>
+              <option value="Notice">Notice</option>
+              <option value="New">New</option>
+            </select>
+          </div>
           <div class="field"><label>CTA Link (Optional)</label><input id="postCta" placeholder="https://facebook.com/sripafoods"></div>
         </div>
-        <div class="field"><label>Post Image (1:1 / 4:5 flyer or poster)</label><input type="file" id="postFile" accept="image/*"></div>
-        <button class="btn btn-accent" onclick="uploadPost()">Upload & Publish Post</button>
+        <div class="field"><label>Post Image (Optional — leave empty for Text-Only / Notice post! Auto WebP compressed)</label><input type="file" id="postFile" accept="image/*"></div>
+        <button class="btn btn-accent" onclick="uploadPost()">+ Publish Post</button>
       </div>
       <div class="grid-3" id="postsAdminGrid"></div>
+    </section>
+
+    <!-- FULL REELS & VIDEOS CMS -->
+    <section id="tab-reels" class="tab fade" hidden>
+      <div class="card">
+        <h3 style="margin-top:0">🎬 Add Reel / Video</h3>
+        <div class="grid-2">
+          <div class="field"><label>Title (සිංහල)</label><input id="reelTitleSi" placeholder="e.g. කොණ්ඩ කැවුම් හදන හැටි"></div>
+          <div class="field"><label>Title (English)</label><input id="reelTitleEn" placeholder="e.g. How we make Konda Kavum"></div>
+          <div class="field"><label>Caption (සිංහල)</label><input id="reelCapSi" placeholder="කෙටි විස්තරය (optional)"></div>
+          <div class="field"><label>Caption (English)</label><input id="reelCapEn" placeholder="Short caption (optional)"></div>
+          <div class="field"><label>Video / Reel Link (YouTube, FB, IG, or MP4 URL)</label><input id="reelUrl" placeholder="https://www.facebook.com/reel/... or https://youtube.com/..."></div>
+          <div class="field"><label>Or Upload Short Video (MP4 / WebM)</label><input type="file" id="reelVideoFile" accept="video/mp4,video/webm"></div>
+          <div class="field"><label>Thumbnail Image URL (Optional)</label><input id="reelThumbUrl" placeholder="https://..."></div>
+          <div class="field"><label>Or Upload Thumbnail Image (Auto WebP)</label><input type="file" id="reelThumbFile" accept="image/*"></div>
+        </div>
+        <button class="btn btn-accent" onclick="addReel()">+ Publish Reel / Video</button>
+      </div>
+      <div class="grid-3" id="reelsAdminGrid"></div>
     </section>
 
     <!-- MEDIA GALLERY (1GB FREE STORAGE METER) -->
@@ -254,7 +286,16 @@ th{color:var(--muted);font-size:.76rem;text-transform:uppercase}
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
           <div><strong style="color:var(--brand)">Supabase Free Storage (1 GB)</strong><div id="storageStats" style="font-size:.82rem;color:var(--muted)">Calculating...</div></div>
-          <label class="btn btn-brand" style="cursor:pointer">📤 Upload Image (Auto WebP)<input type="file" accept="image/*" hidden onchange="uploadMediaFile(event)"></label>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+            <select id="mediaFolder" onchange="loadMedia()" style="padding:8px;border:1px solid var(--line);border-radius:8px">
+              <option value="">Root folder</option>
+              <option value="posts">posts/</option>
+              <option value="reels">reels/</option>
+              <option value="order-slips">order-slips/</option>
+              <option value="reviews">reviews/</option>
+            </select>
+            <label class="btn btn-brand" style="cursor:pointer">📤 Upload Image (Auto WebP)<input type="file" accept="image/*" hidden onchange="uploadMediaFile(event)"></label>
+          </div>
         </div>
         <div class="meter"><div id="storageBar" style="width:2%"></div></div>
       </div>
@@ -342,7 +383,7 @@ const $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 
 let sb = null, user = null, ordView = 'table', soundOn = true;
-let orders = [], items = [], posts = [], promos = [], reviews = [], logs = [], settings = {};
+let orders = [], items = [], posts = [], reels = [], promos = [], reviews = [], logs = [], settings = {};
 let revChart = null, statusChart = null;
 
 try {
@@ -472,10 +513,11 @@ function switchTab(t){
 async function loadAllData(){
   if (!sb) return;
   try {
-    const [oR, iR, pR, prR, rvR, sR, lR] = await Promise.all([
+    const [oR, iR, pR, rlR, prR, rvR, sR, lR] = await Promise.all([
       sb.from('orders').select('*').order('created_at', { ascending:false }),
       sb.from('items').select('*').order('sort_order', { ascending:true }),
       sb.from('posts').select('*').order('sort_order', { ascending:true }),
+      sb.from('reels').select('*').order('sort', { ascending:true }),
       sb.from('promo_codes').select('*').order('created_at', { ascending:false }),
       sb.from('reviews').select('*').order('created_at', { ascending:false }),
       sb.from('settings').select('*'),
@@ -484,6 +526,7 @@ async function loadAllData(){
     orders = oR.data || [];
     items = iR.data || [];
     posts = pR.data || [];
+    reels = rlR.data || [];
     promos = prR.data || [];
     reviews = rvR.data || [];
     logs = lR.data || [];
@@ -491,7 +534,7 @@ async function loadAllData(){
     if (sR.data && sR.data[0] && sR.data[0].data) settings = Object.assign({}, settings, sR.data[0].data);
 
     renderDashboard(); renderOrders(); renderBakingSheet(); renderCRM();
-    renderItems(); renderPostsAdmin(); renderPromos(); renderReviewsAdmin();
+    renderItems(); renderPostsAdmin(); renderReelsAdmin(); renderPromos(); renderReviewsAdmin();
     renderLogs(); fillSettings();
   } catch(e){
     toast('Error loading data: ' + e.message + ' — Run supabase-v3-upgrade.sql!');
@@ -731,55 +774,362 @@ window.applyBulkPrice = async () => {
   toast('Bulk prices updated!'); loadAllData();
 };
 
-// Designed Posts Manager
+// Helper: safely delete a file from Supabase Storage if URL belongs to our media bucket
+async function deleteStorageIfOwned(publicUrl){
+  if (!publicUrl || !sb) return;
+  try {
+    const marker = '/storage/v1/object/public/media/';
+    const i = publicUrl.indexOf(marker);
+    if (i === -1) return;
+    const path = decodeURIComponent(publicUrl.slice(i + marker.length).split('?')[0]);
+    if (path) await sb.storage.from('media').remove([path]);
+  } catch(e){}
+}
+
+// Designed Posts Manager (FULL CMS: Create, Edit, Text-Only, Badge, Hide/Show, Reorder, Delete)
 window.uploadPost = async () => {
   const f = $('#postFile').files?.[0];
-  if (!f) { alert('Select a post image first.'); return; }
-  const blob = await compressWebP(f, 1280, 0.85);
-  const path = `posts/post-${Date.now()}.webp`;
-  const { error: uErr } = await sb.storage.from('media').upload(path, blob, { contentType:'image/webp' });
-  if (uErr) { toast('Upload failed: ' + uErr.message); return; }
-  const url = sb.storage.from('media').getPublicUrl(path).data.publicUrl;
-  await sb.from('posts').insert({
-    title_si: $('#postTitleSi').value.trim(), title_en: $('#postTitleEn').value.trim(),
-    caption_si: $('#postCapSi').value.trim(), cta_url: $('#postCta').value.trim(),
-    image_url: url, show: true, sort_order: posts.length
-  });
-  $('#postFile').value = ''; toast('✅ Post published!'); loadAllData();
-};
-function renderPostsAdmin(){
-  $('#postsAdminGrid').innerHTML = posts.map(p => `
-    <div class="card" style="padding:12px">
-      <img src="${esc(p.image_url)}" style="width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px">
-      <strong style="display:block;margin:8px 0 4px">${esc(p.title_si||p.title_en||'Post')}</strong>
-      <button class="btn btn-bad btn-sm" onclick="delPost('${p.id}')">Delete</button>
-    </div>`).join('') || '<p style="color:var(--muted)">No designed posts uploaded yet.</p>';
-}
-window.delPost = async id => { if (!confirm('Delete post?')) return; await sb.from('posts').delete().eq('id', id); loadAllData(); };
+  const titleSi = $('#postTitleSi').value.trim();
+  const titleEn = $('#postTitleEn').value.trim();
+  const capSi = $('#postCapSi').value.trim();
+  const capEn = $('#postCapEn').value.trim();
+  const badge = $('#postBadge').value || 'Post';
+  const cta = $('#postCta').value.trim();
 
-// Media Gallery + 1GB Storage Meter
+  if (!f && !titleSi && !titleEn && !capSi && !capEn) {
+    toast('Add an image or at least a title/caption'); return;
+  }
+
+  let url = '';
+  if (f) {
+    toast('Compressing & uploading image...');
+    const blob = await compressWebP(f, 1080, 0.84);
+    const path = `posts/post-${Date.now()}.webp`;
+    const { error: uErr } = await sb.storage.from('media').upload(path, blob, { contentType:'image/webp' });
+    if (uErr) { toast('Upload failed: ' + uErr.message); return; }
+    url = sb.storage.from('media').getPublicUrl(path).data.publicUrl;
+  }
+
+  const { error } = await sb.from('posts').insert({
+    title_si: titleSi, title_en: titleEn,
+    caption_si: capSi, caption_en: capEn,
+    badge, cta_url: cta, image_url: url,
+    show: true, sort_order: posts.length
+  });
+  if (error) { toast('DB error: ' + error.message + ' — Run supabase-v4-upgrade.sql'); return; }
+
+  $('#postTitleSi').value = ''; $('#postTitleEn').value = '';
+  $('#postCapSi').value = ''; $('#postCapEn').value = '';
+  $('#postCta').value = ''; $('#postFile').value = '';
+  toast('✅ Post published!');
+  logAction('post_create', 'posts', titleEn || titleSi);
+  loadAllData();
+};
+
+window.importDefaultPosts = async () => {
+  const defs = (window.SRIPA_DEFAULTS && window.SRIPA_DEFAULTS.posts) || [];
+  if (!defs.length) { toast('No default posts found'); return; }
+  if (!confirm(`Import ${defs.length} default posts into Supabase so you can edit/delete them?`)) return;
+  const rows = defs.map((p, i) => ({
+    title_si: p.title_si || '', title_en: p.title_en || '',
+    caption_si: p.caption_si || '', caption_en: p.caption_en || '',
+    image_url: p.image_url || '', cta_url: p.cta_url || '',
+    badge: p.badge || 'Post', show: true, sort_order: posts.length + i
+  }));
+  const { error } = await sb.from('posts').insert(rows);
+  if (error) { toast('Import failed: ' + error.message); return; }
+  toast(`✅ Imported ${rows.length} posts!`);
+  loadAllData();
+};
+
+function renderPostsAdmin(){
+  $('#postsAdminGrid').innerHTML = posts.map((p, i) => `
+    <div class="card" style="padding:12px;display:flex;flex-direction:column;gap:8px;opacity:${p.show===false?0.58:1}">
+      ${p.image_url
+        ? `<img src="${esc(p.image_url)}" style="width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px">`
+        : `<div style="width:100%;aspect-ratio:4/3;border-radius:10px;background:linear-gradient(135deg,#0B3D2E,#145a44);color:#fff;padding:14px;display:flex;flex-direction:column;justify-content:center;text-align:center">
+             <span style="font-size:.7rem;opacity:.8;text-transform:uppercase">${esc(p.badge||'Notice')}</span>
+             <strong style="margin-top:4px">${esc(p.title_si||p.title_en||'Text Post')}</strong>
+           </div>`}
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+        <span style="font-size:.72rem;padding:2px 8px;border-radius:99px;background:#eef5f1;color:var(--brand);font-weight:700">${esc(p.badge||'Post')}</span>
+        <span style="font-size:.72rem;font-weight:700;color:${p.show===false?'var(--bad)':'var(--ok)'}">${p.show===false?'Hidden':'Visible'}</span>
+      </div>
+      <div>
+        <strong style="display:block">${esc(p.title_si||p.title_en||'Untitled')}</strong>
+        <div style="font-size:.78rem;color:var(--muted)">${esc(p.title_en||'')}</div>
+        <div style="font-size:.78rem;color:var(--muted);margin-top:3px">${esc((p.caption_si||p.caption_en||'').slice(0,90))}</div>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:auto">
+        <button class="btn btn-brand btn-sm" onclick="openEditPost('${p.id}')">Edit</button>
+        <button class="btn btn-soft btn-sm" onclick="togglePostShow('${p.id}',${p.show===false})">${p.show===false?'Show':'Hide'}</button>
+        <button class="btn btn-soft btn-sm" onclick="movePost(${i},-1)" ${i===0?'disabled':''}>↑</button>
+        <button class="btn btn-soft btn-sm" onclick="movePost(${i},1)" ${i===posts.length-1?'disabled':''}>↓</button>
+        <button class="btn btn-bad btn-sm" onclick="delPost('${p.id}')">Del</button>
+      </div>
+    </div>`).join('') || '<p style="color:var(--muted)">No posts in database yet. Upload one above or click <strong>Import Default Posts (12)</strong>.</p>';
+}
+
+window.openEditPost = id => {
+  const p = posts.find(x => String(x.id) === String(id));
+  if (!p) return;
+  openModal(`
+    <h3 style="margin-top:0">✏️ Edit Post</h3>
+    <div class="grid-2">
+      <div class="field"><label>Title (සිංහල)</label><input id="epTitleSi" value="${esc(p.title_si||'')}"></div>
+      <div class="field"><label>Title (English)</label><input id="epTitleEn" value="${esc(p.title_en||'')}"></div>
+      <div class="field"><label>Caption (සිංහල)</label><textarea id="epCapSi" rows="3">${esc(p.caption_si||'')}</textarea></div>
+      <div class="field"><label>Caption (English)</label><textarea id="epCapEn" rows="3">${esc(p.caption_en||'')}</textarea></div>
+      <div class="field"><label>Badge</label>
+        <select id="epBadge">
+          ${['Post','Offer','Notice','New'].map(b=>`<option value="${b}" ${(p.badge||'Post')===b?'selected':''}>${b}</option>`).join('')}
+        </select>
+      </div>
+      <div class="field"><label>CTA Link (Optional)</label><input id="epCta" value="${esc(p.cta_url||'')}"></div>
+    </div>
+    <div class="field"><label>Image URL (edit or clear to make Text-Only)</label><input id="epImgUrl" value="${esc(p.image_url||'')}"></div>
+    <div class="field"><label>Or Upload New Image to Replace</label><input type="file" id="epFile" accept="image/*"></div>
+    <label style="display:flex;align-items:center;gap:8px;margin-bottom:12px;cursor:pointer">
+      <input type="checkbox" id="epShow" ${p.show!==false?'checked':''}> Visible on website
+    </label>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-brand" onclick="saveEditPost('${p.id}')">Save Changes</button>
+      <button class="btn btn-soft" onclick="closeModal()">Cancel</button>
+    </div>
+  `);
+};
+
+window.saveEditPost = async id => {
+  const p = posts.find(x => String(x.id) === String(id));
+  if (!p) return;
+  let url = $('#epImgUrl').value.trim();
+  const f = $('#epFile').files?.[0];
+  if (f) {
+    toast('Uploading replacement image...');
+    const blob = await compressWebP(f, 1080, 0.84);
+    const path = `posts/post-${Date.now()}.webp`;
+    const { error: uErr } = await sb.storage.from('media').upload(path, blob, { contentType:'image/webp' });
+    if (uErr) { toast('Upload failed: ' + uErr.message); return; }
+    if (p.image_url && p.image_url !== url) await deleteStorageIfOwned(p.image_url);
+    url = sb.storage.from('media').getPublicUrl(path).data.publicUrl;
+  }
+  const { error } = await sb.from('posts').update({
+    title_si: $('#epTitleSi').value.trim(),
+    title_en: $('#epTitleEn').value.trim(),
+    caption_si: $('#epCapSi').value.trim(),
+    caption_en: $('#epCapEn').value.trim(),
+    badge: $('#epBadge').value,
+    cta_url: $('#epCta').value.trim(),
+    image_url: url,
+    show: $('#epShow').checked
+  }).eq('id', id);
+  if (error) { toast('Update failed: ' + error.message); return; }
+  toast('✅ Post updated!'); closeModal();
+  logAction('post_edit', 'posts', id);
+  loadAllData();
+};
+
+window.togglePostShow = async (id, show) => {
+  await sb.from('posts').update({ show }).eq('id', id);
+  loadAllData();
+};
+
+window.movePost = async (idx, dir) => {
+  const j = idx + dir;
+  if (j < 0 || j >= posts.length) return;
+  const a = posts[idx], b = posts[j];
+  await Promise.all([
+    sb.from('posts').update({ sort_order: j }).eq('id', a.id),
+    sb.from('posts').update({ sort_order: idx }).eq('id', b.id)
+  ]);
+  loadAllData();
+};
+
+window.delPost = async id => {
+  const p = posts.find(x => String(x.id) === String(id));
+  if (!confirm('Delete this post permanently?')) return;
+  if (p?.image_url) await deleteStorageIfOwned(p.image_url);
+  await sb.from('posts').delete().eq('id', id);
+  toast('Deleted post'); loadAllData();
+};
+
+// Reels & Videos Manager (FULL CMS: Create, Edit, Video/Link, Thumbnail, Hide/Show, Reorder, Delete)
+window.addReel = async () => {
+  let url = $('#reelUrl').value.trim();
+  let thumb = $('#reelThumbUrl').value.trim();
+  const vf = $('#reelVideoFile').files?.[0];
+  const tf = $('#reelThumbFile').files?.[0];
+  const titleSi = $('#reelTitleSi').value.trim();
+  const titleEn = $('#reelTitleEn').value.trim();
+  const capSi = $('#reelCapSi').value.trim();
+  const capEn = $('#reelCapEn').value.trim();
+
+  if (!vf && !url) { toast('Enter a video/reel link OR upload an MP4/WebM video'); return; }
+  if (vf) {
+    if (vf.size > 25 * 1024 * 1024) { toast('Video too large (max 25 MB for Free Tier). Use a YouTube/FB/IG link instead!'); return; }
+    toast('Uploading video...');
+    const ext = (vf.name.split('.').pop() || 'mp4').toLowerCase();
+    const path = `reels/reel-${Date.now()}.${ext}`;
+    const { error: uErr } = await sb.storage.from('media').upload(path, vf, { contentType: vf.type || 'video/mp4' });
+    if (uErr) { toast('Video upload failed: ' + uErr.message); return; }
+    url = sb.storage.from('media').getPublicUrl(path).data.publicUrl;
+  }
+  if (tf) {
+    const blob = await compressWebP(tf, 720, 0.8);
+    const tPath = `reels/thumb-${Date.now()}.webp`;
+    const { error: tErr } = await sb.storage.from('media').upload(tPath, blob, { contentType:'image/webp' });
+    if (!tErr) thumb = sb.storage.from('media').getPublicUrl(tPath).data.publicUrl;
+  }
+
+  const { error } = await sb.from('reels').insert({
+    title: titleEn || titleSi || 'Video',
+    title_si: titleSi, title_en: titleEn,
+    caption_si: capSi, caption_en: capEn,
+    url, thumb_url: thumb, show: true, sort: reels.length
+  });
+  if (error) { toast('DB error: ' + error.message + ' — Run supabase-v4-upgrade.sql'); return; }
+
+  $('#reelTitleSi').value = ''; $('#reelTitleEn').value = '';
+  $('#reelCapSi').value = ''; $('#reelCapEn').value = '';
+  $('#reelUrl').value = ''; $('#reelThumbUrl').value = '';
+  $('#reelVideoFile').value = ''; $('#reelThumbFile').value = '';
+  toast('✅ Reel published!');
+  loadAllData();
+};
+
+function renderReelsAdmin(){
+  const el = $('#reelsAdminGrid'); if (!el) return;
+  el.innerHTML = reels.map((r, i) => `
+    <div class="card" style="padding:12px;display:flex;flex-direction:column;gap:8px;opacity:${r.show===false?0.58:1}">
+      ${r.thumb_url
+        ? `<img src="${esc(r.thumb_url)}" style="width:100%;aspect-ratio:9/12;object-fit:cover;border-radius:10px">`
+        : `<div style="width:100%;aspect-ratio:16/9;border-radius:10px;background:#111;color:#fff;display:flex;align-items:center;justify-content:center;font-size:2rem">▶</div>`}
+      <div>
+        <strong style="display:block">${esc(r.title_si||r.title_en||r.title||'Reel')}</strong>
+        <div style="font-size:.76rem;color:var(--muted);word-break:break-all">${esc((r.url||'').slice(0,60))}</div>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:auto">
+        <button class="btn btn-brand btn-sm" onclick="openEditReel('${r.id}')">Edit</button>
+        <button class="btn btn-soft btn-sm" onclick="toggleReelShow('${r.id}',${r.show===false})">${r.show===false?'Show':'Hide'}</button>
+        <button class="btn btn-soft btn-sm" onclick="moveReel(${i},-1)" ${i===0?'disabled':''}>↑</button>
+        <button class="btn btn-soft btn-sm" onclick="moveReel(${i},1)" ${i===reels.length-1?'disabled':''}>↓</button>
+        <button class="btn btn-bad btn-sm" onclick="delReel('${r.id}')">Del</button>
+      </div>
+    </div>`).join('') || '<p style="color:var(--muted)">No reels/videos added yet.</p>';
+}
+
+window.openEditReel = id => {
+  const r = reels.find(x => String(x.id) === String(id)); if (!r) return;
+  openModal(`
+    <h3 style="margin-top:0">✏️ Edit Reel / Video</h3>
+    <div class="grid-2">
+      <div class="field"><label>Title (සිංහල)</label><input id="erTitleSi" value="${esc(r.title_si||'')}"></div>
+      <div class="field"><label>Title (English)</label><input id="erTitleEn" value="${esc(r.title_en||r.title||'')}"></div>
+      <div class="field"><label>Caption (සිංහල)</label><input id="erCapSi" value="${esc(r.caption_si||'')}"></div>
+      <div class="field"><label>Caption (English)</label><input id="erCapEn" value="${esc(r.caption_en||'')}"></div>
+    </div>
+    <div class="field"><label>Video / Reel URL</label><input id="erUrl" value="${esc(r.url||'')}"></div>
+    <div class="field"><label>Thumbnail URL</label><input id="erThumbUrl" value="${esc(r.thumb_url||'')}"></div>
+    <div class="field"><label>Or Upload Replacement Thumbnail</label><input type="file" id="erThumbFile" accept="image/*"></div>
+    <label style="display:flex;align-items:center;gap:8px;margin-bottom:12px;cursor:pointer">
+      <input type="checkbox" id="erShow" ${r.show!==false?'checked':''}> Visible on website
+    </label>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-brand" onclick="saveEditReel('${r.id}')">Save Changes</button>
+      <button class="btn btn-soft" onclick="closeModal()">Cancel</button>
+    </div>
+  `);
+};
+
+window.saveEditReel = async id => {
+  let thumb = $('#erThumbUrl').value.trim();
+  const tf = $('#erThumbFile').files?.[0];
+  if (tf) {
+    const blob = await compressWebP(tf, 720, 0.8);
+    const tPath = `reels/thumb-${Date.now()}.webp`;
+    const { error: tErr } = await sb.storage.from('media').upload(tPath, blob, { contentType:'image/webp' });
+    if (!tErr) thumb = sb.storage.from('media').getPublicUrl(tPath).data.publicUrl;
+  }
+  const titleSi = $('#erTitleSi').value.trim();
+  const titleEn = $('#erTitleEn').value.trim();
+  const { error } = await sb.from('reels').update({
+    title: titleEn || titleSi || 'Video',
+    title_si: titleSi, title_en: titleEn,
+    caption_si: $('#erCapSi').value.trim(),
+    caption_en: $('#erCapEn').value.trim(),
+    url: $('#erUrl').value.trim(),
+    thumb_url: thumb,
+    show: $('#erShow').checked
+  }).eq('id', id);
+  if (error) { toast('Update failed: ' + error.message); return; }
+  toast('✅ Reel updated!'); closeModal(); loadAllData();
+};
+
+window.toggleReelShow = async (id, show) => {
+  await sb.from('reels').update({ show }).eq('id', id);
+  loadAllData();
+};
+
+window.moveReel = async (idx, dir) => {
+  const j = idx + dir;
+  if (j < 0 || j >= reels.length) return;
+  const a = reels[idx], b = reels[j];
+  await Promise.all([
+    sb.from('reels').update({ sort: j }).eq('id', a.id),
+    sb.from('reels').update({ sort: idx }).eq('id', b.id)
+  ]);
+  loadAllData();
+};
+
+window.delReel = async id => {
+  const r = reels.find(x => String(x.id) === String(id));
+  if (!confirm('Delete this reel permanently?')) return;
+  if (r?.url) await deleteStorageIfOwned(r.url);
+  if (r?.thumb_url) await deleteStorageIfOwned(r.thumb_url);
+  await sb.from('reels').delete().eq('id', id);
+  toast('Deleted reel'); loadAllData();
+};
+
+// Media Gallery + 1GB Storage Meter (with folders & delete)
 async function loadMedia(){
-  const { data } = await sb.storage.from('media').list('', { limit:100 });
+  const folder = ($('#mediaFolder')?.value || '');
+  const { data } = await sb.storage.from('media').list(folder, { limit:100 });
   const files = (data || []).filter(f=>f.id);
   const bytes = files.reduce((s,f)=>s+(f.metadata?.size||0), 0);
   const mb = (bytes / 1048576).toFixed(2);
-  $('#storageStats').textContent = `${mb} MB used of 1,024 MB (Free Tier)`;
+  $('#storageStats').textContent = `${folder ? folder + '/: ' : ''}${mb} MB (${files.length} files) · 1,024 MB Free Tier`;
   $('#storageBar').style.width = Math.max(1, Math.min(100, (bytes / 1073741824)*100)) + '%';
   $('#mediaGrid').innerHTML = files.map(f => {
-    const url = sb.storage.from('media').getPublicUrl(f.name).data.publicUrl;
-    return `<div class="card" style="padding:10px"><img src="${url}" style="width:100%;height:130px;object-fit:cover;border-radius:8px"><button class="btn btn-soft btn-sm" style="margin-top:6px;width:100%" onclick="navigator.clipboard.writeText('${url}');toast('URL copied!')">Copy URL</button></div>`;
-  }).join('');
+    const fullPath = folder ? `${folder}/${f.name}` : f.name;
+    const url = sb.storage.from('media').getPublicUrl(fullPath).data.publicUrl;
+    const isVid = /\.(mp4|webm|mov)$/i.test(f.name);
+    return `<div class="card" style="padding:10px">
+      ${isVid ? `<div style="height:130px;background:#111;color:#fff;display:flex;align-items:center;justify-content:center;border-radius:8px">▶ Video</div>` : `<img src="${url}" style="width:100%;height:130px;object-fit:cover;border-radius:8px">`}
+      <div style="font-size:.72rem;color:var(--muted);margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(f.name)}</div>
+      <div style="display:flex;gap:6px;margin-top:6px">
+        <button class="btn btn-soft btn-sm" style="flex:1" onclick="navigator.clipboard.writeText('${url}');toast('URL copied!')">Copy URL</button>
+        <button class="btn btn-bad btn-sm" onclick="delMediaFile('${fullPath}')">Del</button>
+      </div>
+    </div>`;
+  }).join('') || '<p style="color:var(--muted)">No files in this folder.</p>';
 }
+window.delMediaFile = async path => {
+  if (!confirm('Delete this file from storage?')) return;
+  const { error } = await sb.storage.from('media').remove([path]);
+  toast(error ? error.message : 'Deleted file');
+  loadMedia();
+};
 window.uploadMediaFile = async ev => {
   const f = ev.target.files?.[0]; if (!f) return;
+  const folder = ($('#mediaFolder')?.value || '');
   const blob = await compressWebP(f, 1280, 0.82);
-  const name = `img-${Date.now()}.webp`;
+  const name = (folder ? folder + '/' : '') + `img-${Date.now()}.webp`;
   const { error } = await sb.storage.from('media').upload(name, blob, { contentType:'image/webp' });
   toast(error ? error.message : '✅ Uploaded compressed WebP!');
   loadMedia();
 };
 
-// Promos
+// Promos (with Edit & Pause/Activate toggle)
 window.addPromo = async () => {
   await sb.from('promo_codes').insert({
     code: $('#prCode').value.trim().toUpperCase(),
@@ -789,18 +1139,51 @@ window.addPromo = async () => {
   });
   toast('Promo added!'); loadAllData();
 };
+window.togglePromo = async (id, active) => {
+  await sb.from('promo_codes').update({ active }).eq('id', id);
+  loadAllData();
+};
+window.openEditPromo = id => {
+  const p = promos.find(x => String(x.id) === String(id)); if (!p) return;
+  openModal(`
+    <h3 style="margin-top:0">✏️ Edit Promo Code</h3>
+    <div class="grid-2">
+      <div class="field"><label>Code</label><input id="eprCode" value="${esc(p.code)}" style="text-transform:uppercase"></div>
+      <div class="field"><label>Type</label><select id="eprType"><option value="percent" ${p.type==='percent'?'selected':''}>Percent %</option><option value="fixed" ${p.type==='fixed'?'selected':''}>Fixed Rs.</option></select></div>
+      <div class="field"><label>Value</label><input id="eprVal" type="number" value="${p.value||0}"></div>
+      <div class="field"><label>Min Spend Rs.</label><input id="eprMin" type="number" value="${p.min_spend||0}"></div>
+      <div class="field"><label>Max Uses</label><input id="eprMax" type="number" value="${p.max_uses||''}"></div>
+      <div class="field"><label>Expires At</label><input id="eprExp" type="date" value="${(p.expires_at||'').slice(0,10)}"></div>
+    </div>
+    <div style="display:flex;gap:8px"><button class="btn btn-brand" onclick="saveEditPromo('${p.id}')">Save</button><button class="btn btn-soft" onclick="closeModal()">Cancel</button></div>
+  `);
+};
+window.saveEditPromo = async id => {
+  await sb.from('promo_codes').update({
+    code: $('#eprCode').value.trim().toUpperCase(),
+    type: $('#eprType').value, value: Number($('#eprVal').value||0),
+    min_spend: Number($('#eprMin').value||0), max_uses: $('#eprMax').value ? Number($('#eprMax').value) : null,
+    expires_at: $('#eprExp').value || null
+  }).eq('id', id);
+  toast('✅ Promo updated!'); closeModal(); loadAllData();
+};
 function renderPromos(){
-  $('#promosOut').innerHTML = `<table><thead><tr><th>Code</th><th>Discount</th><th>Min Spend</th><th>Uses</th><th>Action</th></tr></thead>
-  <tbody>${promos.map(p=>`<tr><td><strong>${esc(p.code)}</strong></td><td>${p.type==='percent'?p.value+'%':'Rs.'+p.value}</td><td>Rs.${p.min_spend||0}</td><td>${p.used_count||0}${p.max_uses?'/'+p.max_uses:''}</td><td><button class="btn btn-bad btn-sm" onclick="sb.from('promo_codes').delete().eq('id','${p.id}').then(loadAllData)">Del</button></td></tr>`).join('')}</tbody></table>`;
+  $('#promosOut').innerHTML = `<table><thead><tr><th>Code</th><th>Discount</th><th>Min Spend</th><th>Uses</th><th>Status</th><th>Action</th></tr></thead>
+  <tbody>${promos.map(p=>`<tr><td><strong>${esc(p.code)}</strong></td><td>${p.type==='percent'?p.value+'%':'Rs.'+p.value}</td><td>Rs.${p.min_spend||0}</td><td>${p.used_count||0}${p.max_uses?'/'+p.max_uses:''}</td><td>${p.active!==false?'<span style="color:var(--ok);font-weight:700">Active</span>':'<span style="color:var(--muted)">Paused</span>'}</td><td style="display:flex;gap:4px"><button class="btn btn-brand btn-sm" onclick="openEditPromo('${p.id}')">Edit</button><button class="btn btn-soft btn-sm" onclick="togglePromo('${p.id}',${p.active===false})">${p.active===false?'Enable':'Pause'}</button><button class="btn btn-bad btn-sm" onclick="sb.from('promo_codes').delete().eq('id','${p.id}').then(loadAllData)">Del</button></td></tr>`).join('')}</tbody></table>`;
 }
 
-// Reviews
+// Reviews (with Delete)
 function renderReviewsAdmin(){
-  $('#reviewsOut').innerHTML = reviews.map(r=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)">
+  $('#reviewsOut').innerHTML = reviews.map(r=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)">
     <div><strong>${esc(r.name)}</strong> (${r.rating}★) — ${esc(r.comment||'')}</div>
-    <div><button class="btn btn-sm ${r.approved?'btn-soft':'btn-brand'}" onclick="sb.from('reviews').update({approved:${!r.approved}}).eq('id','${r.id}').then(loadAllData)">${r.approved?'Hide':'Approve'}</button></div>
+    <div style="display:flex;gap:6px"><button class="btn btn-sm ${r.approved?'btn-soft':'btn-brand'}" onclick="sb.from('reviews').update({approved:${!r.approved}}).eq('id','${r.id}').then(loadAllData)">${r.approved?'Hide':'Approve'}</button><button class="btn btn-bad btn-sm" onclick="delReview('${r.id}')">Del</button></div>
   </div>`).join('') || 'No reviews yet.';
 }
+window.delReview = async id => {
+  if (!confirm('Delete this review?')) return;
+  await sb.from('reviews').delete().eq('id', id);
+  toast('Review deleted'); loadAllData();
+};
 
 // Templates
 function fillSettings(){

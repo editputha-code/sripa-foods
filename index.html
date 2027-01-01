@@ -1088,11 +1088,18 @@ function renderPosts(){
     else if (diff === -2) cls = 'cf-card is-left-2';
     else if (diff === 2) cls = 'cf-card is-right-2';
     const act = diff === 0 ? `openPostLightbox(${i})` : `cfGo(${i})`;
-    return `<div class="${cls}" onclick="${act}">
-      <img src="${esc(p.image_url)}" alt="${esc(p.title_en || 'Sripa Foods')}" loading="lazy">
+    const badge = p.badge && p.badge !== 'Post' ? `<span style="position:absolute;top:10px;left:10px;z-index:3;background:var(--accent);color:#fff;font-size:.7rem;font-weight:800;padding:3px 9px;border-radius:99px;box-shadow:0 2px 8px rgba(0,0,0,.25)">${esc(p.badge)}</span>` : '';
+    const media = p.image_url
+      ? `<img src="${esc(p.image_url)}" alt="${esc(p.title_en || 'Sripa Foods')}" loading="lazy">`
+      : `<div style="width:100%;height:100%;background:linear-gradient(145deg,#0B3D2E,#1a5e48);color:#fff;padding:24px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center">
+           <span style="font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:#f5c56b;font-weight:700">${esc(p.badge || 'Notice')}</span>
+           <h3 style="margin:10px 0 8px;font-size:1.25rem">${esc(lang==='si' ? (p.title_si || p.title_en) : (p.title_en || p.title_si))}</h3>
+           <p style="margin:0;font-size:.9rem;opacity:.92;line-height:1.5">${esc(lang==='si' ? (p.caption_si || p.caption_en || '') : (p.caption_en || p.caption_si || ''))}</p>
+         </div>`;
+    return `<div class="${cls}" onclick="${act}">${badge}${media}
       <div class="cf-card-cap">
         <strong>${esc(lang==='si' ? (p.title_si || p.title_en) : (p.title_en || p.title_si))}</strong>
-        <span>${esc(lang==='si' ? (p.caption_si || '') : (p.caption_en || ''))}</span>
+        <span>${esc(lang==='si' ? (p.caption_si || '') : (p.caption_en || p.caption_si || ''))}</span>
       </div>
     </div>`;
   }).join('');
@@ -1118,26 +1125,44 @@ window.openPostLightbox = function(idx){
   openModal(`
     <div style="position:relative">
       <button type="button" class="lb-nav lb-prev" onclick="event.stopPropagation();openPostLightbox(${lbIdx-1})" aria-label="Previous">←</button>
-      <img src="${esc(p.image_url)}" style="width:100%;border-radius:14px;margin-bottom:12px">
+      ${p.image_url ? `<img src="${esc(p.image_url)}" style="width:100%;border-radius:14px;margin-bottom:12px">` : `<div style="padding:28px 20px;border-radius:14px;background:linear-gradient(145deg,#0B3D2E,#1a5e48);color:#fff;text-align:center;margin-bottom:12px"><span style="font-size:.75rem;color:#f5c56b;font-weight:700;text-transform:uppercase">${esc(p.badge||'Notice')}</span><h3 style="margin:8px 0 0">${esc(lang==='si' ? (p.title_si||p.title_en) : (p.title_en||p.title_si))}</h3></div>`}
       <button type="button" class="lb-nav lb-next" onclick="event.stopPropagation();openPostLightbox(${lbIdx+1})" aria-label="Next">→</button>
     </div>
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
       <h3 style="margin:0;color:var(--brand)">${esc(lang==='si' ? (p.title_si||p.title_en) : (p.title_en||p.title_si))}</h3>
       <span style="font-size:.82rem;font-weight:700;color:var(--muted)">${String(lbIdx+1).padStart(2,'0')} / ${String(POSTS.length).padStart(2,'0')}</span>
     </div>
-    <p style="margin:6px 0 0;color:var(--muted)">${esc(lang==='si' ? (p.caption_si||'') : (p.caption_en||''))}</p>
+    <p style="margin:6px 0 0;color:var(--muted)">${esc(lang==='si' ? (p.caption_si||'') : (p.caption_en||p.caption_si||''))}</p>
+    ${p.cta_url ? `<a href="${esc(p.cta_url)}" target="_blank" rel="noopener" class="btn btn-brand" style="display:inline-flex;margin-top:12px;text-decoration:none">${lang==='si'?'වැඩි විස්තර බලන්න →':'View Details →'}</a>` : ''}
   `);
 };
 
 function renderReels(){
   if (!REELS.length) { $('#reelsSec').hidden = true; return; }
   $('#reelsSec').hidden = false;
-  $('#reelsGrid').innerHTML = REELS.map(r => `
-    <a class="reel-card" href="${esc(r.url||'#')}" target="_blank">
-      ${r.thumb_url ? `<img src="${esc(r.thumb_url)}" alt="">` : ''}
-      <div class="reel-info"><strong>▶ ${esc(r.title||'Video')}</strong></div>
-    </a>`).join('');
+  $('#reelsGrid').innerHTML = REELS.map((r, i) => {
+    const title = lang==='si' ? (r.title_si || r.title_en || r.title || 'Video') : (r.title_en || r.title_si || r.title || 'Video');
+    const isDirect = /\.(mp4|webm|mov)(\?|$)/i.test(r.url || '');
+    if (isDirect) {
+      return `<div class="reel-card" style="cursor:pointer" onclick="openReelPlayer(${i})">
+        ${r.thumb_url ? `<img src="${esc(r.thumb_url)}" alt="${esc(title)}">` : `<video src="${esc(r.url)}" muted preload="metadata"></video>`}
+        <div class="reel-info"><strong>▶ ${esc(title)}</strong></div>
+      </div>`;
+    }
+    return `<a class="reel-card" href="${esc(r.url||'#')}" target="_blank" rel="noopener">
+      ${r.thumb_url ? `<img src="${esc(r.thumb_url)}" alt="${esc(title)}">` : ''}
+      <div class="reel-info"><strong>▶ ${esc(title)}</strong></div>
+    </a>`;
+  }).join('');
 }
+window.openReelPlayer = function(idx){
+  const r = REELS[idx]; if (!r) return;
+  const title = lang==='si' ? (r.title_si || r.title_en || r.title || 'Video') : (r.title_en || r.title_si || r.title || 'Video');
+  const cap = lang==='si' ? (r.caption_si || r.caption_en || '') : (r.caption_en || r.caption_si || '');
+  openModal(`<video src="${esc(r.url)}" controls autoplay playsinline style="width:100%;max-height:70vh;border-radius:12px;background:#000"></video>
+    <h3 style="margin:10px 0 4px;color:var(--brand)">${esc(title)}</h3>
+    ${cap ? `<p style="margin:0;color:var(--muted)">${esc(cap)}</p>` : ''}`);
+};
 
 function renderReviews(){
   if (!REVIEWS.length){
