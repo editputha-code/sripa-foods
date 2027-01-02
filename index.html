@@ -297,6 +297,31 @@ footer a:hover{color:var(--accent-light)}
   .collage{max-width:440px;margin:0 auto}
   .hero{padding:44px 0}
 }
+
+/* v4.2 Mobile polish: lock horizontal scroll, clean header, summary-first order layout */
+html, body { overflow-x: clip !important; max-width: 100% !important; }
+main, section, .cf-section, .order-wrap { max-width: 100%; overflow-x: clip; }
+.brand span { white-space: nowrap; }
+.unit-price-pill { display:inline-block; font-size:.76rem; font-weight:700; color:var(--brand); background:#EAF5F0; border:1px solid #C6E3D5; padding:2px 8px; border-radius:99px; margin-bottom:6px; }
+.custom-qty-wrap { display:flex; align-items:center; gap:6px; margin-bottom:8px; }
+.custom-qty-wrap input { width:90px; padding:6px 8px; border:1px solid var(--line); border-radius:8px; font-weight:700; font-size:.88rem; }
+.custom-qty-wrap small { font-size:.76rem; color:var(--muted); }
+.pcs-badge { display:inline-block; background:var(--brand); color:#fff; padding:3px 10px; border-radius:99px; font-size:.78rem; font-weight:700; }
+.sum-row { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:8px 0; border-bottom:1px solid var(--line); font-size:.86rem; }
+.sum-qty-btns { display:flex; align-items:center; gap:4px; }
+.sum-qty-btns button { width:26px; height:26px; border:1px solid var(--line); background:#fff; border-radius:6px; font-weight:800; cursor:pointer; }
+@media (max-width: 900px) {
+  .order-summary-panel { order: -1; }
+}
+@media (max-width: 640px) {
+  .nav { gap: 6px; padding: 8px 0; }
+  .brand img { width: 34px; height: 34px; }
+  .brand span { font-size: .98rem; }
+  .nav-actions { gap: 4px; }
+  .icon-btn { padding: 6px 8px; font-size: .8rem; }
+  .lang-pill button { padding: 5px 8px; font-size: .78rem; }
+  .order-two-col { grid-template-columns: 1fr !important; }
+}
 </style>
 </head>
 <body data-theme="emerald">
@@ -330,12 +355,7 @@ footer a:hover{color:var(--accent-light)}
       <a href="#faq" data-t="nav_faq">ප්‍රශ්න</a>
     </nav>
     <div class="nav-actions">
-      <select class="cur-select" id="curSelect" aria-label="Currency">
-        <option value="LKR">LKR</option>
-        <option value="USD">USD</option>
-        <option value="GBP">GBP</option>
-        <option value="AUD">AUD</option>
-      </select>
+
       <div class="lang-pill" role="group" aria-label="Language">
         <button id="langSi" class="active" onclick="setLang('si')">සිං</button>
         <button id="langEn" onclick="setLang('en')">EN</button>
@@ -355,7 +375,7 @@ footer a:hover{color:var(--accent-light)}
       <h1><span id="heroA">ගෙදර රසට,</span><br><span id="heroB">දොරකඩටම.</span></h1>
       <p class="lead" id="heroLead">ගෙදරදීම අලුතින් සාදන සම්ප්‍රදායික කැවිලි සහ කේක්. කැමති දේ තෝරලා WhatsApp එකෙන් ඇණවුම් කරන්න.</p>
       <div class="hero-cta">
-        <a href="#order" class="btn btn-primary" data-t="cta_order">දැන් ඇණවුම් කරන්න</a>
+        <a href="#menu" class="btn btn-primary" data-t="cta_order">දැන් ඇණවුම් කරන්න</a>
         <a href="#giftbox" class="btn btn-ghost" data-t="cta_gift">🎁 Gift Box හදන්න</a>
       </div>
       <div class="hero-stats">
@@ -416,7 +436,15 @@ footer a:hover{color:var(--accent-light)}
         <h2 class="sec-title" data-t="menu_title">අපේ මෙනුව</h2>
         <p class="sec-sub" data-t="menu_sub">අයිතමය click කරලා ingredients, shelf-life සහ pack sizes බලන්න.</p>
       </div>
-      <button class="btn btn-soft" onclick="openWishlist()">❤️ <span data-t="saved_btn">Favorites</span> (<span id="favCount">0</span>)</button>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <select class="cur-select" id="curSelect" aria-label="Currency" style="padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:#fff;font-weight:700">
+          <option value="LKR">LKR</option>
+          <option value="USD">USD</option>
+          <option value="GBP">GBP</option>
+          <option value="AUD">AUD</option>
+        </select>
+        <button class="btn btn-soft" onclick="openWishlist()">❤️ <span data-t="saved_btn">Favorites</span> (<span id="favCount">0</span>)</button>
+      </div>
     </div>
 
     <div class="filter-bar">
@@ -519,7 +547,7 @@ footer a:hover{color:var(--accent-light)}
           <label data-t="f_name">ඔබේ නම *</label>
           <input type="text" id="custName" required placeholder="e.g. Kasun Perera">
         </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <div class="order-two-col" style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
           <div class="field">
             <label data-t="f_phone">WhatsApp / දුරකථන අංකය *</label>
             <input type="tel" id="custPhone" required placeholder="07X XXX XXXX">
@@ -529,7 +557,7 @@ footer a:hover{color:var(--accent-light)}
             <input type="email" id="custEmail" placeholder="you@example.com">
           </div>
         </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <div class="order-two-col" style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
           <div class="field">
             <label data-t="f_occ">අවස්ථාව / Event</label>
             <select id="custOcc">
@@ -547,14 +575,15 @@ footer a:hover{color:var(--accent-light)}
             <input type="number" id="custGuests" min="1" max="5000" placeholder="e.g. 50">
           </div>
         </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <div class="order-two-col" style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
           <div class="field">
             <label data-t="f_method">ලබාගන්නා ක්‍රමය *</label>
             <select id="custMethod">
-              <option value="free">Free Delivery (3km / 100+ items)</option>
-              <option value="far">Delivery (Charge confirmed on WA)</option>
-              <option value="pickup">Self Pickup</option>
+              <option value="far" selected>Delivery (PickMe / Uber — WhatsApp)</option>
+              <option value="free" disabled>Free Delivery (100+ pcs &amp; 3 km)</option>
+              <option value="pickup">Self Pickup (ගල්ලොලුව)</option>
             </select>
+            <small id="methodLockHint" style="display:block;margin-top:4px;font-size:.76rem;color:var(--muted)"></small>
           </div>
           <div class="field">
             <label data-t="f_time">කැමති වේලාව</label>
@@ -579,10 +608,8 @@ footer a:hover{color:var(--accent-light)}
           <label data-t="f_allergy">අසාත්මිකතා / ආහාර සීමා (Allergies / Dietary)</label>
           <input type="text" id="custAllergy" placeholder="e.g. Less sugar, no nuts, eggless...">
         </div>
-        <div class="field">
-          <label data-t="f_map">📍 Map Pin (දුර සහ delivery fee auto ගණනය කරන්න click කරන්න)</label>
-          <div id="map"></div>
-          <small id="distInfo" style="display:block;margin-top:6px;color:var(--brand);font-weight:600"></small>
+        <div style="font-size:.82rem;background:#F0FDF4;border:1px solid #BBF7D0;color:#166534;padding:9px 12px;border-radius:10px;margin-bottom:12px">
+          <span data-t="wa_loc_note">📍 හරියටම location pin එක WhatsApp message එකට පස්සේ කෙලින්ම share කරන්න පුළුවන්. (ගල්ලොලුව බුද්ධ ප්‍රතිමාව අසල සිට දුර අනුව ගාස්තුව තහවුරු කරයි.)</span>
         </div>
         <div class="field">
           <label data-t="f_gift">Greeting Card / Special Note / Allergies</label>
@@ -607,8 +634,11 @@ footer a:hover{color:var(--accent-light)}
         <div id="orderResultBox" style="margin-top:14px" hidden></div>
       </form>
 
-      <div class="panel reveal">
-        <h3 data-t="sum_title">ඇණවුම් සාරාංශය</h3>
+      <div class="panel reveal order-summary-panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+          <h3 style="margin:0" data-t="sum_title">ඇණවුම් සාරාංශය</h3>
+          <span class="pcs-badge" id="sumPcsBadge">0 pcs</span>
+        </div>
         <div id="orderCartSummary"></div>
         <div class="field" id="promoWrap" style="margin-top:12px" hidden>
           <label>Promo Code</label>
@@ -739,7 +769,7 @@ const UI = {
     saved_btn:"Favorites", f_all:"සියල්ල", f_sweet:"කැවිලි", f_cake:"කේක්",
     posts_title:"අලුත් පුවත් සහ නිවේදන", posts_sub:"මෙනුව, දීමනා සහ අලුත් නිර්මාණ එකම තැනකින් බලන්න.",
     gb_title:"🎁 Custom Gift Box Builder", gb_sub:"කැමති කැවිලි වර්ග 2ක් හෝ සියල්ලම තෝරලා තෑගි පෙට්ටිය හදාගන්න.",
-    gb_size:"Box Size", gb_ribbon:"Ribbon Color", gb_note:"Greeting Card Wish (Optional)", gb_add:"Gift Box එක Cart එකට දාන්න", clear_btn:"Clear", send_wa_btn:"WhatsApp එකෙන් ඇණවුම යවන්න", f_email:"Email (Optional)", f_occ:"අවස්ථාව / Event", f_guests:"අමුත්තන් ගණන (Optional)", f_method:"ලබාගන්නා ක්‍රමය *", f_time:"කැමති වේලාව", f_allergy:"අසාත්මිකතා / ආහාර සීමා",
+    gb_size:"Box Size", gb_ribbon:"Ribbon Color", gb_note:"Greeting Card Wish (Optional)", gb_add:"Gift Box එක Cart එකට දාන්න", clear_btn:"Clear", send_wa_btn:"WhatsApp එකෙන් ඇණවුම යවන්න", f_email:"ඊමේල් (අත්‍යවශ්‍ය නැත)", f_occ:"අවස්ථාව / Event", f_guests:"අමුත්තන් ගණන (අත්‍යවශ්‍ය නැත)", f_method:"ලබාගන්නා ක්‍රමය *", f_time:"කැමති වේලාව", f_allergy:"අසාත්මිකතා / ආහාර සීමා",
     bq_title:"🎉 මංගල / දානේ Bulk Quote Calculator", bq_sub:"අමුත්තන් ගණන දුන්නම recommended ප්‍රමාණය සහ වට්ටම බලන්න.",
     bq_event:"Event Type", bq_guests:"අමුත්තන් ගණන", bq_avg:"සාමාන්‍ය මිල (LKR)", bq_wa:"WhatsApp එකෙන් Exact Quote ගන්න",
     reels_title:"Reels & Videos", order_title:"ඇණවුම් පෝරමය", order_sub:"තොරතුරු පුරවලා යවන්න — Payment slip photo එකත් WhatsApp එකටම එනවා.",
@@ -758,7 +788,7 @@ const UI = {
     saved_btn:"Favorites", f_all:"All", f_sweet:"Sweets", f_cake:"Cakes",
     posts_title:"Updates & Announcements", posts_sub:"Browse our latest menu cards, offers, and highlights.",
     gb_title:"🎁 Custom Gift Box Builder", gb_sub:"Pick 2 or all available sweets to customize your gift box.",
-    gb_size:"Box Size", gb_ribbon:"Ribbon Color", gb_note:"Greeting Card Wish (Optional)", gb_add:"Add Gift Box to Cart", clear_btn:"Clear", send_wa_btn:"Send Order on WhatsApp", f_email:"Email (Optional)", f_occ:"Event / Occasion", f_guests:"Guest Count (Optional)", f_method:"Delivery Method *", f_time:"Preferred Time Slot", f_allergy:"Allergies / Dietary Needs",
+    gb_size:"Box Size", gb_ribbon:"Ribbon Color", gb_note:"Greeting Card Wish (Optional)", gb_add:"Add Gift Box to Cart", clear_btn:"Clear", send_wa_btn:"Send Order on WhatsApp", f_email:"ඊමේල් (අත්‍යවශ්‍ය නැත)", f_occ:"Event / Occasion", f_guests:"Guest Count (Optional)", f_method:"Delivery Method *", f_time:"Preferred Time Slot", f_allergy:"Allergies / Dietary Needs",
     bq_title:"🎉 Wedding & Almsgiving Quote Calculator", bq_sub:"Enter guest count to estimate sweet quantity and bulk discount.",
     bq_event:"Event Type", bq_guests:"Guest Count", bq_avg:"Avg Price per Sweet (LKR)", bq_wa:"Get Exact Quote on WhatsApp",
     reels_title:"Reels & Videos", order_title:"Order Form", order_sub:"Submit details — payment slip photo goes straight to our WhatsApp.",
@@ -1033,20 +1063,31 @@ function renderMenu(){
   $('#menuGrid').innerHTML = list.map(it => {
     const isFav = favs.includes(it.id);
     const vars = Array.isArray(it.variants) && it.variants.length ? it.variants : null;
+    const canCustom = it.id !== 'butter-cake';
+    const minQ = Number(it.min || (it.cat==='cake' ? 10 : 25));
+    const unitLabel = it.id === 'butter-cake'
+      ? (lang==='si' ? `1 kg = ${fmtMoney(it.price)}` : `${fmtMoney(it.price)} / kg`)
+      : (lang==='si' ? `කෑල්ලක් ${fmtMoney(it.price)}` : `${fmtMoney(it.price)} / pc`);
     const varHtml = vars ? `<select class="variant-sel" id="var_${esc(it.id)}" onchange="updateCardPrice('${esc(it.id)}')">
       ${vars.map((v,idx) => `<option value="${idx}">${esc(v.label)} — ${fmtMoney(v.price)}</option>`).join('')}
-    </select>` : '';
+      ${canCustom ? `<option value="custom">${lang==='si' ? 'Custom ගණනක් ('+minQ+'+)' : 'Custom Qty ('+minQ+'+)'}</option>` : ''}
+    </select>
+    ${canCustom ? `<div class="custom-qty-wrap" id="cqWrap_${esc(it.id)}" hidden>
+      <input type="number" id="cq_${esc(it.id)}" min="${minQ}" max="5000" value="${minQ}" oninput="updateCardPrice('${esc(it.id)}')">
+      <small>${lang==='si' ? 'අවම '+minQ+'ක්' : 'Min '+minQ+' pcs'}</small>
+    </div>` : ''}` : '';
     const displayPrice = vars ? vars[0].price : it.price;
     const tags = (it.tags || []).slice(0,3).map(tg => `<span class="dtag">${esc(tg)}</span>`).join('');
     return `
       <article class="card reveal in">
         <div class="card-img-wrap" onclick="openQuickView('${esc(it.id)}')">
           <img src="${esc(it.img)}" alt="${esc(it.n.en)}" loading="lazy">
-          <span class="card-badge ${it.in_stock?'':'out'}">${it.in_stock ? (it.cat==='cake'?'Cake':'Min '+it.min) : (lang==='si'?'අවසන්':'Out of Stock')}</span>
+          <span class="card-badge ${it.in_stock?'':'out'}">${it.in_stock ? (it.id==='butter-cake'?'Min 1 kg':'Min '+minQ) : (lang==='si'?'අවසන්':'Out of Stock')}</span>
           <button type="button" class="fav-btn ${isFav?'active':''}" onclick="event.stopPropagation();toggleFav('${esc(it.id)}')" aria-label="Favorite">${isFav?'❤️':'🤍'}</button>
         </div>
         <div class="card-body">
           <h3 class="card-title" onclick="openQuickView('${esc(it.id)}')">${esc(it.n[lang] || it.n.si)}</h3>
+          <span class="unit-price-pill">${unitLabel}</span>
           <p class="card-desc">${esc(it.d[lang] || it.d.si)}</p>
           ${tags ? `<div class="tag-row">${tags}</div>` : ''}
           ${varHtml}
@@ -1060,9 +1101,18 @@ function renderMenu(){
 }
 
 window.updateCardPrice = function(id){
-  const it = ITEMS.find(x=>x.id===id); if (!it || !it.variants) return;
-  const idx = Number($('#var_'+id)?.value || 0);
-  const v = it.variants[idx];
+  const it = ITEMS.find(x=>x.id===id); if (!it) return;
+  const val = $('#var_'+id)?.value;
+  const cqWrap = $('#cqWrap_'+id);
+  if (val === 'custom') {
+    if (cqWrap) cqWrap.hidden = false;
+    const minQ = Number(it.min || (it.cat==='cake' ? 10 : 25));
+    const q = Math.max(minQ, Number($('#cq_'+id)?.value || minQ));
+    $('#price_'+id).textContent = fmtMoney(q * it.price);
+    return;
+  }
+  if (cqWrap) cqWrap.hidden = true;
+  const v = it.variants?.[Number(val || 0)];
   if (v) $('#price_'+id).textContent = fmtMoney(v.price);
 };
 
@@ -1320,7 +1370,26 @@ window.sendBulkWA = function(){
 function addItem(id){
   const it = ITEMS.find(x=>x.id===id); if (!it) return;
   const sel = $('#var_'+id);
-  const vIdx = sel ? Number(sel.value) : 0;
+  const rawVal = sel ? sel.value : '0';
+  if (rawVal === 'custom') {
+    const minQ = Number(it.min || (it.cat==='cake' ? 10 : 25));
+    const cqInput = $('#cq_'+id);
+    let q = Number(cqInput?.value || 0);
+    if (!q || q < minQ) {
+      alert(lang==='si' ? `අවම ඇණවුම් ප්‍රමාණය කෑලි ${minQ}යි.` : `Minimum order quantity is ${minQ} pieces.`);
+      if (cqInput) { cqInput.value = minQ; cqInput.focus(); }
+      return;
+    }
+    const key = `${it.id}__custom_${q}`;
+    const name = `${it.n[lang]||it.n.en} (Custom ${q} pcs)`;
+    const price = q * Number(it.price);
+    const ex = cart.find(c=>c.id===key);
+    if (ex) ex.qty += 1;
+    else cart.push({ id:key, name, price, qty:1, min:1, img:it.img, pcs:q });
+    saveCart(); openCart();
+    return;
+  }
+  const vIdx = Number(rawVal || 0);
   const v = (it.variants && it.variants[vIdx]) ? it.variants[vIdx] : null;
   const name = v ? `${it.n[lang]||it.n.en} (${v.label})` : (it.n[lang]||it.n.en);
   const price = v ? Number(v.price) : it.price;
@@ -1410,9 +1479,40 @@ function renderCart(){
     </div>
     <a href="#order" class="btn btn-brand" style="width:100%" onclick="closeCart()">${lang==='si'?'Checkout කරන්න →':'Proceed to Order →'}</a>`;
 
-  $('#orderCartSummary').innerHTML = cart.length ? cart.map(c => `<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line);font-size:.88rem"><span>${esc(c.name)} × ${c.qty}</span><strong>${fmtMoney(c.price*c.qty)}</strong></div>`).join('') : `<p style="color:var(--muted);font-size:.88rem">No items selected yet.</p>`;
+  const pcsBadge = $('#sumPcsBadge');
+  if (pcsBadge) pcsBadge.textContent = lang==='si' ? `මුළු කෑලි ${t.totalPcs}` : `${t.totalPcs} pcs`;
+
+  // Lock/unlock Free Delivery option strictly at 100+ total pieces!
+  const mSel = $('#custMethod');
+  if (mSel) {
+    const freeOpt = mSel.querySelector('option[value="free"]');
+    const eligible = t.totalPcs >= (S.freeDeliveryMinQty || 100);
+    if (freeOpt) {
+      freeOpt.disabled = !eligible;
+      freeOpt.textContent = lang==='si'
+        ? (eligible ? 'නොමිලේ Delivery (100+ කෑලි / 3 km)' : 'නොමිලේ Delivery (කෑලි 100+ අවශ්‍යයි)')
+        : (eligible ? 'Free Delivery (100+ pcs / 3 km)' : 'Free Delivery (Requires 100+ pcs)');
+    }
+    if (!eligible && mSel.value === 'free') mSel.value = 'far';
+    const hint = $('#methodLockHint');
+    if (hint) hint.textContent = eligible
+      ? (lang==='si' ? '✅ කෑලි 100+ සම්පූර්ණයි — 3 km ඇතුළත නොමිලේ delivery.' : '✅ 100+ pcs reached — Free delivery within 3 km.')
+      : (lang==='si' ? `කෑලි 100 ට අඩුයි (දැනට ${t.totalPcs}). තව කෑලි ${Math.max(0, 100 - t.totalPcs)}ක් එකතු කළොත් Free Delivery unlock වේ.` : `Under 100 pcs (${t.totalPcs} now). Add ${Math.max(0, 100 - t.totalPcs)} more for Free Delivery.`);
+  }
+
+  $('#orderCartSummary').innerHTML = cart.length
+    ? cart.map((c,i) => `<div class="sum-row">
+        <div style="flex:1;min-width:0"><strong>${esc(c.name)}</strong><div style="font-size:.78rem;color:var(--accent);font-weight:700">${fmtMoney(c.price*c.qty)}</div></div>
+        <div class="sum-qty-btns">
+          <button type="button" onclick="changeQty(${i},-1)" aria-label="Decrease">−</button>
+          <span style="min-width:20px;text-align:center;font-weight:700">${c.qty}</span>
+          <button type="button" onclick="changeQty(${i},1)" aria-label="Increase">+</button>
+          <button type="button" onclick="cart.splice(${i},1);saveCart()" aria-label="Remove" style="color:var(--bad)">✕</button>
+        </div>
+      </div>`).join('')
+    : `<div style="text-align:center;padding:12px 0"><p style="color:var(--muted);font-size:.88rem;margin:0 0 8px">${lang==='si'?'තවම කැවිලි තෝරලා නැහැ.':'No items selected yet.'}</p><a href="#menu" class="btn btn-brand btn-sm" style="text-decoration:none">${lang==='si'?'කැවිලි තෝරන්න →':'Browse Menu →'}</a></div>`;
   $('#orderTotals').innerHTML = `
-    <div style="display:flex;justify-content:space-between;margin-bottom:6px"><span>Subtotal</span><span>${fmtMoney(t.subtotal)}</span></div>
+    <div style="display:flex;justify-content:space-between;margin-bottom:6px"><span>${lang==='si'?'උප එකතුව':'Subtotal'}</span><span>${fmtMoney(t.subtotal)}</span></div>
     ${t.discount ? `<div style="display:flex;justify-content:space-between;margin-bottom:6px;color:var(--ok)"><span>Discount (${esc(activePromo?.code||'')})</span><span>-${fmtMoney(t.discount)}</span></div>` : ''}
     <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px;font-size:.86rem">
       <span>${lang==='si' ? 'Delivery ගාස්තුව' : 'Delivery Fee'} ${distanceKm ? '('+distanceKm.toFixed(1)+' km)' : ''}</span>
@@ -1423,7 +1523,7 @@ function renderCart(){
         ? '📍 <strong>ගල්ලොලුව බුද්ධ ප්‍රතිමාව අසල</strong> සිට <strong>3 km ට වැඩි</strong> නම් හෝ මුළු ඇණවුම <strong>කෑලි 100 ට අඩු</strong> නම්, Delivery ගාස්තුව <strong>PickMe / Uber</strong> ගාණට අනුව WhatsApp එකෙන් නිවැරදිව දන්වනු ලැබේ.'
         : '📍 For orders <strong>under 100 pcs</strong> or <strong>over 3 km</strong> from <strong>Galloluwa Buddhist Statue</strong>, delivery follows the <strong>PickMe / Uber</strong> rate and will be confirmed on WhatsApp.'}
     </div>
-    <div style="display:flex;justify-content:space-between;font-weight:800;font-size:1.15rem;color:var(--brand);padding-top:8px;border-top:1px solid var(--line)"><span>Total</span><span>${fmtMoney(t.total)}</span></div>`;
+    <div style="display:flex;justify-content:space-between;font-weight:800;font-size:1.15rem;color:var(--brand);padding-top:8px;border-top:1px solid var(--line)"><span>${lang==='si'?'මුළු මුදල':'Total'}</span><span>${fmtMoney(t.total)}</span></div>`;
 }
 
 window.openCart = () => $('#cartDrawer').hidden = false;
@@ -1567,7 +1667,7 @@ window.submitOrder = async function(e){
   // 3. Build WhatsApp message WITH direct slip photo link!
   const lines = cart.map(c => `• ${c.name} × ${c.qty} = Rs. ${Math.round(c.price*c.qty).toLocaleString()}`).join('\n');
   let msg = `🍰 *Sripa Foods Order (${trackCode})*\n\n`;
-  msg += `👤 නම: ${name}\n📱 දුරකථන: ${phone}\n` + (email?`✉️ Email: ${email}\n`:'') + `🎉 Event: ${occ}` + (guests?` (${guests} guests)`:'') + `\n🚚 Method: ${method}\n📅 දිනය: ${date} (${timeSlot})\n📍 ප්‍රදේශය: ${addr}\n` + (allergy?`⚠️ Allergies: ${allergy}\n`:'');
+  msg += `👤 නම: ${name}\n📱 දුරකථන: ${phone}\n` + (email?`✉️ Email: ${email}\n`:'') + `🎉 Event: ${occ}` + (guests?` (${guests} guests)`:'') + `\n🚚 Method: ${method==='pickup'?'Self Pickup':(t.pickmeApplies?'Delivery (PickMe / Uber)':'Free Delivery (100+ pcs / 3 km)')}\n📅 දිනය: ${date} (${timeSlot})\n📍 ප්‍රදේශය: ${addr}\n` + (allergy?`⚠️ Allergies: ${allergy}\n`:'');
   if (pickedLatLng) msg += `🗺 Map Pin: https://maps.google.com/?q=${pickedLatLng.lat.toFixed(5)},${pickedLatLng.lng.toFixed(5)}\n`;
   msg += `\n*ඇණවුම්:*\n${lines}\n\n`;
   if (t.discount) msg += `🎟 Discount (${activePromo?.code}): -Rs. ${t.discount}\n`;
@@ -1702,7 +1802,7 @@ const minD = new Date(); minD.setDate(minD.getDate() + (S.minDaysAhead || 3));
 $('#custDate').min = minD.toISOString().split('T')[0];
 
 setLang(lang);
-initMap();
+// Map removed in v4.2 — live location shared via WhatsApp
 loadFromSupabase();
 </script>
 </body>

@@ -165,11 +165,11 @@ window.SRIPA_DEFAULTS = {
     "caption_en": "Rs. 70 per piece · Min. order: 25"
   },
   {
-    "image_url": "images/posts/post-08-mun-kavum.jpg?v=4",
+    "image_url": "images/posts/post-08-mun-kavum.jpg?v=5",
     "title_si": "මුං කැවුම්",
     "title_en": "Mun Kavum",
-    "caption_si": "Rs. 60 · අවම ඇණවුම 25",
-    "caption_en": "Rs. 60 per piece · Min. order: 25"
+    "caption_si": "Rs. 65 · අවම ඇණවුම 25",
+    "caption_en": "Rs. 65 per piece · Min. order: 25"
   },
   {
     "image_url": "images/posts/post-10-athirasa.jpg?v=4",
@@ -244,14 +244,14 @@ window.SRIPA_DEFAULTS = {
       d: { si: "කිතුල් පැණි සහ හාල්පිටි වලින් බැදගත්, උඩින් කොණ්ඩයක් වැනි හැඩයක් සහිත සම්ප්‍රදායික කැවුම.", en: "Traditional oil cake fried in treacle and rice-flour batter, with its signature topknot." }
     },
     {
-      id: "mun-kavum", cat: "sweet", img: "images/mun-kavum.jpg?v=4", price: 60, min: 25, in_stock: true, bulk: true, show: true,
+      id: "mun-kavum", cat: "sweet", img: "images/mun-kavum.jpg?v=5", price: 65, min: 25, in_stock: true, bulk: true, show: true,
       tags: ["traditional", "eggless"],
       shelf_life: "10–14 days",
       ingredients: "Mung bean flour, rice flour, kithul treacle, turmeric, coconut oil",
       cost_price: 45,
       variants: [
-        { label: "25 Pack", price: 1500, pack_qty: 25 },
-        { label: "50 Pack", price: 3000, pack_qty: 50 }
+        { label: "25 Pack", price: 1625, pack_qty: 25 },
+        { label: "50 Pack", price: 3250, pack_qty: 50 }
       ],
       n: { si: "මුං කැවුම්", en: "Mun Kavum" },
       u: { si: "කැවුම", en: "kavum" },
